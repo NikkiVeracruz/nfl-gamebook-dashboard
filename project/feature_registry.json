@@ -833,8 +833,121 @@
       "decision": "accepted",
       "state": "implemented",
       "summary": "Allow report URLs delayed beyond the current window to be recovered later using a bounded private queue, without archiving an incomplete or unverified game. Implemented through PRJ-028 and PRJ-029.",
-      "evidence": [],
-      "notes": "Mitigates RISK-001; not approved or implemented. User explicitly declined this suggested change on 2026-11-23. It was proposed but never approved. Do not implement or proactively suggest it again; reconsider only if the user explicitly requests a review. Original rejection superseded by explicit later approvals PRJ-028 and PRJ-029; operational pending queues are deployed across all five leagues."
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "nfl_pending.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_nfl_pending.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/live_rams_gamebook.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/nfl_update_watchdog.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/report-status.js"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "pending-games.json"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "three_day_window.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "adaptive_monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "recover_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "tests/test_pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": ".github/workflows/three-day-rollover.yml"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "pending-games.json"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "three_day_window.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "adaptive_monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "recover_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "tests/test_pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": ".github/workflows/three-day-rollover.yml"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "pending-games.json"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "three_day_window.py"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "adaptive_monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "recover_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "tests/test_pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": ".github/workflows/three-day-rollover.yml"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "wnba/pending-games.json"
+        }
+      ],
+      "notes": "User explicitly declined on 2026-11-23; at that time the proposal was unapproved and not implemented. Original rejection superseded by explicit later approvals PRJ-028 and PRJ-029; operational pending queues are deployed across all five leagues."
     },
     {
       "id": "IDEA-010",
@@ -1421,7 +1534,7 @@
           "path": "command-center/index.html"
         }
       ],
-      "notes": "Documentation correction staged; merge, deployment, scheduling changes and live validation pending. Future events cannot be proven before occurrence. Preserve monitoring, official verification and forward-only policy."
+      "notes": "Documentation correction staged; merge, deployment, scheduling changes and live validation pending. Future events cannot be proven before occurrence. Preserve monitoring, official verification and forward-only policy. Initial pre-merge run 46183175660 failed because test_register.py still enforced the superseded IDEA-009 veto. Corrected that test and the corresponding daily drift-monitor invariant to require the newer explicit approvals while retaining every other veto. Retest pending."
     }
   ]
 }
