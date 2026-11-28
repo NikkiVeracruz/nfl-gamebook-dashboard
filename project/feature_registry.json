@@ -1612,6 +1612,25 @@
         }
       ],
       "notes": "231 league-specific entries (NFL 56, NBA 33, WNBA 32, NHL 46, MLB 64). Reviewed NFL PDF including drive and defensive charts, separate NBA/WNBA scorer PDFs, NHL GS/ES and indexed official MLB Gameday box headings plus MLB glossary references. Full dynamic MLB play-by-play and API responses inaccessible; related standard terminology labeled accordingly. Branch tests prepared; premerge and deployment pending. PR65 merged 8d9934b468b112260831b4d10ef64028bc0029cb after exact-head premerge safety 46189924060 passed and diff reviewed. Production search safety 46190952496 and register regeneration 46190952488 succeeded. Initial Pages deployment cancelled; replacement deployment 46190967175 succeeded. Independent live browser interaction testing not performed."
+    },
+    {
+      "id": "PRJ-034",
+      "title": "Collapsible glossary league sections",
+      "area": "interface",
+      "decision": "accepted",
+      "state": "not_started",
+      "summary": "User approved November 28 making glossary league sections dropdowns similar to the main Mega Board. All five sections start collapsed; search or selection of a league opens matching sections automatically; clearing resets to collapsed. Keep terms, sources, search and league filters intact.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/glossary.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_report_status.cjs"
+        }
+      ],
+      "notes": "Native details/summary with matching board styling, term counts and keyboard focus. DOM test doubles exercise initial collapse, search, filter, clear and empty states. Premerge and production checks pending."
     }
   ]
 }
