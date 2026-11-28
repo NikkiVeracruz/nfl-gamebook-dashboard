@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**59 tracked items:** 36 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 10 not started · 3 open
+**60 tracked items:** 37 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 10 not started · 3 open
 
 | State | Meaning |
 |---|---|
@@ -361,6 +361,16 @@ User approved November 28, 2026 extending post-rollover report recovery to every
 
 *Implementation evidence:* [pending_reports.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/pending_reports.py), [pending-games.json](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/pending-games.json), [three_day_window.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/three_day_window.py), [adaptive_monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/adaptive_monitor.py), [recover_reports.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/recover_reports.py), +17 additional in JSON
 
+### PRJ-031 — Compact rows as the standard Mega Board game display
+
+**Decision:** accepted · **Status:** implemented · **Area:** interface
+
+User approved replacing large cards with compact rows permanently, without a compact/standard toggle. Apply to current league sections, combined view and archive; preserve report links, statuses, clocks, searches, filters, archive cap, mobile usability and existing league/combined view controls.
+
+*Notes:* Branch implementation: single-column row list, matchup/date, status/score/clock and report columns; responsive stacking at narrow widths. No monitoring, data, individual league dashboard or verification changes. Premerge and production verification pending. PR62 merged 1e2bae44a2d80e14425766b35476d3822bf09ef4; premerge 46187930838, production search safety 46188206922, register generation 46188207006 and replacement Pages deployment 46188219639 all succeeded. Browser visual testing not independently performed.
+
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
+
 
 ## Explicitly declined, removed, or superseded
 
@@ -539,17 +549,17 @@ Explicitly authorized but not implemented or deployed; status and evidence remai
 
 User approved November 28 tackling monitoring frequency, NBA Cup matchups, archive help text, superseded registry decisions, delayed-report recovery validation and unusual NFL scheduling/playoffs.
 
-*Notes:* PR59 merged 59cb78bb809f120d8c3d9e9c3877afa8663976a4 after exact-head safety run 46183608721 passed; search safety 46183965701, register generation 46183965719, replacement Pages deployment 46183978045 and independent missing-game audit 46184004444 passed. Initial Pages run cancelled by newer deployment. Governance run 46183965700 failed in offline integration test because it checked out the new JSON before generated Markdown was published; issue 60 created. User approved correcting coordination. Branch adds bounded fresh-main consistency retries before tests/audit; persistent mismatches still fail and alert. No schedule or safeguard reductions. Coordination repair premerge and production verification pending. Remaining four priorities not completed.
+*Notes:* PR59 merged 59cb78bb809f120d8c3d9e9c3877afa8663976a4 after exact-head safety run 46183608721 passed; search safety 46183965701, register generation 46183965719, replacement Pages deployment 46183978045 and independent missing-game audit 46184004444 passed. Initial Pages run cancelled by newer deployment. Governance run 46183965700 failed in offline integration test because it checked out the new JSON before generated Markdown was published; issue 60 created. User approved correcting coordination. Branch adds bounded fresh-main consistency retries before tests/audit; persistent mismatches still fail and alert. No schedule or safeguard reductions. Coordination repair premerge and production verification pending. Remaining four priorities not completed. PR61 merged 9bb029010f95127e5aabcd17ea64c72db4cb9953; safety 46184448896, governance 46187877598, register 46187877642 and Pages 46187907989 passed; zero governance findings.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [.github/workflows/project-governance-monitor.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/project-governance-monitor.yml), [project/drift_monitor.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/drift_monitor.py), [project/test_register.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/test_register.py)
 
-### PRJ-031 — Compact rows as the standard Mega Board game display
+### PRJ-032 — Align Mega Board terminology with current archive and row layout
 
 **Decision:** accepted · **Status:** not started · **Area:** interface
 
-User approved replacing large cards with compact rows permanently, without a compact/standard toggle. Apply to current league sections, combined view and archive; preserve report links, statuses, clocks, searches, filters, archive cap, mobile usability and existing league/combined view controls.
+User approved November 28 replacing outdated terminology with Game Archive, archived games, archive search, game rows, outstanding official reports and verified report sets; remove obsolete No report saved archive option. Preserve other filters and defensive warning for unexpected missing report links. No game data, retention or monitoring changes.
 
-*Notes:* Branch implementation: single-column row list, matchup/date, status/score/clock and report columns; responsive stacking at narrow widths. No monitoring, data, individual league dashboard or verification changes. Premerge and production verification pending.
+*Notes:* Branch changes and regression assertions prepared; premerge and production validation pending.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
 
