@@ -1618,7 +1618,7 @@
       "title": "Collapsible glossary league sections",
       "area": "interface",
       "decision": "accepted",
-      "state": "not_started",
+      "state": "implemented",
       "summary": "User approved November 28 making glossary league sections dropdowns similar to the main Mega Board. All five sections start collapsed; search or selection of a league opens matching sections automatically; clearing resets to collapsed. Keep terms, sources, search and league filters intact.",
       "evidence": [
         {
@@ -1630,7 +1630,26 @@
           "path": "tests/test_report_status.cjs"
         }
       ],
-      "notes": "Native details/summary with matching board styling, term counts and keyboard focus. DOM test doubles exercise initial collapse, search, filter, clear and empty states. Premerge and production checks pending."
+      "notes": "Native details/summary with matching board styling, term counts and keyboard focus. DOM test doubles exercise initial collapse, search, filter, clear and empty states. Premerge and production checks pending. PR67 merged 6f3872e830844a2672dfbd28ec584aac24f28c75 after passing safety 46194677429. Register generation 46194719375 and replacement Pages deployment 46194731516 succeeded. Independent live browser testing not performed."
+    },
+    {
+      "id": "PRJ-035",
+      "title": "Correct offseason status labels on Mega Board",
+      "area": "interface",
+      "decision": "accepted",
+      "state": "not_started",
+      "summary": "User reported MLB and WNBA incorrectly show paused/no games rather than offseason. Respect producer offseason flags and month fallback for inactive leagues, preserve active game/recovery and feed-error precedence, distinguish in-season idle status, and explain offseason recovery where applicable. No polling or archive changes.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/index.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_report_status.cjs"
+        }
+      ],
+      "notes": "Both MLB and WNBA main gamebooks feeds confirmed offseason=true, zero current games, November 28. Root cause pollInfo inactive branch bypassed existing offseason classification. Branch adds status precedence and regression assertions. Premerge and production validation pending."
     }
   ]
 }
