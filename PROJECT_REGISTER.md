@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**57 tracked items:** 35 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 9 not started · 3 open
+**58 tracked items:** 36 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 9 not started · 3 open
 
 | State | Meaning |
 |---|---|
@@ -253,6 +253,16 @@ Keep existing game cards and Scheduled/Live/Final status separate from document 
 
 *Implementation evidence:* [command-center/report-status.js](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/report-status.js), [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs), [.github/workflows/pre-merge-safety.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/pre-merge-safety.yml)
 
+### IDEA-009 — Temporary pending-reports retry queue
+
+**Decision:** accepted · **Status:** implemented · **Area:** suggestion
+
+Allow report URLs delayed beyond the current window to be recovered later using a bounded private queue, without archiving an incomplete or unverified game. Implemented through PRJ-028 and PRJ-029.
+
+*Notes:* User explicitly declined on 2026-11-23; at that time the proposal was unapproved and not implemented. Original rejection superseded by explicit later approvals PRJ-028 and PRJ-029; operational pending queues are deployed across all five leagues.
+
+*Implementation evidence:* [nfl_pending.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/nfl_pending.py), [monitor.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/monitor.py), [tests/test_nfl_pending.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_nfl_pending.py), [tests/live_rams_gamebook.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/live_rams_gamebook.py), [tests/nfl_update_watchdog.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/nfl_update_watchdog.py), +23 additional in JSON
+
 ### IDEA-010 — More independent, standardized end-to-end tests
 
 **Decision:** accepted · **Status:** implemented · **Area:** suggestion
@@ -452,14 +462,6 @@ Permit exploring more than the latest 200 matching archived games when historica
 
 *Notes:* Reduced priority in forward-only mode; current 200 cap is accepted. User explicitly declined this suggested change on 2026-11-23. It was proposed but never approved. Do not implement or proactively suggest it again; reconsider only if the user explicitly requests a review.
 
-### IDEA-009 — Temporary pending-reports retry queue
-
-**Decision:** declined · **Status:** not started · **Area:** suggestion
-
-Allow report URLs delayed beyond the current window to be recovered later using a bounded private queue, without archiving an incomplete or unverified game.
-
-*Notes:* Mitigates RISK-001; not approved or implemented. User explicitly declined this suggested change on 2026-11-23. It was proposed but never approved. Do not implement or proactively suggest it again; reconsider only if the user explicitly requests a review.
-
 ### IDEA-011 — Large-scale refactor / additional watchdogs
 
 **Decision:** declined · **Status:** not started · **Area:** suggestion
@@ -531,7 +533,15 @@ Prior activation: production run45428060642 and scheduled run45428777687 on merg
 
 Explicitly authorized but not implemented or deployed; status and evidence remain pending.
 
-No entries.
+### PRJ-030 — Remaining priority improvements and validation
+
+**Decision:** accepted · **Status:** not started · **Area:** governance
+
+User approved November 28 tackling monitoring frequency, NBA Cup matchups, archive help text, superseded registry decisions, delayed-report recovery validation and unusual NFL scheduling/playoffs.
+
+*Notes:* Documentation correction staged; merge, deployment, scheduling changes and live validation pending. Future events cannot be proven before occurrence. Preserve monitoring, official verification and forward-only policy. Initial pre-merge run 46183175660 failed because test_register.py still enforced the superseded IDEA-009 veto. Corrected that test and the corresponding daily drift-monitor invariant to require the newer explicit approvals while retaining every other veto. Retest pending.
+
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html)
 
 
 ## Suggested features / undecided requests
@@ -571,7 +581,7 @@ Report unresolved risks even when all routine workflows are green.
 
 Strict complete-only forward retention may miss a final report if it appears after the game leaves the rolling period.
 
-*Notes:* Do not silently backfill historical games. IDEA-009 is an unapproved possible mitigation.
+*Notes:* Original risk mitigated for previously observed games by PRJ-028 and PRJ-029; the November 23 rejection was superseded. Residual risk remains for undiscovered games, identity conflicts and prolonged source failures. No historical backfill.
 
 *Implementation evidence:* [FORWARD_ONLY_MODE.md](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/FORWARD_ONLY_MODE.md)
 
@@ -588,6 +598,8 @@ Official-document and schedule checks verify coverage, source format, and identi
 **Decision:** acknowledged · **Status:** open · **Area:** known risk
 
 Mega Board help sidebar includes pre-cleanup historical-search wording. Should be updated to accurately describe forward-only retention without changing approved features.
+
+*Notes:* User approved correction November 28; branch updates help wording; production verification pending.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [FORWARD_ONLY_MODE.md](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/FORWARD_ONLY_MODE.md)
 
