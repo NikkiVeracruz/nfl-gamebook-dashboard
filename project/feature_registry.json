@@ -1584,7 +1584,34 @@
           "path": "tests/test_report_status.cjs"
         }
       ],
-      "notes": "PR63 merged 35ed6c99e0b0a5f5917a8d345a67b1779fea4f69 after safety run 46188642512 passed and final diff review. Production workflows started; deployment and generated register confirmation pending at recording time."
+      "notes": "PR63 merged 35ed6c99e0b0a5f5917a8d345a67b1779fea4f69 after safety run 46188642512 passed and final diff review. Production workflows started; deployment and generated register confirmation pending at recording time. Production search safety 46189082322, register generation 46189082304 and replacement Pages deployment 46189094968 succeeded."
+    },
+    {
+      "id": "PRJ-033",
+      "title": "Searchable official sports statistics glossary",
+      "area": "interface",
+      "decision": "accepted",
+      "state": "not_started",
+      "summary": "User approved creating and publishing a searchable glossary for NFL, NBA, WNBA, NHL and MLB, with report-section guidance, cross-sport abbreviations, interpretation notes and official references. Static content only; no settlement rules, runtime feeds, archive changes or paid services.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/glossary.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/glossary.js"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/index.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_report_status.cjs"
+        }
+      ],
+      "notes": "231 league-specific entries (NFL 56, NBA 33, WNBA 32, NHL 46, MLB 64). Reviewed NFL PDF including drive and defensive charts, separate NBA/WNBA scorer PDFs, NHL GS/ES and indexed official MLB Gameday box headings plus MLB glossary references. Full dynamic MLB play-by-play and API responses inaccessible; related standard terminology labeled accordingly. Branch tests prepared; premerge and deployment pending."
     }
   ]
 }
