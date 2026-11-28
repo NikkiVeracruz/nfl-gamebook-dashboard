@@ -150,3 +150,22 @@ test("official report glossary has five leagues, sources and searchable distinct
  new (require("node:vm").Script)(page.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);
  assert.ok(page.includes("not a sportsbook settlement guide"));
 });
+
+test("glossary league disclosures default closed and open for matching searches and league selection",()=>{
+ const glossary=require("../command-center/glossary.js");
+ const page=fs.readFileSync(path.join(__dirname,"../command-center/glossary.html"),"utf8");
+ const vm=require("node:vm");
+ function node(tag){return {tag,children:[],value:"",open:false,textContent:"",append(...children){this.children.push(...children)},replaceChildren(){this.children=[]},addEventListener(name,fn){this[name]=fn},focus(){}}}
+ const ids=Object.fromEntries(["query","league","count","results","clear"].map(id=>[id,node(id)]));
+ ids.league.value="all";
+ vm.runInNewContext(page.match(/<script>\s*([\s\S]*?)<\/script>/)[1],{MegaGlossary:glossary,document:{getElementById:id=>ids[id],createElement:node}});
+ const rows=()=>ids.results.children;
+ assert.equal(rows().length,5);
+ assert.ok(rows().every(n=>n.tag==="details"&&!n.open&&n.children[0].tag==="summary"));
+ ids.query.value="blown save";ids.query.input();
+ assert.equal(rows().length,1);assert.equal(rows()[0].children[0].children[0].textContent,"MLB");assert.ok(rows()[0].open);
+ ids.clear.click();assert.equal(rows().length,5);assert.ok(rows().every(n=>!n.open));
+ ids.league.value="NHL";ids.league.change();assert.equal(rows().length,1);assert.ok(rows()[0].open);
+ ids.query.value="impossible-glossary-query";ids.query.input();assert.equal(rows()[0].tag,"p");
+ ids.clear.click();assert.ok(rows().every(n=>!n.open));
+});
