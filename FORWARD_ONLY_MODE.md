@@ -29,3 +29,7 @@ To restore historical backfill, first explicitly change or disable the forward-o
 ## NFL pending-game recovery
 
 A completed game whose report is delayed beyond the live display window is **not retained as an incomplete archive game**. NFL now maintains known unresolved games in monitor-state.json independently of the archive, keeping eligible games under review after rollover. Only verified gamebooks enter the archive; no historical backfill or other league changes. The queue is operational metadata, not a displayed archive.
+
+## Other professional league pending-report recovery
+
+Approved November 28, 2026: NBA, WNBA, NHL and MLB preserve previously observed unresolved outgoing games in separate `pending-games.json` queues (WNBA under `wnba/`). The existing recent and daily recovery workflows retry exact identities. Only freshly verified complete reports enter the published archive; incomplete records never appear there. Existing display windows, forward-only cutoffs and monitoring schedules are unchanged. Queues start empty; this is not a historical import. See PRJ-029 in the project register for testing and deployment evidence.
