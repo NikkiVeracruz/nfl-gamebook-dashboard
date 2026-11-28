@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**62 tracked items:** 39 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 10 not started · 3 open
+**63 tracked items:** 40 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 10 not started · 3 open
 
 | State | Meaning |
 |---|---|
@@ -391,6 +391,16 @@ User approved creating and publishing a searchable glossary for NFL, NBA, WNBA, 
 
 *Implementation evidence:* [command-center/glossary.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/glossary.html), [command-center/glossary.js](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/glossary.js), [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
 
+### PRJ-034 — Collapsible glossary league sections
+
+**Decision:** accepted · **Status:** implemented · **Area:** interface
+
+User approved November 28 making glossary league sections dropdowns similar to the main Mega Board. All five sections start collapsed; search or selection of a league opens matching sections automatically; clearing resets to collapsed. Keep terms, sources, search and league filters intact.
+
+*Notes:* Native details/summary with matching board styling, term counts and keyboard focus. DOM test doubles exercise initial collapse, search, filter, clear and empty states. Premerge and production checks pending. PR67 merged 6f3872e830844a2672dfbd28ec584aac24f28c75 after passing safety 46194677429. Register generation 46194719375 and replacement Pages deployment 46194731516 succeeded. Independent live browser testing not performed.
+
+*Implementation evidence:* [command-center/glossary.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/glossary.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
+
 
 ## Explicitly declined, removed, or superseded
 
@@ -573,15 +583,15 @@ User approved November 28 tackling monitoring frequency, NBA Cup matchups, archi
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [.github/workflows/project-governance-monitor.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/project-governance-monitor.yml), [project/drift_monitor.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/drift_monitor.py), [project/test_register.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/test_register.py)
 
-### PRJ-034 — Collapsible glossary league sections
+### PRJ-035 — Correct offseason status labels on Mega Board
 
 **Decision:** accepted · **Status:** not started · **Area:** interface
 
-User approved November 28 making glossary league sections dropdowns similar to the main Mega Board. All five sections start collapsed; search or selection of a league opens matching sections automatically; clearing resets to collapsed. Keep terms, sources, search and league filters intact.
+User reported MLB and WNBA incorrectly show paused/no games rather than offseason. Respect producer offseason flags and month fallback for inactive leagues, preserve active game/recovery and feed-error precedence, distinguish in-season idle status, and explain offseason recovery where applicable. No polling or archive changes.
 
-*Notes:* Native details/summary with matching board styling, term counts and keyboard focus. DOM test doubles exercise initial collapse, search, filter, clear and empty states. Premerge and production checks pending.
+*Notes:* Both MLB and WNBA main gamebooks feeds confirmed offseason=true, zero current games, November 28. Root cause pollInfo inactive branch bypassed existing offseason classification. Branch adds status precedence and regression assertions. Premerge and production validation pending.
 
-*Implementation evidence:* [command-center/glossary.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/glossary.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
 
 
 ## Suggested features / undecided requests
