@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**60 tracked items:** 37 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 10 not started · 3 open
+**60 tracked items:** 38 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 9 not started · 3 open
 
 | State | Meaning |
 |---|---|
@@ -307,7 +307,7 @@ All five leagues' current 2026 franchise lists are available in both the active-
 
 For every future Mega Board code/configuration change, develop on a task-specific branch, run tests before opening the pull request where possible, obtain a green read-only pre-merge safety check in every affected repository, review the PR, merge to main only after validation, then verify production deployment and existing monitoring. Do not weaken report discovery, tests, or GitHub error notifications.
 
-*Notes:* Explicit user approval November 23, 2026. CI workflows are read-only pull_request checks. Branch protection/rulesets cannot be assumed enabled; this is a mandatory documented working practice, not yet repository-enforced merge blocking. Staging checks complement, not replace, post-merge monitoring.
+*Notes:* Explicit user approval November 23, 2026. CI workflows are read-only pull_request checks. Branch protection/rulesets cannot be assumed enabled; this is a mandatory documented working practice, not yet repository-enforced merge blocking. Staging checks complement, not replace, post-merge monitoring. November 28, 2026: user explicitly authorizes merge and deployment of previously approved scope after applicable green safety checks and final diff review, without separate approval. Failed checks must be fixed within scope; material changes require approval. This is procedural authorization, not unattended merge automation.
 
 *Implementation evidence:* [DEVELOPMENT_WORKFLOW.md](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/DEVELOPMENT_WORKFLOW.md), [.github/workflows/pre-merge-safety.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/pre-merge-safety.yml), [.github/workflows/pre-merge-safety.yml](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/.github/workflows/pre-merge-safety.yml), [.github/workflows/pre-merge-safety.yml](https://github.com/NikkiVeracruz/nhl-gamebook-dashboard/blob/main/.github/workflows/pre-merge-safety.yml), [.github/workflows/pre-merge-safety.yml](https://github.com/NikkiVeracruz/mlb-gamebook-dashboard/blob/main/.github/workflows/pre-merge-safety.yml)
 
@@ -368,6 +368,16 @@ User approved November 28, 2026 extending post-rollover report recovery to every
 User approved replacing large cards with compact rows permanently, without a compact/standard toggle. Apply to current league sections, combined view and archive; preserve report links, statuses, clocks, searches, filters, archive cap, mobile usability and existing league/combined view controls.
 
 *Notes:* Branch implementation: single-column row list, matchup/date, status/score/clock and report columns; responsive stacking at narrow widths. No monitoring, data, individual league dashboard or verification changes. Premerge and production verification pending. PR62 merged 1e2bae44a2d80e14425766b35476d3822bf09ef4; premerge 46187930838, production search safety 46188206922, register generation 46188207006 and replacement Pages deployment 46188219639 all succeeded. Browser visual testing not independently performed.
+
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
+
+### PRJ-032 — Align Mega Board terminology with current archive and row layout
+
+**Decision:** accepted · **Status:** implemented · **Area:** interface
+
+User approved November 28 replacing outdated terminology with Game Archive, archived games, archive search, game rows, outstanding official reports and verified report sets; remove obsolete No report saved archive option. Preserve other filters and defensive warning for unexpected missing report links. No game data, retention or monitoring changes.
+
+*Notes:* PR63 merged 35ed6c99e0b0a5f5917a8d345a67b1779fea4f69 after safety run 46188642512 passed and final diff review. Production workflows started; deployment and generated register confirmation pending at recording time.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
 
@@ -552,16 +562,6 @@ User approved November 28 tackling monitoring frequency, NBA Cup matchups, archi
 *Notes:* PR59 merged 59cb78bb809f120d8c3d9e9c3877afa8663976a4 after exact-head safety run 46183608721 passed; search safety 46183965701, register generation 46183965719, replacement Pages deployment 46183978045 and independent missing-game audit 46184004444 passed. Initial Pages run cancelled by newer deployment. Governance run 46183965700 failed in offline integration test because it checked out the new JSON before generated Markdown was published; issue 60 created. User approved correcting coordination. Branch adds bounded fresh-main consistency retries before tests/audit; persistent mismatches still fail and alert. No schedule or safeguard reductions. Coordination repair premerge and production verification pending. Remaining four priorities not completed. PR61 merged 9bb029010f95127e5aabcd17ea64c72db4cb9953; safety 46184448896, governance 46187877598, register 46187877642 and Pages 46187907989 passed; zero governance findings.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [.github/workflows/project-governance-monitor.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/project-governance-monitor.yml), [project/drift_monitor.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/drift_monitor.py), [project/test_register.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/test_register.py)
-
-### PRJ-032 — Align Mega Board terminology with current archive and row layout
-
-**Decision:** accepted · **Status:** not started · **Area:** interface
-
-User approved November 28 replacing outdated terminology with Game Archive, archived games, archive search, game rows, outstanding official reports and verified report sets; remove obsolete No report saved archive option. Preserve other filters and defensive warning for unexpected missing report links. No game data, retention or monitoring changes.
-
-*Notes:* Branch changes and regression assertions prepared; premerge and production validation pending.
-
-*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
 
 
 ## Suggested features / undecided requests
