@@ -27,10 +27,22 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Read canonical newest decision register
+      - name: Read a coherent published decision register
         run: |
-          git fetch --depth=1 origin main
-          git reset --hard origin/main
+          # The generator and this monitor can start on the same push.
+          # Wait for matching published files; never regenerate locally to hide drift.
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            git fetch --depth=1 origin main
+            git reset --hard origin/main
+            if python project/render_register.py --check; then
+              exit 0
+            fi
+            if [[ "$attempt" != "12" ]]; then
+              sleep 10
+            fi
+          done
+          echo "::error::Published project register remained inconsistent after bounded retries"
+          exit 1
       - name: Regression-test monitor and decision authority safeguards
         run: |
           python -m unittest discover -s project -p 'test_register.py' -v
