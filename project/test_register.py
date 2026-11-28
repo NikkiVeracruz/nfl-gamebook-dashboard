@@ -42,10 +42,15 @@ class ProjectRegisterTests(unittest.TestCase):
         for ident in ("DEC-001", "DEC-002", "DEC-003", "DEC-004", "DEC-005"):
             self.assertEqual(by_id[ident]["decision"], "declined")
         for ident in ("IDEA-001", "IDEA-003", "IDEA-004", "IDEA-005",
-                      "IDEA-006", "IDEA-007", "IDEA-009", "IDEA-011"):
+                      "IDEA-006", "IDEA-007", "IDEA-011"):
             self.assertEqual(by_id[ident]["decision"], "declined")
             self.assertEqual(by_id[ident]["state"], "not_started")
             self.assertIn("Do not implement or proactively suggest", by_id[ident]["notes"])
+        # The November 23 veto was explicitly superseded by PRJ-028/029.
+        for ident in ("IDEA-009", "PRJ-028", "PRJ-029"):
+            self.assertEqual(by_id[ident]["decision"], "accepted")
+            self.assertEqual(by_id[ident]["state"], "implemented")
+        self.assertIn("Original rejection superseded", by_id["IDEA-009"]["notes"])
         self.assertIn("exclude player-statistics", by_id["PRJ-001"]["notes"])
         self.assertEqual(by_id["PRJ-017"]["state"], "implemented")
         # Separate NCAA link-only research was newly authorized; no NCAA

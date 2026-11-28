@@ -138,11 +138,18 @@ def audit_registry(data):
     must_decline = (
         "DEC-001", "DEC-002", "DEC-003", "DEC-004", "DEC-005",
         "IDEA-001", "IDEA-003", "IDEA-004", "IDEA-005",
-        "IDEA-006", "IDEA-007", "IDEA-009", "IDEA-011",
+        "IDEA-006", "IDEA-007", "IDEA-011",
     )
     for key in must_decline:
         if decisions.get(key, {}).get("decision") != "declined":
             raise ValueError(f"Explicit user veto lost: {key}")
+    # Explicit later user approvals supersede the original IDEA-009 veto.
+    for key in ("IDEA-009", "PRJ-028", "PRJ-029"):
+        row = decisions.get(key, {})
+        if row.get("decision") != "accepted" or row.get("state") != "implemented":
+            raise ValueError(f"Approved pending-report recovery decision lost: {key}")
+    if "Original rejection superseded" not in decisions["IDEA-009"].get("notes", ""):
+        raise ValueError("Pending-report decision history lost")
     for f in rows:
         if f["decision"] in ("not_decided", "declined", "deferred") and f["state"] == "implemented":
             raise ValueError(f"Unapproved or declined proposal marked implemented: {f['id']}")
