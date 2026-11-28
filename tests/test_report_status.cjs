@@ -169,3 +169,24 @@ test("glossary league disclosures default closed and open for matching searches 
  ids.query.value="impossible-glossary-query";ids.query.input();assert.equal(rows()[0].tag,"p");
  ids.clear.click();assert.ok(rows().every(n=>!n.open));
 });
+
+test("offseason label respects explicit feed status and never conceals active monitoring or errors",()=>{
+ const html=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
+ const source=html.slice(html.indexOf("function leagueMonitoring("),html.indexOf("function render()"));
+ const vm=require("node:vm");
+ const monitor=vm.runInNewContext(source+"\nleagueMonitoring",{currentMonthET:()=>11});
+ const summer={months:[5,6,7,8,9,10]}, winter={months:[10,11,12,1,2,3,4,5,6]};
+ const idle={active:false,pending_recent:0,pending_all:0};
+ assert.equal(monitor(summer,{offseason:true,pollInfo:idle}).label,"OFFSEASON");
+ assert.equal(monitor(summer,{offseason:true,pollInfo:{...idle,pending_all:1}}).label,"OFFSEASON");
+ assert.equal(monitor(summer,{offseason:true,pollInfo:{...idle,active:true,pending_recent:1}}).label,"WAITING FOR REPORTS");
+ assert.equal(monitor(summer,{offseason:true,pollInfo:{...idle,active:true}}).label,"MONITORING");
+ assert.equal(monitor(summer,{offseason:true,error:true}).label,"FEED UNAVAILABLE");
+ assert.equal(monitor(winter,{offseason:false,pollInfo:idle}).label,"PAUSED · NO GAMES");
+ assert.equal(monitor(winter,{pollInfo:{...idle,pending_all:1}}).label,"PAUSED · DAILY RECOVERY");
+ assert.equal(monitor(summer,{pollInfo:idle}).label,"OFFSEASON");
+ assert.equal(monitor(summer,{offseason:false,pollInfo:idle}).label,"PAUSED · NO GAMES");
+ assert.equal(monitor(winter,{}).label,"MONITORING STATUS UNKNOWN");
+ assert.equal(monitor(summer,{offseason:true}).active,false);
+ assert.ok(html.includes("League is in its offseason. Outstanding official reports receive daily recovery checks."));
+});
