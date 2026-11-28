@@ -126,3 +126,27 @@ test("archive terminology matches forward-only retention without missing-report 
   assert.ok(html.includes('id="history-status"'));
   assert.ok(html.includes('found.slice(0,200)'));
 });
+
+test("official report glossary has five leagues, sources and searchable distinct meanings",()=>{
+ const glossary=require("../command-center/glossary.js");
+ assert.deepEqual(Object.keys(glossary.data),["NFL","NBA","WNBA","NHL","MLB"]);
+ for(const [league,info] of Object.entries(glossary.data)){
+   assert.ok(info.terms.length>=30);
+   assert.ok(info.note&&info.sources.length);
+   for(const [,url] of info.sources)assert.equal(new URL(url).protocol,"https:");
+   for(const term of info.terms)for(const k of ["abbr","name","definition","section"])assert.ok(term[k],league+" "+k);
+   assert.equal(glossary.search(league,"").length,info.terms.length);
+ }
+ assert.ok(glossary.search("MLB","BS").some(t=>t.abbr==="BS"&&t.name==="Blown save"));
+ assert.ok(glossary.search("NHL","BS").some(t=>t.abbr==="BS"&&t.name==="Blocked shots"));
+ assert.ok(glossary.search("NBA","blocked shots").some(t=>t.abbr==="BS / BLK"));
+ assert.ok(glossary.search("NFL","comb").some(t=>t.abbr==="COMB"));
+ assert.ok(glossary.search("WNBA","minutes").some(t=>t.abbr==="MIN"));
+ assert.deepEqual(glossary.search("all","impossible-glossary-query"),[]);
+ const board=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
+ const page=fs.readFileSync(path.join(__dirname,"../command-center/glossary.html"),"utf8");
+ assert.ok(board.includes('href="./glossary.html"'));
+ assert.ok(page.includes('href="./index.html"')&&page.includes('src="./glossary.js"'));
+ new (require("node:vm").Script)(page.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);
+ assert.ok(page.includes("not a sportsbook settlement guide"));
+});
