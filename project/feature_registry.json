@@ -1591,7 +1591,7 @@
       "title": "Searchable official sports statistics glossary",
       "area": "interface",
       "decision": "accepted",
-      "state": "not_started",
+      "state": "implemented",
       "summary": "User approved creating and publishing a searchable glossary for NFL, NBA, WNBA, NHL and MLB, with report-section guidance, cross-sport abbreviations, interpretation notes and official references. Static content only; no settlement rules, runtime feeds, archive changes or paid services.",
       "evidence": [
         {
@@ -1611,7 +1611,7 @@
           "path": "tests/test_report_status.cjs"
         }
       ],
-      "notes": "231 league-specific entries (NFL 56, NBA 33, WNBA 32, NHL 46, MLB 64). Reviewed NFL PDF including drive and defensive charts, separate NBA/WNBA scorer PDFs, NHL GS/ES and indexed official MLB Gameday box headings plus MLB glossary references. Full dynamic MLB play-by-play and API responses inaccessible; related standard terminology labeled accordingly. Branch tests prepared; premerge and deployment pending."
+      "notes": "231 league-specific entries (NFL 56, NBA 33, WNBA 32, NHL 46, MLB 64). Reviewed NFL PDF including drive and defensive charts, separate NBA/WNBA scorer PDFs, NHL GS/ES and indexed official MLB Gameday box headings plus MLB glossary references. Full dynamic MLB play-by-play and API responses inaccessible; related standard terminology labeled accordingly. Branch tests prepared; premerge and deployment pending. PR65 merged 8d9934b468b112260831b4d10ef64028bc0029cb after exact-head premerge safety 46189924060 passed and diff reviewed. Production search safety 46190952496 and register regeneration 46190952488 succeeded. Initial Pages deployment cancelled; replacement deployment 46190967175 succeeded. Independent live browser interaction testing not performed."
     }
   ]
 }
