@@ -1,12 +1,12 @@
 {
   "scope": "live implementation drift; no user decisions modified",
-  "checked_at": "2026-11-28T11:59:32.388449+00:00",
+  "checked_at": "2026-11-28T20:43:43.969497+00:00",
   "status": "pass",
   "checks": [
     {
       "check": "Canonical user decisions",
       "status": "pass",
-      "detail": "56 tracked decisions/requirements"
+      "detail": "58 tracked decisions/requirements"
     },
     {
       "check": "Readable register matches JSON",
@@ -56,7 +56,7 @@
     {
       "check": "Implementation evidence files still present",
       "status": "pass",
-      "detail": "104 cited files checked"
+      "detail": "117 cited files checked"
     }
   ],
   "failure_count": 0,
