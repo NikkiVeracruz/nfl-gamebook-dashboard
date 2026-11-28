@@ -1546,14 +1546,14 @@
           "path": "project/test_register.py"
         }
       ],
-      "notes": "PR59 merged 59cb78bb809f120d8c3d9e9c3877afa8663976a4 after exact-head safety run 46183608721 passed; search safety 46183965701, register generation 46183965719, replacement Pages deployment 46183978045 and independent missing-game audit 46184004444 passed. Initial Pages run cancelled by newer deployment. Governance run 46183965700 failed in offline integration test because it checked out the new JSON before generated Markdown was published; issue 60 created. User approved correcting coordination. Branch adds bounded fresh-main consistency retries before tests/audit; persistent mismatches still fail and alert. No schedule or safeguard reductions. Coordination repair premerge and production verification pending. Remaining four priorities not completed."
+      "notes": "PR59 merged 59cb78bb809f120d8c3d9e9c3877afa8663976a4 after exact-head safety run 46183608721 passed; search safety 46183965701, register generation 46183965719, replacement Pages deployment 46183978045 and independent missing-game audit 46184004444 passed. Initial Pages run cancelled by newer deployment. Governance run 46183965700 failed in offline integration test because it checked out the new JSON before generated Markdown was published; issue 60 created. User approved correcting coordination. Branch adds bounded fresh-main consistency retries before tests/audit; persistent mismatches still fail and alert. No schedule or safeguard reductions. Coordination repair premerge and production verification pending. Remaining four priorities not completed. PR61 merged 9bb029010f95127e5aabcd17ea64c72db4cb9953; safety 46184448896, governance 46187877598, register 46187877642 and Pages 46187907989 passed; zero governance findings."
     },
     {
       "id": "PRJ-031",
       "title": "Compact rows as the standard Mega Board game display",
       "area": "interface",
       "decision": "accepted",
-      "state": "not_started",
+      "state": "implemented",
       "summary": "User approved replacing large cards with compact rows permanently, without a compact/standard toggle. Apply to current league sections, combined view and archive; preserve report links, statuses, clocks, searches, filters, archive cap, mobile usability and existing league/combined view controls.",
       "evidence": [
         {
@@ -1565,7 +1565,26 @@
           "path": "tests/test_report_status.cjs"
         }
       ],
-      "notes": "Branch implementation: single-column row list, matchup/date, status/score/clock and report columns; responsive stacking at narrow widths. No monitoring, data, individual league dashboard or verification changes. Premerge and production verification pending."
+      "notes": "Branch implementation: single-column row list, matchup/date, status/score/clock and report columns; responsive stacking at narrow widths. No monitoring, data, individual league dashboard or verification changes. Premerge and production verification pending. PR62 merged 1e2bae44a2d80e14425766b35476d3822bf09ef4; premerge 46187930838, production search safety 46188206922, register generation 46188207006 and replacement Pages deployment 46188219639 all succeeded. Browser visual testing not independently performed."
+    },
+    {
+      "id": "PRJ-032",
+      "title": "Align Mega Board terminology with current archive and row layout",
+      "area": "interface",
+      "decision": "accepted",
+      "state": "not_started",
+      "summary": "User approved November 28 replacing outdated terminology with Game Archive, archived games, archive search, game rows, outstanding official reports and verified report sets; remove obsolete No report saved archive option. Preserve other filters and defensive warning for unexpected missing report links. No game data, retention or monitoring changes.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/index.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_report_status.cjs"
+        }
+      ],
+      "notes": "Branch changes and regression assertions prepared; premerge and production validation pending."
     }
   ]
 }
