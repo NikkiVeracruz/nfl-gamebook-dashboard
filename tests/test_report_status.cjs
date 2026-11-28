@@ -74,7 +74,7 @@ test("Mega Board integrates the status model, counts, filters and existing clock
   const html=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
   for(const text of [
     'src="./report-status.js"',"MegaReports.assess(g,l)",'id="partial"',
-    'Complete report sets','Partial reports','Final, awaiting reports',
+    'Verified report sets','Partial reports','Final, awaiting reports',
     '<option value="verified">','<option value="partial">','<option value="pending">',
     '<option value="waiting">','<option value="live">','<option value="scheduled">',
     "report.docs","doc.state",
@@ -112,4 +112,17 @@ test("compact rows preserve current and archive information without a display to
   assert.ok(html.includes(".cards{display:grid;grid-template-columns:minmax(0,1fr)"));
   assert.ok(html.includes('id="sectionView"')&&html.includes('id="combinedView"'));
   assert.ok(!html.includes('id="compactView"'));
+});
+
+test("archive terminology matches forward-only retention without missing-report filter",()=>{
+  const html=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
+  const vm=require("node:vm");
+  new vm.Script(html.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);
+  for(const wording of ["Game Archive","Archive search","Archived games are stored separately","Verified report sets","Outstanding official reports","Report link unavailable","all required official reports verified"])
+    assert.ok(html.includes(wording),wording);
+  for(const outdated of ["Historical Archive","Historical records","No report saved","Older missing reports","Complete report sets","game card",'status==="missing"','<option value="missing">'])
+    assert.ok(!html.includes(outdated),outdated);
+  assert.ok(html.includes('if(status==="available"&&!links.length)continue;'));
+  assert.ok(html.includes('id="history-status"'));
+  assert.ok(html.includes('found.slice(0,200)'));
 });
