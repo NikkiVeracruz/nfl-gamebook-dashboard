@@ -830,11 +830,11 @@
       "id": "IDEA-009",
       "title": "Temporary pending-reports retry queue",
       "area": "suggestion",
-      "decision": "declined",
-      "state": "not_started",
-      "summary": "Allow report URLs delayed beyond the current window to be recovered later using a bounded private queue, without archiving an incomplete or unverified game.",
+      "decision": "accepted",
+      "state": "implemented",
+      "summary": "Allow report URLs delayed beyond the current window to be recovered later using a bounded private queue, without archiving an incomplete or unverified game. Implemented through PRJ-028 and PRJ-029.",
       "evidence": [],
-      "notes": "Mitigates RISK-001; not approved or implemented. User explicitly declined this suggested change on 2026-11-23. It was proposed but never approved. Do not implement or proactively suggest it again; reconsider only if the user explicitly requests a review."
+      "notes": "Mitigates RISK-001; not approved or implemented. User explicitly declined this suggested change on 2026-11-23. It was proposed but never approved. Do not implement or proactively suggest it again; reconsider only if the user explicitly requests a review. Original rejection superseded by explicit later approvals PRJ-028 and PRJ-029; operational pending queues are deployed across all five leagues."
     },
     {
       "id": "IDEA-010",
@@ -896,7 +896,7 @@
           "path": "FORWARD_ONLY_MODE.md"
         }
       ],
-      "notes": "Do not silently backfill historical games. IDEA-009 is an unapproved possible mitigation."
+      "notes": "Original risk mitigated for previously observed games by PRJ-028 and PRJ-029; the November 23 rejection was superseded. Residual risk remains for undiscovered games, identity conflicts and prolonged source failures. No historical backfill."
     },
     {
       "id": "RISK-002",
@@ -930,7 +930,7 @@
           "path": "FORWARD_ONLY_MODE.md"
         }
       ],
-      "notes": ""
+      "notes": "User approved correction November 28; branch updates help wording; production verification pending."
     },
     {
       "id": "GOV-001",
@@ -1407,6 +1407,21 @@
         }
       ],
       "notes": "Nov28 audit: archive-dependent recovery was incompatible with complete-only archives in all four leagues. Branch-first PR7 in each repository, exact-head premerge runs NBA 46181404030, NHL 46181488894, MLB 46181492397 all completed success. Reviewed workflow diff and code. Merged NBA dc052d5af322d994eb9b721b34cb7cf57049c390, NHL 5fe6dfbaa12eaf342596bc26b8a289df00eaa65d, MLB 1cca546920c8393b8e07a7b3d888b65deafc019d. Production rollover runs NBA/WNBA 46181974595 (both jobs), NHL 46181979422, MLB 46181984629 succeeded; logs confirm pending retry executed, zero pending games eligible, no archive loss (NBA 40 to 40, WNBA 0 to 0, NHL 42 to 42, MLB 0 to 0), exact Nov27–29 ET current windows. Forward-only regression runs 46181974691, 46181979450, 46181984677 all passed. Pages deployments NBA/WNBA 46181973709, NHL 46181978705 and MLB 46181983547 independently confirmed completed success; rendered browser not independently tested. Operational queues begin empty and capture previously observed outgoing games going forward. Recent recovery bounded to eight candidates/run within original seven-day policy; older daily recovery four candidates/run. NBA/WNBA exact match/date official PDF, NHL both verified report types, MLB real official API verification and both links; fresh complete observation required. No actual overdue game occurred during this production check, so successful real-world recovery remains unproven; offline regression tests cover retention/recovery and rejection. Same-ID rescheduling or label conflicts can remain unresolved pending identity confirmation; no guesses. Existing schedules and failure notifications unchanged; no additional watchdogs, paid services, backfill or NCAA changes."
+    },
+    {
+      "id": "PRJ-030",
+      "title": "Remaining priority improvements and validation",
+      "area": "governance",
+      "decision": "accepted",
+      "state": "not_started",
+      "summary": "User approved November 28 tackling monitoring frequency, NBA Cup matchups, archive help text, superseded registry decisions, delayed-report recovery validation and unusual NFL scheduling/playoffs.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/index.html"
+        }
+      ],
+      "notes": "Documentation correction staged; merge, deployment, scheduling changes and live validation pending. Future events cannot be proven before occurrence. Preserve monitoring, official verification and forward-only policy."
     }
   ]
 }
