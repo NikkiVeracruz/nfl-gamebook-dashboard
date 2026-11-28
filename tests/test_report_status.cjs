@@ -90,3 +90,26 @@ test("NFL: official extensionless Packers gamebook requires identity proof",()=>
   assert.equal(reports.assess({...g,pdf_verification:undefined},"NFL").category,"pending");
   assert.equal(reports.assess({...g,pdf_url:"https://static.clubs.nfl.com/image/upload/unknown/abc"},"NFL").category,"pending");
 });
+
+test("compact rows preserve current and archive information without a display toggle",()=>{
+  const html=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
+  const vm=require("node:vm");
+  const script=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+  new vm.Script(script);
+  const current=script.slice(script.indexOf("function card("),script.indexOf("function filteredGames("));
+  const archive=script.slice(script.indexOf("function historyRender("),script.indexOf("function refreshHistoryFilters("));
+  for(const part of [current,archive]){
+    for(const cls of ["game-match","game-status","game-reports"])
+      assert.ok(part.includes(cls), "missing "+cls);
+    assert.ok(part.includes("c.append(match,status,reports)"));
+    assert.ok(part.includes('a.target="_blank"'));
+  }
+  assert.ok(current.includes("report.docs"));
+  assert.ok(current.includes("doc.state"));
+  assert.ok(current.includes("status.append(clock)"));
+  assert.ok(current.includes("Game details"));
+  assert.ok(archive.includes("found.slice(0,200)"));
+  assert.ok(html.includes(".cards{display:grid;grid-template-columns:minmax(0,1fr)"));
+  assert.ok(html.includes('id="sectionView"')&&html.includes('id="combinedView"'));
+  assert.ok(!html.includes('id="compactView"'));
+});

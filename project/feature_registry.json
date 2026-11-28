@@ -1547,6 +1547,25 @@
         }
       ],
       "notes": "PR59 merged 59cb78bb809f120d8c3d9e9c3877afa8663976a4 after exact-head safety run 46183608721 passed; search safety 46183965701, register generation 46183965719, replacement Pages deployment 46183978045 and independent missing-game audit 46184004444 passed. Initial Pages run cancelled by newer deployment. Governance run 46183965700 failed in offline integration test because it checked out the new JSON before generated Markdown was published; issue 60 created. User approved correcting coordination. Branch adds bounded fresh-main consistency retries before tests/audit; persistent mismatches still fail and alert. No schedule or safeguard reductions. Coordination repair premerge and production verification pending. Remaining four priorities not completed."
+    },
+    {
+      "id": "PRJ-031",
+      "title": "Compact rows as the standard Mega Board game display",
+      "area": "interface",
+      "decision": "accepted",
+      "state": "not_started",
+      "summary": "User approved replacing large cards with compact rows permanently, without a compact/standard toggle. Apply to current league sections, combined view and archive; preserve report links, statuses, clocks, searches, filters, archive cap, mobile usability and existing league/combined view controls.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/index.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_report_status.cjs"
+        }
+      ],
+      "notes": "Branch implementation: single-column row list, matchup/date, status/score/clock and report columns; responsive stacking at narrow widths. No monitoring, data, individual league dashboard or verification changes. Premerge and production verification pending."
     }
   ]
 }
