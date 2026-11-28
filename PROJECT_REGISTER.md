@@ -539,9 +539,9 @@ Explicitly authorized but not implemented or deployed; status and evidence remai
 
 User approved November 28 tackling monitoring frequency, NBA Cup matchups, archive help text, superseded registry decisions, delayed-report recovery validation and unusual NFL scheduling/playoffs.
 
-*Notes:* Documentation correction staged; merge, deployment, scheduling changes and live validation pending. Future events cannot be proven before occurrence. Preserve monitoring, official verification and forward-only policy. Initial pre-merge run 46183175660 failed because test_register.py still enforced the superseded IDEA-009 veto. Corrected that test and the corresponding daily drift-monitor invariant to require the newer explicit approvals while retaining every other veto. Retest pending.
+*Notes:* PR59 merged 59cb78bb809f120d8c3d9e9c3877afa8663976a4 after exact-head safety run 46183608721 passed; search safety 46183965701, register generation 46183965719, replacement Pages deployment 46183978045 and independent missing-game audit 46184004444 passed. Initial Pages run cancelled by newer deployment. Governance run 46183965700 failed in offline integration test because it checked out the new JSON before generated Markdown was published; issue 60 created. User approved correcting coordination. Branch adds bounded fresh-main consistency retries before tests/audit; persistent mismatches still fail and alert. No schedule or safeguard reductions. Coordination repair premerge and production verification pending. Remaining four priorities not completed.
 
-*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html)
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [.github/workflows/project-governance-monitor.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/project-governance-monitor.yml), [project/drift_monitor.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/drift_monitor.py), [project/test_register.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/test_register.py)
 
 
 ## Suggested features / undecided requests
@@ -599,7 +599,7 @@ Official-document and schedule checks verify coverage, source format, and identi
 
 Mega Board help sidebar includes pre-cleanup historical-search wording. Should be updated to accurately describe forward-only retention without changing approved features.
 
-*Notes:* User approved correction November 28; branch updates help wording; production verification pending.
+*Notes:* Help wording corrected in PR59; premerge safety passed and replacement Pages deployment 46183978045 succeeded. Browser rendering not independently tested.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [FORWARD_ONLY_MODE.md](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/FORWARD_ONLY_MODE.md)
 
