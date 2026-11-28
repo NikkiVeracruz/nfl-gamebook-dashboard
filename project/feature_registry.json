@@ -1308,6 +1308,105 @@
         }
       ],
       "notes": "Nov25/26 Rams incident: last known game in a1ca3c084c70b6a201f1d72f79a07abc06c810a7; schedule warning run45752215327, watchdog healthy run45756996772; forward-only purge prevents incomplete archive-based retries. Rollover already occurred. Official Packers game center https://www.packers.com/game-day/2026/reg-week12/packers-at-rams/ links https://static.clubs.nfl.com/image/upload/packers/k39qtefpy28qk4wyi6lt; independently inspected first page, November 25 2026 Packers 13 Rams 26. Proposed exact independent scoreboard reconciliation only for observed official NFL URLs, narrow verified Packers club fallback with full PDF identity, operational pending queue seeded solely with already tracked Rams game, calendar and existing watchdog integration, document/UI verification compatibility. No new watchdog, schedule reduction, historical backfill, NCAA or other league changes. Branch tests, read-only live proof, merge and production verification outstanding. Initial pre-merge run45760154417 passed targeted offline tests and verified the newly available central NFL gamebook https://static.www.nfl.com/image/upload/v1795667766/gamecenter/abbf28ed-4feb-11f1-abca-2c54536568a9.pdf for exact Rams game. Added separate live club fallback proof and regression coverage for ambiguous independent events, preserved final observations and document/UI link markers; final validation pending. Final exact-head premerge run https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/actions/runs/45760269726 succeeded (9 pending tests, 16 calendar tests, 3 rollover tests, 13 document verification tests, 5 adaptive health tests and existing checks); separately verified central NFL PDF and exact official club PDF first page teams/date/final scores. PR56 merged 2c60f41b82c3292a0b3e6935a2ea6a90be40ee02 after review. Calendar controller45760328263, forward-only regressions45760328114, document verification45760328131 and register generation45760328124 succeeded. Controller bootstrapped production NFL run https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/actions/runs/45760364476, completed success. Logs confirmed recovered pending Packers–Rams, archive safety gate 13 prior to 14 proposed, and successful bounded push retry after concurrent publication. Main archive at 092719004e3e5c124ab8a4c50dc02ed982a1739b verified 14 records; exact Rams final 13–26, date Nov25, central official gamebook URL, absent from pending queue. New queue holds 15 current games, none confirmed final awaiting report. No restored historical data; one already tracked eligible game recovered. Pages run45760422981 initiated; rendered browser not independently tested. Club fallback limited to verified Packers route; other clubs not assumed. GitHub scheduler delays remain, watchdog guard retained. NCAA stays paused, other league code unchanged."
+    },
+    {
+      "id": "PRJ-029",
+      "title": "Forward-only pending-report recovery for NBA, WNBA, NHL and MLB",
+      "area": "recovery",
+      "decision": "accepted",
+      "state": "implemented",
+      "summary": "User approved November 28, 2026 extending post-rollover report recovery to every remaining professional league that benefits. Keep previously observed incomplete outgoing games in separate operational queues; retry using existing monitoring and daily older recovery; publish only when required reports and completion are verified. Keep original three-day display windows, archive cutoffs, safeguards and monitoring schedules. NFL already has separate pending recovery (PRJ-028). No historical backfill or NCAA work.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "pending-games.json"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "three_day_window.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "adaptive_monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "recover_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "tests/test_pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": ".github/workflows/three-day-rollover.yml"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "pending-games.json"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "three_day_window.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "adaptive_monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "recover_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "tests/test_pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": ".github/workflows/three-day-rollover.yml"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "pending-games.json"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "three_day_window.py"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "adaptive_monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "recover_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "tests/test_pending_reports.py"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": ".github/workflows/three-day-rollover.yml"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "wnba/pending-games.json"
+        }
+      ],
+      "notes": "Nov28 audit: archive-dependent recovery was incompatible with complete-only archives in all four leagues. Branch-first PR7 in each repository, exact-head premerge runs NBA 46181404030, NHL 46181488894, MLB 46181492397 all completed success. Reviewed workflow diff and code. Merged NBA dc052d5af322d994eb9b721b34cb7cf57049c390, NHL 5fe6dfbaa12eaf342596bc26b8a289df00eaa65d, MLB 1cca546920c8393b8e07a7b3d888b65deafc019d. Production rollover runs NBA/WNBA 46181974595 (both jobs), NHL 46181979422, MLB 46181984629 succeeded; logs confirm pending retry executed, zero pending games eligible, no archive loss (NBA 40 to 40, WNBA 0 to 0, NHL 42 to 42, MLB 0 to 0), exact Nov27–29 ET current windows. Forward-only regression runs 46181974691, 46181979450, 46181984677 all passed. Pages deployments 46181973709, 46181978705, 46181983547 initiated, final outcome to verify. Operational queues begin empty and capture previously observed outgoing games going forward. Recent recovery bounded to eight candidates/run within original seven-day policy; older daily recovery four candidates/run. NBA/WNBA exact match/date official PDF, NHL both verified report types, MLB real official API verification and both links; fresh complete observation required. No actual overdue game occurred during this production check, so successful real-world recovery remains unproven; offline regression tests cover retention/recovery and rejection. Same-ID rescheduling or label conflicts can remain unresolved pending identity confirmation; no guesses. Existing schedules and failure notifications unchanged; no additional watchdogs, paid services, backfill or NCAA changes."
     }
   ]
 }
