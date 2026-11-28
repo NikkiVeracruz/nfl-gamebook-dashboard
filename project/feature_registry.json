@@ -1147,7 +1147,7 @@
           "path": ".github/workflows/pre-merge-safety.yml"
         }
       ],
-      "notes": "Explicit user approval November 23, 2026. CI workflows are read-only pull_request checks. Branch protection/rulesets cannot be assumed enabled; this is a mandatory documented working practice, not yet repository-enforced merge blocking. Staging checks complement, not replace, post-merge monitoring."
+      "notes": "Explicit user approval November 23, 2026. CI workflows are read-only pull_request checks. Branch protection/rulesets cannot be assumed enabled; this is a mandatory documented working practice, not yet repository-enforced merge blocking. Staging checks complement, not replace, post-merge monitoring. November 28, 2026: user explicitly authorizes merge and deployment of previously approved scope after applicable green safety checks and final diff review, without separate approval. Failed checks must be fixed within scope; material changes require approval. This is procedural authorization, not unattended merge automation."
     },
     {
       "id": "NCAA-POC-001",
@@ -1572,7 +1572,7 @@
       "title": "Align Mega Board terminology with current archive and row layout",
       "area": "interface",
       "decision": "accepted",
-      "state": "not_started",
+      "state": "implemented",
       "summary": "User approved November 28 replacing outdated terminology with Game Archive, archived games, archive search, game rows, outstanding official reports and verified report sets; remove obsolete No report saved archive option. Preserve other filters and defensive warning for unexpected missing report links. No game data, retention or monitoring changes.",
       "evidence": [
         {
@@ -1584,7 +1584,7 @@
           "path": "tests/test_report_status.cjs"
         }
       ],
-      "notes": "Branch changes and regression assertions prepared; premerge and production validation pending."
+      "notes": "PR63 merged 35ed6c99e0b0a5f5917a8d345a67b1779fea4f69 after safety run 46188642512 passed and final diff review. Production workflows started; deployment and generated register confirmation pending at recording time."
     }
   ]
 }
