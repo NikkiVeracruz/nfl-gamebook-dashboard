@@ -215,3 +215,32 @@ test("competition labels are based on exact game identifiers and explicit source
  assert.ok(html.includes("competitionLabel(item.g,item.league,"));
  assert.ok(html.includes("found.slice(0,200)"));
 });
+
+test("game context labels omit unknown or mismatched metadata and distinguish exceptional finals",()=>{
+ const html=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
+ const vm=require("node:vm");
+ const ctx=vm.runInNewContext(html.slice(html.indexOf("function competitionLabel("),html.indexOf("function card("))+"\ncontextLabels");
+ const check=(g,l,e,want)=>assert.deepEqual(Array.from(ctx(g,l,e)),want);
+ check({status:"Final",final_period:6},"NBA",null,["2OT"]);
+ check({status:"Final",final_period:5},"NFL",null,["OT"]);
+ check({status:"Final",final_period:5},"WNBA",null,["OT"]);
+ check({status:"OFF",finish_type:"SO",final_period:5},"NHL",null,["Shootout"]);
+ check({status:"OFF",finish_type:"OT",final_period:5},"NHL",null,["2OT"]);
+ check({status:"Final",scheduled_innings:7,final_inning:8,doubleheader:true,game_number:2},"MLB",null,["8 innings","Game 2"]);
+ check({status:"Final",final_inning:10},"MLB",null,[]);
+ check({status:"Postponed",final_period:5},"NBA",null,["Postponed"]);
+ check({status:"Suspended"},"MLB",null,["Suspended"]);
+ check({status:"Cancelled"},"NFL",null,["Cancelled"]);
+ check({status:"Delayed"},"NHL",null,["Delayed"]);
+ check({status:"Rescheduled"},"WNBA",null,["Rescheduled"]);
+ check({slug:"bears-at-lions-2026-post-1",playoff_note:"Wild Card"},"NFL",null,["Wild Card"]);
+ check({id:"2026030415"},"NHL",null,["Stanley Cup Final · Game 5"]);
+ check({id:"123",competition:"playoffs",playoff_note:"Conference Finals - Game 4"},"NBA",null,["Conference Finals · Game 4"]);
+ check({id:"123",competition:"playoffs",playoff_note:"WNBA Finals - Game 2"},"WNBA",null,["WNBA Finals · Game 2"]);
+ check({game_type:"W",playoff_note:"World Series Game 3"},"MLB",null,["Game 3"]);
+ check({id:"123"},"NBA",{id:"456",status:{period:5,type:{completed:true}}},[]);
+ check({game_number:2},"MLB",null,[]);
+ assert.ok(html.includes("appendGameContext(match,g,l,info.event)"));
+ assert.ok(html.includes("appendGameContext(match,item.g,item.league,"));
+ assert.ok(html.includes('st=exception&&exception!=="Rescheduled"?"exception"'));
+});
