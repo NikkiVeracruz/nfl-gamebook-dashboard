@@ -244,3 +244,36 @@ test("game context labels omit unknown or mismatched metadata and distinguish ex
  assert.ok(html.includes("appendGameContext(match,item.g,item.league,"));
  assert.ok(html.includes('st=exception&&exception!=="Rescheduled"?"exception"'));
 });
+
+test("agent filters, scores and score identity fail closed",()=>{
+ const vm=require("node:vm"),src=fs.readFileSync(path.join(__dirname,"../command-center/game-reference.js"),"utf8");
+ const ctx=vm.runInNewContext(src+"\n({matchesDate,matchesRole,verifiedScore,periodRows,exactContextEvent})",{MegaSearch:require("../command-center/search.js")});
+ const day=new Date("2026-11-29T02:00:00Z");
+ assert.equal(ctx.matchesDate({date:"2026-11-28"},"today","","",day),true);
+ assert.equal(ctx.matchesDate({date:"2026-11-27"},"week","","",day),true);
+ assert.equal(ctx.matchesDate({date:"2026-11-28"},"all","2026-11-29","2026-11-27",day),false);
+ assert.equal(ctx.matchesRole({label:"Denver Nuggets @ Boston Celtics"},"NBA","Boston Celtics","home"),true);
+ assert.equal(ctx.matchesRole({label:"Denver Nuggets @ Boston Celtics"},"NBA","Boston Celtics","away"),false);
+ const g={id:"123",status:"Final",away_score:10,home_score:12,period_scores:{away:[2,2,3,3],home:[3,3,3,3]}};
+ assert.equal(ctx.verifiedScore(g,"NBA").away,10);
+ assert.equal(ctx.periodRows(g,"NBA").names.length,4);
+ assert.equal(ctx.periodRows({...g,home_score:11},"NBA"),null);
+ const e={id:"123",status:{type:{state:"post",completed:true,name:"STATUS_FINAL"}},competitions:[{competitors:[{homeAway:"away",score:"11"},{homeAway:"home",score:"12"}]}]};
+ assert.equal(ctx.verifiedScore(g,"NBA",e).conflict,true);
+ assert.equal(ctx.verifiedScore(g,"NBA",{...e,id:"456"}).away,10);
+ assert.equal(ctx.exactContextEvent({id:"123",doubleheader:true},"MLB",e),null);
+ const html=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
+ for(const id of ["competitionFilter","sideFilter","dateFilter","timeZone","history-from","history-to","history-competition","history-side","history-date","resetCurrent","resetHistory","history-warning"])assert.ok(html.includes('id="'+id+'"'),id);
+ assert.ok(html.includes("gameFeedback(reports,g,l)"));
+ assert.ok(html.includes("appendPeriodTable(c,item.g,item.league,ev)"));
+ assert.ok(html.includes("historyFeeds[cfg.id]??=[]"));
+ new vm.Script(html.match(/<script>\s*([\s\S]*?)<\/script>/)[1]);
+});
+test("expanded reference includes all six requested guide categories for each league",()=>{
+ const glossary=require("../command-center/glossary.js");
+ for(const l of Object.keys(glossary.data)){
+   const sections=new Set(glossary.data[l].terms.map(t=>t.section));
+   for(const section of ["Commonly confused statistics","Statistical calculations","Gamebook navigation","Game structure","Cross-sport distinctions"])assert.ok(sections.has(section),l+" "+section);
+   assert.ok(glossary.data[l].sources.some(([name])=>name==="Official rules"));
+ }
+});
