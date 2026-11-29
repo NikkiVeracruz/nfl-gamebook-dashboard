@@ -1637,7 +1637,7 @@
       "title": "Correct offseason status labels on Mega Board",
       "area": "interface",
       "decision": "accepted",
-      "state": "not_started",
+      "state": "implemented",
       "summary": "User reported MLB and WNBA incorrectly show paused/no games rather than offseason. Respect producer offseason flags and month fallback for inactive leagues, preserve active game/recovery and feed-error precedence, distinguish in-season idle status, and explain offseason recovery where applicable. No polling or archive changes.",
       "evidence": [
         {
@@ -1649,7 +1649,38 @@
           "path": "tests/test_report_status.cjs"
         }
       ],
-      "notes": "Both MLB and WNBA main gamebooks feeds confirmed offseason=true, zero current games, November 28. Root cause pollInfo inactive branch bypassed existing offseason classification. Branch adds status precedence and regression assertions. Premerge and production validation pending."
+      "notes": "Both MLB and WNBA main gamebooks feeds confirmed offseason=true, zero current games, November 28. Root cause pollInfo inactive branch bypassed existing offseason classification. Branch adds status precedence and regression assertions. Premerge and production validation pending. PR68 merged fb61221d6796c19caafb9bf7893d869f1e1c8e4f after safety 46195613507 passed; production search 46196317666, register generation 46196317644 and replacement Pages deployment 46196330085 passed."
+    },
+    {
+      "id": "PRJ-036",
+      "title": "Competition type indicators for current and archived games",
+      "area": "interface",
+      "decision": "accepted",
+      "state": "not_started",
+      "summary": "User explicitly approved competition type labels in current and archive rows, with unknown classifications omitted. NFL official slug, NHL game ID, MLB official game type, NBA/WNBA explicit existing ESPN scoreboard season/competition notes retained by producer. No new calls, backfill, report eligibility or archive membership changes. Existing older basketball archives without metadata may remain unlabeled.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/index.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_report_status.cjs"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "wnba_monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "tests/test_three_day_window.py"
+        }
+      ],
+      "notes": "NBA producer PR8 and central branch prepared; exact-ID scoreboard fallback for current basketball only, no fuzzy match for competition classification. Source metadata not independently verified against official league schedule for every game. Premerge and deployment pending."
     }
   ]
 }
