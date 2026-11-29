@@ -59,9 +59,9 @@ function reportLinks(g,l){return MegaReports.assess(g,l).docs.filter(doc=>doc.ur
 function normalize(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
 function matchesTeam(part,team){const q=normalize(part);if(!q||!team)return false;return [team.displayName,team.shortDisplayName,team.name,team.abbreviation,team.location].some(v=>{const x=normalize(v);return x&&(q.includes(x)||x.includes(q))})}
 function matchesEvent(g,event){if(g.id&&String(g.id)===String(event.id))return true;const competitors=event.competitions?.[0]?.competitors||[];const home=competitors.find(x=>x.homeAway==="home")?.team;const away=competitors.find(x=>x.homeAway==="away")?.team;const label=g.label||"";let pair=label.split(/\s+@\s+|\s+at\s+/i);if(pair.length!==2&&g.slug){pair=g.slug.split("-at-").map(x=>x.replace(/-/g," "));}if(pair.length<2)return false;return matchesTeam(pair[0],away)&&matchesTeam(pair[1],home)}
-function scoreboardState(g,l){const events=state.scores[l]||[];const match=events.find(e=>matchesEvent(g,e)&&(dateET(new Date(e.date))===g.date||e.date?.slice(0,10)===g.date));const raw=String(g.status||"").toUpperCase();const st=match?.status?.type?.state||(raw==="FINAL"||raw==="OFF"?"post":raw==="LIVE"?"in":raw==="FUT"||raw==="SCHEDULED"?"pre":"unknown");return {st,event:match}}
+function scoreboardState(g,l){const events=state.scores[l]||[];const match=events.find(e=>matchesEvent(g,e)&&(dateET(new Date(e.date))===g.date||e.date?.slice(0,10)===g.date));const raw=String(g.status||"").toUpperCase();const exception=exceptionalStatus(match?.status?.type?.name)||exceptionalStatus(match?.status?.type?.description)||exceptionalStatus(g.status)||exceptionalStatus(g.exceptional_status);const st=exception&&exception!=="Rescheduled"?"exception":match?.status?.type?.state||(raw==="FINAL"||raw==="OFF"?"post":raw==="LIVE"?"in":raw==="FUT"||raw==="SCHEDULED"?"pre":"unknown");return {st,event:match}}
 function finalStart(l,g,e){const key="command-final-"+l+"-"+(e.id||g.id||g.slug||g.date+g.label);let v=state.firstFinal.get(key);if(!v){try{v=Number(localStorage.getItem(key))||null}catch{}}if(!v||v>Date.now()){v=Date.now();try{localStorage.setItem(key,String(v))}catch{}}state.firstFinal.set(key,v);return v}
-function statusFor(g,l){const {st,event}=scoreboardState(g,l);const report=MegaReports.assess(g,l);const category=st==="post"?"final":st==="in"?"live":st==="pre"?"scheduled":"unknown";let text=st==="post"?"Final":st==="in"?"Live":st==="pre"?"Scheduled":String(g.status||"Status unknown");if(event?.status?.type?.shortDetail)text=event.status.type.shortDetail;return {category,st,event,text,report,available:report.category==="verified"}}
+function statusFor(g,l){const {st,event}=scoreboardState(g,l);const report=MegaReports.assess(g,l);const category=st==="post"?"final":st==="in"?"live":st==="pre"?"scheduled":"unknown";let text=st==="post"?"Final":st==="in"?"Live":st==="pre"?"Scheduled":String(g.status||"Status unknown");if(event?.status?.type?.shortDetail)text=event.status.type.shortDetail;if(st==="exception")text=exceptionalStatus(event?.status?.type?.name)||exceptionalStatus(event?.status?.type?.description)||exceptionalStatus(g.status)||exceptionalStatus(g.exceptional_status)||text;return {category,st,event,text,report,available:report.category==="verified"}}
 function competitionLabel(g,l,event){
  const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key)?obj[key]:null;
  const labels={regular_season:"Regular season",preseason:"Preseason",playoffs:"Playoffs",postseason:"Playoffs",all_star:"All-Star",nba_all_star:"All-Star",wnba_all_star:"All-Star",nba_cup:"NBA Cup",commissioners_cup:"Commissioner's Cup",spring_training:"Spring training",wild_card:"Wild Card",division_series:"Division Series",league_championship:"League Championship Series",world_series:"World Series",exhibition:"Exhibition",nhl_preseason:"Preseason",nhl_regular_season:"Regular season",nhl_playoffs:"Playoffs",nhl_all_star:"All-Star"};
@@ -79,10 +79,68 @@ function competitionLabel(g,l,event){
  const type=event.season?.type;
  return own({"1":"Preseason","2":"Regular season","3":"Playoffs"},String(type));
 }
+function exceptionalStatus(value){
+ const s=String(value||"").toLowerCase();
+ if(/\b(?:cancelled|canceled|cancel)\b/.test(s.replace(/_/g," ")))return "Cancelled";
+ if(/\bpostpon(?:ed|ement)\b/.test(s.replace(/_/g," ")))return "Postponed";
+ if(/\bsuspend(?:ed|sion)\b/.test(s.replace(/_/g," ")))return "Suspended";
+ if(/\bdelay(?:ed)?\b/.test(s.replace(/_/g," ")))return "Delayed";
+ if(/\brescheduled\b/.test(s.replace(/_/g," ")))return "Rescheduled";
+ return null;
+}
+function contextLabels(g,l,event){
+ // Never associate context with a fuzzy or ambiguous event. NFL metadata is
+ // persisted by its independently reconciled schedule producer.
+ const e=g.id&&String(g.id)===String(event?.id)&&["NBA","WNBA"].includes(l)?event:null;
+ const typ=e?.status?.type||{};
+ const completed=typ.completed===true||/^(final|off|game over)$/i.test(String(g.status||""));
+ const labels=[];
+ const exceptional=exceptionalStatus(typ.name)||exceptionalStatus(typ.description)||exceptionalStatus(typ.shortDetail)||exceptionalStatus(g.exceptional_status)||exceptionalStatus(g.status);
+ if(exceptional)labels.push(exceptional);
+ const integer=x=>Number.isInteger(x)&&x>0&&x<=99?x:null;
+ const period=integer(g.final_period)||integer(completed?e?.status?.period:null);
+ if(completed&&!exceptional){
+   const ending=String(g.finish_type||"").toUpperCase();
+   if(l==="NHL"&&ending==="SO")labels.push("Shootout");
+   else if(l==="NHL"&&ending==="OT")labels.push(period>4?(period-3)+"OT":"OT");
+   else if(["NFL","NBA","WNBA"].includes(l)&&period>4)labels.push(period===5?"OT":(period-4)+"OT");
+   else if(l==="MLB"&&integer(g.final_inning)&&integer(g.scheduled_innings)&&g.final_inning>g.scheduled_innings)labels.push(g.final_inning+" innings");
+ }
+ if(l==="MLB"&&g.doubleheader===true&&[1,2].includes(g.game_number))labels.push("Game "+g.game_number);
+ const competition=competitionLabel(g,l,e);
+ const playoff=competition==="Playoffs"||["Wild Card","Division Series","League Championship Series","World Series"].includes(competition);
+ if(playoff){
+   let round=null,number=null;
+   if(l==="NFL"){
+     const m=String(g.playoff_note||"").match(/\b(Wild Card|Divisional Round|Divisional Playoffs|Conference Championships?|AFC Championship|NFC Championship|Super Bowl)\b/i);
+     round=m?.[1]||null;
+   }else if(l==="NHL"){
+     const id=String(g.id||"");
+     if(/^\d{4}030[1-4]\d[1-7]$/.test(id)){
+       round=({1:"First Round",2:"Second Round",3:"Conference Finals",4:"Stanley Cup Final"})[id[7]];
+       number=Number(id[9]);
+     }
+   }else{
+     const notes=[g.playoff_note,...(e?.competitions||[]).flatMap(c=>Array.isArray(c.notes)?c.notes.map(n=>n?.headline):[])].filter(x=>typeof x==="string");
+     for(const note of notes){
+       const m=note.match(/\b(first round|second round|conference semifinals|conference semi-finals|conference finals|semifinals|semi-finals|quarterfinals|quarter-finals|NBA Finals|WNBA Finals|Finals|Wild Card(?: Series)?|Division Series|League Championship Series|World Series|ALCS|NLCS|ALDS|NLDS)\b/i);
+       if(m&&!round)round=m[1];
+       const n=note.match(/\bGame ([1-7])\b/i);
+       if(n&&!number)number=Number(n[1]);
+     }
+     if(l==="MLB")round=null; // already shown by competition indicator
+   }
+   if(round||number)labels.push([round,number?"Game "+number:null].filter(Boolean).join(" · "));
+ }
+ return labels;
+}
+function appendGameContext(target,g,l,event){
+ for(const label of contextLabels(g,l,event))target.append(node("span","pill competition-type",label));
+}
 function card(g,l){
  const info=statusFor(g,l),report=info.report;
  const c=node("article","game"),match=node("div","game-match"),status=node("div","game-status"),reports=node("div","game-reports");
- match.append(node("span","pill",l));const competition=competitionLabel(g,l,info.event);if(competition)match.append(node("span","pill competition-type",competition));match.append(node("p","label",g.label||"Game"),node("p","muted",g.date||""));
+ match.append(node("span","pill",l));const competition=competitionLabel(g,l,info.event);if(competition)match.append(node("span","pill competition-type",competition));appendGameContext(match,g,l,info.event);match.append(node("p","label",g.label||"Game"),node("p","muted",g.date||""));
  status.append(node("span","pill "+(info.category==="live"?"active":""),info.text));
  c.append(match,status,reports);
  if(info.event?.competitions?.[0]){
@@ -171,7 +229,7 @@ function historyRender(){
  const capped=Math.min(found.length,200);
  $("history-summary").textContent=(details.open?"Hide ":"Show ")+capped+" most recent archived game"+(capped===1?"":"s")+(found.length>200?" (of "+found.length+")":"");
  if(!details.open)return;
- for(const item of found.slice(0,200)){const c=node("article","game"),match=node("div","game-match"),status=node("div","game-status"),reports=node("div","game-reports");match.append(node("span","pill",item.league));const competition=competitionLabel(item.g,item.league,scoreboardState(item.g,item.league).event);if(competition)match.append(node("span","pill competition-type",competition));match.append(node("strong","",item.g.label||"Game"));status.append(node("p","muted",(item.g.date||"")+" · "+historySeason(item.g,item.league)));if(!item.links.length)reports.append(node("p","muted","Report link unavailable"));for(const link of item.links){const a=node("a","",link.label);a.href=link.url;a.target="_blank";a.rel="noopener noreferrer";reports.append(a)}c.append(match,status,reports);holder.append(c)}
+ for(const item of found.slice(0,200)){const c=node("article","game"),match=node("div","game-match"),status=node("div","game-status"),reports=node("div","game-reports");match.append(node("span","pill",item.league));const competition=competitionLabel(item.g,item.league,scoreboardState(item.g,item.league).event);if(competition)match.append(node("span","pill competition-type",competition));appendGameContext(match,item.g,item.league,scoreboardState(item.g,item.league).event);match.append(node("strong","",item.g.label||"Game"));status.append(node("p","muted",(item.g.date||"")+" · "+historySeason(item.g,item.league)));if(!item.links.length)reports.append(node("p","muted","Report link unavailable"));for(const link of item.links){const a=node("a","",link.label);a.href=link.url;a.target="_blank";a.rel="noopener noreferrer";reports.append(a)}c.append(match,status,reports);holder.append(c)}
 }
 function refreshHistoryFilters(autoExpand=false){
  const league=$("history-league").value,teamSelect=$("history-team"),yearSelect=$("history-year");
