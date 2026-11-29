@@ -1147,7 +1147,7 @@
           "path": ".github/workflows/pre-merge-safety.yml"
         }
       ],
-      "notes": "Explicit user approval November 23, 2026. CI workflows are read-only pull_request checks. Branch protection/rulesets cannot be assumed enabled; this is a mandatory documented working practice, not yet repository-enforced merge blocking. Staging checks complement, not replace, post-merge monitoring. November 28, 2026: user explicitly authorizes merge and deployment of previously approved scope after applicable green safety checks and final diff review, without separate approval. Failed checks must be fixed within scope; material changes require approval. This is procedural authorization, not unattended merge automation."
+      "notes": "Explicit user approval November 23, 2026. CI workflows are read-only pull_request checks. Branch protection/rulesets cannot be assumed enabled; this is a mandatory documented working practice, not yet repository-enforced merge blocking. Staging checks complement, not replace, post-merge monitoring. November 28, 2026: user explicitly authorizes merge and deployment of previously approved scope after applicable green safety checks and final diff review, without separate approval. Failed checks must be fixed within scope; material changes require approval. This is procedural authorization, not unattended merge automation. User reiterated Nov28: approved features should be developed, tested, reviewed, merged after green checks, and production verified within the active response when practical without another approval or scheduled follow-up. Do not bypass safety gates or claim unverified results."
     },
     {
       "id": "NCAA-POC-001",
@@ -1656,7 +1656,7 @@
       "title": "Competition type indicators for current and archived games",
       "area": "interface",
       "decision": "accepted",
-      "state": "not_started",
+      "state": "implemented",
       "summary": "User explicitly approved competition type labels in current and archive rows, with unknown classifications omitted. NFL official slug, NHL game ID, MLB official game type, NBA/WNBA explicit existing ESPN scoreboard season/competition notes retained by producer. No new calls, backfill, report eligibility or archive membership changes. Existing older basketball archives without metadata may remain unlabeled.",
       "evidence": [
         {
@@ -1680,7 +1680,7 @@
           "path": "tests/test_three_day_window.py"
         }
       ],
-      "notes": "NBA producer PR8 and central branch prepared; exact-ID scoreboard fallback for current basketball only, no fuzzy match for competition classification. Source metadata not independently verified against official league schedule for every game. Premerge and deployment pending."
+      "notes": "NBA producer PR8 and central branch prepared; exact-ID scoreboard fallback for current basketball only, no fuzzy match for competition classification. Source metadata not independently verified against official league schedule for every game. Premerge and deployment pending. NBA PR8 merged d2208f916514cd67d60160be02486e1c45bbcbac after safety 46216896925 passed and diff review; central PR69 merged f9994bd75cab6029e41a90c85ef307acd468238a after safety 46216931364 passed and diff review. Production NBA retention 46216950433 and Pages 46216950176 succeeded; central search safety 46216967820, register generation 46216967822, replacement Pages 46216978230 and independent missing-game audit 46218186312 succeeded. Initial central Pages cancelled by replacement. NBA current feed last updated before producer merge; first live metadata persistence and browser interaction still unverified. Older archives may remain unlabeled. WNBA and MLB offseason; live in-season validation pending."
     }
   ]
 }
