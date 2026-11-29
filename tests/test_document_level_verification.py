@@ -249,5 +249,22 @@ Scoring Plays"""
         attach_scoreboard_finals([retry])
         self.assertNotIn("scoreboard_scores",retry)
 
+    def test_numbered_basketball_overtime_columns(self):
+        for league,heading in (("NBA","NATIONAL BASKETBALL ASSOCIATION"),("WNBA","WOMEN'S NATIONAL BASKETBALL ASSOCIATION")):
+            item=sample(league=league,date="2026-11-23",label="Example Tigers @ Example Lions")
+            for count in (1,2,3,4):
+                for style in ("prefix","suffix","numeric"):
+                    columns=" ".join("OT"+str(i) if style=="prefix" else str(i)+"OT" if style=="suffix" else str(i+4) for i in range(1,count+1))
+                    away=[20,20,20,20]+[10]*count
+                    home=[20,20,20,20]+[10]*(count-1)+[8]
+                    text=f"{heading} OFFICIAL SCORER'S REPORT\\nFINAL BOX\\nNovember 23, 2026\\nVISITOR: Example Tigers\\nHOME: Example Lions\\nSCORE BY PERIOD 1 2 3 4 {columns} FINAL\\nTigers "+" ".join(map(str,away+[sum(away)]))+"\\nLions "+" ".join(map(str,home+[sum(home)]))
+                    text=text.replace("\\n","\n")
+                    with self.subTest(league=league,count=count,style=style):
+                        self.assertEqual(score_rows(text,item),[sum(away),sum(home)])
+                        self.assertIsNone(score_rows(text.replace("Tigers ","Tigers 0 "),item))
+                        self.assertIsNone(score_rows(text.replace("FINAL BOX","PARTIAL BOX"),item))
+                        self.assertIsNone(score_rows(text.replace("November 23","November 24"),item))
+                        self.assertIsNone(score_rows(text.replace(str(sum(home)),str(sum(home)+1)),item))
+
 if __name__ == "__main__":
     unittest.main()
