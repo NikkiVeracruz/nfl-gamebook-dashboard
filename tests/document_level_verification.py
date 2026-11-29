@@ -348,6 +348,7 @@ def inspect_mlb(item, evidence=None):
 
 def inspect(item):
     evidence = {}
+    raw = None
     if not valid_url(item):
         status, detail = "invalid_url", "Link is not the expected official document URL"
     elif item["league"] == "MLB":
@@ -363,6 +364,11 @@ def inspect(item):
                 status, detail = inspect_nhl(item, raw)
         except (requests.RequestException, OSError, ValueError) as exc:
             status, detail = "source_unavailable", str(exc)[:180]
+    if item["kind"]=="PDF":
+        evidence.setdefault("score_status","official_score_unconfirmed" if expected_scores(item) is not None else "scoreboard_score_unavailable")
+        if expected_scores(item) is not None:
+            evidence.setdefault("scoreboard_scores",expected_scores(item))
+            evidence["scoreboard_source"]=item.get("scoreboard_source","retained_feed")
     if item["league"] != "MLB" and status in GOOD and raw is not None:
         evidence["content_sha256"] = hashlib.sha256(raw).hexdigest()
     return {
@@ -386,7 +392,7 @@ def fresh(record, item, now):
         if stamp.tzinfo is None:
             return False
         age = now - stamp
-        days = REFRESH_DAYS if record.get("status") in GOOD else 1
+        days = REFRESH_DAYS if record.get("status") in GOOD and record.get("score_status") not in ("conflict","official_score_unconfirmed","scoreboard_score_unavailable") else 1
         return timedelta(0) <= age < timedelta(days=days)
     except (KeyError, ValueError, TypeError):
         return False
@@ -486,6 +492,46 @@ def select_due(links, old_results, now, limit):
     return chosen, len(pending)
 
 
+def attach_scoreboard_finals(items):
+    """Read the existing ESPN scoreboard once per date for missing basketball scores.
+    Only exact event IDs and designated team names may supply a comparison.
+    Never persist these scores into game feeds or restore historical games.
+    """
+    days={}
+    for item in items:
+        if item["league"] not in ("NBA","WNBA") or item["kind"]!="PDF" or expected_scores(item) is not None:
+            continue
+        key=(item["league"],item["date"])
+        days.setdefault(key,[]).append(item)
+    norm=lambda v:re.sub(r"[^a-z0-9]","",str(v).lower())
+    for (league,day),group in days.items():
+        sport="nba" if league=="NBA" else "wnba"
+        try:
+            payload=fetch_json("https://site.api.espn.com/apis/site/v2/sports/basketball/"+sport+"/scoreboard?dates="+day.replace("-","")+"&limit=100")
+            events=payload.get("events")
+            if not isinstance(events,list):raise ValueError("No scoreboard events")
+        except (requests.RequestException,ValueError,TypeError) as exc:
+            print(f"SCOREBOARD COMPARISON UNAVAILABLE {league} {day}: {exc}",flush=True)
+            continue
+        for item in group:
+            matches=[e for e in events if str(e.get("id"))==item["id"]]
+            if len(matches)!=1:continue
+            e=matches[0]
+            typ=(e.get("status") or {}).get("type") or {}
+            if typ.get("completed") is not True or typ.get("state")!="post" or "FINAL" not in str(typ.get("name","")):continue
+            sides=(e.get("competitions") or [{}])[0].get("competitors",[])
+            names=item.get("label","").split(" @ ")
+            if len(sides)!=2 or len(names)!=2:continue
+            selected=[next((t for t in sides if t.get("homeAway")==role),{}) for role in ("away","home")]
+            if not all(norm((t.get("team") or {}).get("displayName"))==norm(name) for t,name in zip(selected,names)):continue
+            try:
+                scores=[int(t["score"]) for t in selected]
+            except (ValueError,TypeError,KeyError):continue
+            if min(scores)<0:continue
+            item["scoreboard_scores"]=scores
+            item["scoreboard_source"]="espn_exact_event"
+
+
 def run(limit=150, workers=6, today=None, output=REPORT):
     now = now_utc()
     today = today or now.date()
@@ -498,8 +544,10 @@ def run(limit=150, workers=6, today=None, output=REPORT):
         missing.extend(y)
         print(f"SOURCE {league}: {len(games)} 2026 games; {len(x)} linked documents, "
               f"{len(y)} eligible reports not linked", flush=True)
+    # Only re-read scoreboards for the bounded set of documents due for inspection.
     old_results = old.get("results", {})
     chosen, due_count = select_due(links, old_results, now, limit)
+    attach_scoreboard_finals(chosen)
     print(f"VERIFYING {len(chosen)} of {due_count} eligible due documents", flush=True)
     checked = {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
