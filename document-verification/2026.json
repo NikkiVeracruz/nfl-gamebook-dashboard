@@ -4,13 +4,12 @@
       "matched": 17
     },
     "NBA": {
-      "matched": 27,
-      "official_score_unconfirmed": 2
+      "matched": 29
     },
     "WNBA": {}
   },
   "scope": "2026",
-  "updated_at": "2026-11-29T21:56:57.441392+00:00",
+  "updated_at": "2026-11-29T22:06:26.007753+00:00",
   "meaning": "A successful workflow does not mean every document has passed.",
   "summary": {
     "linked": 100,
@@ -382,11 +381,16 @@
       "checked_at": "2026-11-29T21:50:07.509900+00:00"
     },
     "NBA:401910032:PDF": {
-      "score_status": "official_score_unconfirmed",
+      "score_status": "matched",
       "scoreboard_scores": [
         151,
         145
       ],
+      "official_scores": [
+        151,
+        145
+      ],
+      "score_parser_version": 2,
       "scoreboard_source": "espn_exact_event",
       "content_sha256": "90bd2089a3b95100c723a6561435c816045f38897fd56f5fc1170aec5d4f56ae",
       "url": "https://statsdmz.nba.com/pdfs/20261122/20261122_DENCHI_book.pdf",
@@ -396,7 +400,7 @@
       "date": "2026-11-22",
       "status": "verified_match",
       "detail": "24 pages; team names and date matched text",
-      "checked_at": "2026-11-29T21:50:08.977572+00:00"
+      "checked_at": "2026-11-29T22:06:29.077630+00:00"
     },
     "NBA:401910033:PDF": {
       "score_status": "matched",
@@ -588,11 +592,16 @@
       "checked_at": "2026-11-29T21:50:17.845508+00:00"
     },
     "NBA:401910042:PDF": {
-      "score_status": "official_score_unconfirmed",
+      "score_status": "matched",
       "scoreboard_scores": [
         123,
         119
       ],
+      "official_scores": [
+        123,
+        119
+      ],
+      "score_parser_version": 2,
       "scoreboard_source": "espn_exact_event",
       "content_sha256": "b5a3decfa57d2b3533dc07fcaf0ba9dea2f18205fc2716b3f09bc2e97d9ce928",
       "url": "https://statsdmz.nba.com/pdfs/20261123/20261123_PHXNOP_book.pdf",
@@ -602,7 +611,7 @@
       "date": "2026-11-23",
       "status": "verified_match",
       "detail": "23 pages; team names and date matched text",
-      "checked_at": "2026-11-29T21:50:19.277871+00:00"
+      "checked_at": "2026-11-29T22:06:28.810438+00:00"
     },
     "NBA:401910043:PDF": {
       "score_status": "matched",
