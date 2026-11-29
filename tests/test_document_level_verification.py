@@ -203,5 +203,26 @@ Scoring Plays"""
         self.assertFalse(fresh(record,dict(item,scoreboard_scores=[101,102]),now))
         self.assertFalse(fresh(dict(record,score_status=None),item,now))
 
+    @patch("document_level_verification.fetch_json")
+    def test_basketball_scoreboard_fallback_requires_exact_final_id_and_teams(self,fetch):
+        from document_level_verification import attach_scoreboard_finals
+        item=sample(id="123",date="2026-11-25",label="Miami Heat @ Philadelphia 76ers")
+        event={"id":"123","status":{"type":{"completed":True,"state":"post","name":"STATUS_FINAL"}},"competitions":[{"competitors":[{"homeAway":"away","score":"100","team":{"displayName":"Miami Heat"}},{"homeAway":"home","score":"105","team":{"displayName":"Philadelphia 76ers"}}]}]}
+        fetch.return_value={"events":[event]}
+        wrong=dict(item,id="456")
+        reversed_game=dict(item,label="Philadelphia 76ers @ Miami Heat")
+        attach_scoreboard_finals([item,wrong,reversed_game])
+        self.assertEqual(item["scoreboard_scores"],[100,105])
+        self.assertNotIn("scoreboard_scores",wrong)
+        self.assertNotIn("scoreboard_scores",reversed_game)
+        self.assertEqual(fetch.call_count,1)
+        ambiguous=sample(id="123",date="2026-11-25",label="Miami Heat @ Philadelphia 76ers")
+        fetch.return_value={"events":[event,event]}
+        attach_scoreboard_finals([ambiguous])
+        self.assertNotIn("scoreboard_scores",ambiguous)
+        fetch.return_value={"events":[dict(event,status={"type":{"completed":False,"state":"in"}})]}
+        attach_scoreboard_finals([ambiguous])
+        self.assertNotIn("scoreboard_scores",ambiguous)
+
 if __name__ == "__main__":
     unittest.main()
