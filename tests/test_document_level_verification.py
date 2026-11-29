@@ -224,5 +224,30 @@ Scoring Plays"""
         attach_scoreboard_finals([ambiguous])
         self.assertNotIn("scoreboard_scores",ambiguous)
 
+    @patch("document_level_verification.fetch_json")
+    def test_nfl_scoreboard_fallback_exact_matchup_week_and_eastern_date(self,fetch):
+        from document_level_verification import attach_scoreboard_finals
+        item=sample(league="NFL",id="bengals-at-commanders-2026-reg-11",date="2026-11-23")
+        event={"id":"123","date":"2026-11-24T01:15:00Z","season":{"year":2026,"type":2},"week":{"number":11},"status":{"type":{"completed":True,"state":"post","name":"STATUS_FINAL"}},"competitions":[{"competitors":[{"homeAway":"away","score":"21","team":{"name":"Bengals"}},{"homeAway":"home","score":"24","team":{"name":"Commanders"}}]}]}
+        fetch.return_value={"events":[event]}
+        wrong_week=dict(item,id="bengals-at-commanders-2026-reg-12")
+        reversed_game=dict(item,id="commanders-at-bengals-2026-reg-11")
+        old=dict(item,date="2026-11-18")
+        wrong_day=dict(item,date="2026-11-24")
+        attach_scoreboard_finals([item,wrong_week,reversed_game,old,wrong_day])
+        self.assertEqual(item["scoreboard_scores"],[21,24])
+        self.assertEqual(item["scoreboard_source"],"espn_exact_matchup_date")
+        for invalid in (wrong_week,reversed_game,old,wrong_day):
+            self.assertNotIn("scoreboard_scores",invalid)
+        self.assertEqual(fetch.call_count,2)
+        retry=dict(item)
+        retry.pop("scoreboard_scores")
+        fetch.return_value={"events":[event,event]}
+        attach_scoreboard_finals([retry])
+        self.assertNotIn("scoreboard_scores",retry)
+        fetch.return_value={"events":[dict(event,status={"type":{"completed":False,"state":"in"}})]}
+        attach_scoreboard_finals([retry])
+        self.assertNotIn("scoreboard_scores",retry)
+
 if __name__ == "__main__":
     unittest.main()

@@ -381,6 +381,9 @@ def inspect(item):
 def fresh(record, item, now):
     if not isinstance(record, dict) or record.get("url") != item["url"]:
         return False
+    # Previously missing NFL scores become eligible for the exact-game fallback.
+    if item.get("league")=="NFL" and record.get("score_status")=="scoreboard_score_unavailable":
+        return False
     # Establish missing fingerprints once, within the existing bounded audit.
     if record.get("status") in GOOD and not record.get("content_sha256"):
         return False
@@ -493,43 +496,56 @@ def select_due(links, old_results, now, limit):
 
 
 def attach_scoreboard_finals(items):
-    """Read the existing ESPN scoreboard once per date for missing basketball scores.
-    Only exact event IDs and designated team names may supply a comparison.
-    Never persist these scores into game feeds or restore historical games.
+    """Read existing ESPN scoreboards for retained games without a final score.
+    NFL uses its existing exact slug/season/week matcher and Eastern date.
+    Basketball requires the exact event ID and designated team names.
+    Never write these observations into game feeds or archives.
     """
+    from zoneinfo import ZoneInfo
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from nfl_pending import event_match
     days={}
     for item in items:
-        if item["league"] not in ("NBA","WNBA") or item["kind"]!="PDF" or expected_scores(item) is not None:
+        if item["league"] not in ("NFL","NBA","WNBA") or item["kind"]!="PDF" or expected_scores(item) is not None:
             continue
-        key=(item["league"],item["date"])
-        days.setdefault(key,[]).append(item)
+        if item["date"] < FORWARD_START[item["league"]]:
+            continue
+        days.setdefault((item["league"],item["date"]),[]).append(item)
     norm=lambda v:re.sub(r"[^a-z0-9]","",str(v).lower())
-    for (league,day),group in days.items():
-        sport="nba" if league=="NBA" else "wnba"
+    def nfl_date(event,day):
         try:
-            payload=fetch_json("https://site.api.espn.com/apis/site/v2/sports/basketball/"+sport+"/scoreboard?dates="+day.replace("-","")+"&limit=100")
+            when=datetime.fromisoformat(event["date"].replace("Z","+00:00"))
+            return when.tzinfo is not None and when.astimezone(ZoneInfo("America/New_York")).date().isoformat()==day
+        except (KeyError,TypeError,AttributeError,ValueError):
+            return False
+    for (league,day),group in days.items():
+        sport={"NFL":"football/nfl","NBA":"basketball/nba","WNBA":"basketball/wnba"}[league]
+        try:
+            payload=fetch_json("https://site.api.espn.com/apis/site/v2/sports/"+sport+"/scoreboard?dates="+day.replace("-","")+"&limit=100")
             events=payload.get("events")
-            if not isinstance(events,list):raise ValueError("No scoreboard events")
+            if not isinstance(events,list) or len(events)>=100 or any(not isinstance(e,dict) for e in events):raise ValueError("Incomplete scoreboard events")
         except (requests.RequestException,ValueError,TypeError) as exc:
             print(f"SCOREBOARD COMPARISON UNAVAILABLE {league} {day}: {exc}",flush=True)
             continue
         for item in group:
-            matches=[e for e in events if str(e.get("id"))==item["id"]]
+            if league=="NFL":
+                matches=[e for e in events if nfl_date(e,day) and event_match(item["id"],e)]
+            else:
+                matches=[e for e in events if str(e.get("id"))==item["id"]]
             if len(matches)!=1:continue
             e=matches[0]
             typ=(e.get("status") or {}).get("type") or {}
             if typ.get("completed") is not True or typ.get("state")!="post" or "FINAL" not in str(typ.get("name","")):continue
             sides=(e.get("competitions") or [{}])[0].get("competitors",[])
-            names=item.get("label","").split(" @ ")
-            if len(sides)!=2 or len(names)!=2:continue
-            selected=[next((t for t in sides if t.get("homeAway")==role),{}) for role in ("away","home")]
-            if not all(norm((t.get("team") or {}).get("displayName"))==norm(name) for t,name in zip(selected,names)):continue
-            try:
-                scores=[int(t["score"]) for t in selected]
-            except (ValueError,TypeError,KeyError):continue
-            if min(scores)<0:continue
-            item["scoreboard_scores"]=scores
-            item["scoreboard_source"]="espn_exact_event"
+            if len(sides)!=2 or {t.get("homeAway") for t in sides}!={"away","home"}:continue
+            selected=[next(t for t in sides if t.get("homeAway")==role) for role in ("away","home")]
+            if league!="NFL":
+                names=item.get("label","").split(" @ ")
+                if len(names)!=2 or not all(norm((t.get("team") or {}).get("displayName"))==norm(name) for t,name in zip(selected,names)):continue
+            if not all(re.fullmatch(r"\d+",str(t.get("score",""))) for t in selected):continue
+            item["scoreboard_scores"]=[int(t["score"]) for t in selected]
+            item["scoreboard_source"]="espn_exact_matchup_date" if league=="NFL" else "espn_exact_event"
+
 
 
 def run(limit=150, workers=6, today=None, output=REPORT):
