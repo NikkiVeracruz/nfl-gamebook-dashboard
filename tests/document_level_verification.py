@@ -215,7 +215,7 @@ def inspect_nhl(item, raw):
     return "verified_report", f"Official {item['kind']} HTML contains expected report heading"
 
 
-def inspect_mlb(item):
+def inspect_mlb(item, evidence=None):
     gid = item["id"]
     if not gid.isdigit():
         return "invalid_game_id", "Non-numeric MLB game ID"
@@ -239,6 +239,9 @@ def inspect_mlb(item):
             ok = isinstance(plays, list) and bool(plays)
         if not ok:
             return "invalid_report_content", "Official feed lacks required statistics structure"
+        if evidence is not None:
+            content = teams if item["kind"] == "BOX" else plays
+            evidence["content_sha256"] = hashlib.sha256(json.dumps(content,sort_keys=True,separators=(",",":")).encode()).hexdigest()
         return "verified_official_stats", (
             f"Official game ID {gid} and {'box-score' if item['kind'] == 'BOX' else 'play-by-play'} data verified"
         )
@@ -250,10 +253,11 @@ def inspect_mlb(item):
 
 
 def inspect(item):
+    evidence = {}
     if not valid_url(item):
         status, detail = "invalid_url", "Link is not the expected official document URL"
     elif item["league"] == "MLB":
-        status, detail = inspect_mlb(item)
+        status, detail = inspect_mlb(item, evidence)
     else:
         try:
             raw, status = bounded_get(item["url"])
@@ -265,8 +269,10 @@ def inspect(item):
                 status, detail = inspect_nhl(item, raw)
         except (requests.RequestException, OSError, ValueError) as exc:
             status, detail = "source_unavailable", str(exc)[:180]
+    if item["league"] != "MLB" and status in GOOD and raw is not None:
+        evidence["content_sha256"] = hashlib.sha256(raw).hexdigest()
     return {
-        "url": item["url"], "league": item["league"], "id": item["id"],
+        **evidence, "url": item["url"], "league": item["league"], "id": item["id"],
         "kind": item["kind"], "date": item["date"],
         "status": status, "detail": detail, "checked_at": now_utc().isoformat(),
     }
@@ -294,7 +300,24 @@ def make_report(links, missing, previous, checked, now):
     # current/new document identities are allowed in the active report.
     merged = {key: value for key, value in existing.items()
               if key in current and value.get("url") == current[key]["url"]}
-    merged.update({key: value for key, value in checked.items() if key in current})
+    # Compare only freshly verified content against the prior verified baseline.
+    # Retain a fingerprint through temporary source failures, but never a retired URL.
+    for key,value in checked.items():
+        if key not in current:
+            continue
+        prior=existing.get(key,{})
+        record=dict(value)
+        before=prior.get("content_sha256")
+        after=record.get("content_sha256")
+        if before and not after:
+            record["content_sha256"]=before
+        for field in ("last_change_at","content_change_count"):
+            if field in prior:record[field]=prior[field]
+        if before and after and before!=after and record.get("status") in GOOD:
+            record["last_change_at"]=now.isoformat()
+            record["content_change_count"]=int(prior.get("content_change_count",0))+1
+            print(f"REPORT CONTENT CHANGED: {key}; review official source, not proof of statistical correction",flush=True)
+        merged[key]=record
     statuses = Counter()
     for key, item in current.items():
         prior = merged.get(key)
