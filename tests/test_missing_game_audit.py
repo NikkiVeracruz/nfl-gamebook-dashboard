@@ -38,5 +38,18 @@ class CurrentScheduleAuditTests(unittest.TestCase):
         self.assertIn("A%2CE", fetch.call_args.args[0])
 
 
+    @patch("missing_game_audit.fetch_json")
+    def test_independent_scores_require_unambiguous_identity_and_final(self,fetch):
+        from missing_game_audit import independent_score_discrepancies
+        start="2026-11-28T20:00:00Z"
+        game={"id":"1","status":"Final","label":"Boston Bruins @ Colorado Avalanche","start_time":start,"away_score":2,"home_score":3}
+        event={"date":start,"status":{"type":{"state":"post","completed":True,"name":"STATUS_FINAL"}},"competitions":[{"competitors":[{"homeAway":"away","team":{"displayName":"Boston Bruins"},"score":"2"},{"homeAway":"home","team":{"displayName":"Colorado Avalanche"},"score":"4"}]}]}
+        fetch.return_value={"events":[event]}
+        self.assertEqual(len(independent_score_discrepancies("NHL","2026-11-28",[game])),1)
+        fetch.return_value={"events":[event,event]}
+        self.assertEqual(independent_score_discrepancies("NHL","2026-11-28",[game]),[])
+        fetch.return_value={"events":[event]}
+        self.assertEqual(independent_score_discrepancies("MLB","2026-11-28",[dict(game,doubleheader=True)]),[])
+
 if __name__ == "__main__":
     unittest.main()
