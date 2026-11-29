@@ -212,7 +212,9 @@ def score_rows(text, item):
         if len(headers)!=1 or norm(headers[0])!=norm(name):return None
     results=[]
     for i,line in enumerate(lines):
-        if not re.fullmatch(r"SCORE BY PERIOD 1 2 3 4(?: (?:\d+|(?:\d+)?OT))* FINAL",line,re.I):continue
+        if not re.fullmatch(r"SCORE BY PERIOD 1 2 3 4(?: (?:\d+|(?:\d+)?OT|OT[1-9]\d*))* FINAL",line,re.I):continue
+        # Require one score per printed period plus the final total.
+        column_count=len(line.split())-3
         if i+2>=len(lines):continue
         pair=[]
         for row,name in zip(lines[i+1:i+3],names):
@@ -221,7 +223,7 @@ def score_rows(text, item):
             nickname=norm(m.group(1))
             if not nickname or not norm(name).endswith(nickname):break
             vals=list(map(int,m.group(2).split()))
-            if sum(vals[:-1])!=vals[-1]:break
+            if len(vals)!=column_count or sum(vals[:-1])!=vals[-1]:break
             pair.append(vals[-1])
         if len(pair)==2:results.append(tuple(pair))
     return list(results[0]) if len(set(results))==1 else None
