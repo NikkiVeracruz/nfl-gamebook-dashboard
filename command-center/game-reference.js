@@ -1,5 +1,22 @@
 /* Supplemental presentation helpers. Missing or conflicting metadata is not guessed. */
-function exactContextEvent(g,l,e){return e&&((["NBA","WNBA"].includes(l)&&g.id&&String(g.id)===String(e.id))||(l==="NFL"&&g.scoreboard_id&&String(g.scoreboard_id)===String(e.id)))?e:null}
+function exactContextEvent(g,l,e){
+ if(!e)return null;
+ if(["NBA","WNBA"].includes(l))return g.id&&String(g.id)===String(e.id)?e:null;
+ if(l==="NFL")return g.scoreboard_id&&String(g.scoreboard_id)===String(e.id)?e:null;
+ if(!["NHL","MLB"].includes(l)||!g.start_time||!e.date||g.doubleheader===true)return null;
+ const a=Date.parse(g.start_time),b=Date.parse(e.date);
+ if(!Number.isFinite(a)||!Number.isFinite(b)||Math.abs(a-b)>300000)return null;
+ const sides=MegaSearch.readGameTeams(l,g),teams=e.competitions?.[0]?.competitors||[];
+ if(sides.length!==2||teams.length!==2)return null;
+ const unique=(name)=>MegaSearch.findTeams(l,name,false);
+ for(const [i,side] of ["away","home"].entries()){
+   const expected=unique(sides[i]),team=teams.find(t=>t.homeAway===side)?.team;
+   if(expected.length!==1||!team)return null;
+   const actual=unique(team.displayName||team.name||"");
+   if(actual.length!==1||actual[0].id!==expected[0].id)return null;
+ }
+ return e;
+}
 function dateOffsetET(offset,now=new Date()){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);const v=k=>Number(p.find(x=>x.type===k).value);const d=new Date(Date.UTC(v("year"),v("month")-1,v("day")+offset));return d.toISOString().slice(0,10)}
 function matchesDate(g,choice,from="",to="",now=new Date()){const d=String(g.date||"");if(from&&to&&from>to||from&&d<from||to&&d>to)return false;if(choice==="all")return true;if(choice==="week")return d>=dateOffsetET(-6,now)&&d<=dateOffsetET(0,now);const n={yesterday:-1,today:0,tomorrow:1}[choice];return Number.isInteger(n)&&d===dateOffsetET(n,now)}
 function matchesRole(g,l,team,role){if(role==="all"||team==="all")return true;const sides=MegaSearch.readGameTeams(l,g);if(sides.length!==2)return false;const ids=MegaSearch.findTeams(l,team,false).map(t=>t.id),actual=MegaSearch.findTeams(l,sides[role==="home"?1:0],false);return actual.length===1&&ids.includes(actual[0].id)}
@@ -14,7 +31,7 @@ function verifiedScore(g,l,event){
  if(complete(feed)&&otherFinal&&complete(other)&&feed.some((v,i)=>v!==other[i]))return {conflict:true};
  const values=complete(feed)?feed:otherFinal&&complete(other)?other:null;return values?{away:values[0],home:values[1]}:null;
 }
-function appendScoreContext(target,g,l,event,archive){const score=verifiedScore(g,l,event);if(score?.conflict){target.append(node("p","warning","Final score sources disagree — consult official report"));return}if(score&&(archive||!event))target.append(node("p","status","Final · Away "+score.away+" — Home "+score.home))}
+function appendScoreContext(target,g,l,event,archive){const score=verifiedScore(g,l,event);if(score?.conflict){console.warn("Conflicting final score sources",l,g.id||g.slug);target.append(node("p","warning","Final score sources disagree — consult official report"));return}if(score&&(archive||!exactContextEvent(g,l,event)))target.append(node("p","status","Final · Away "+score.away+" — Home "+score.home))}
 function appendExtraMetadata(match,g,l,event){
  const e=exactContextEvent(g,l,event),comp=e?.competitions?.[0],m=l==="NFL"&&String(g.slug||"").match(/-\d{4}-(pre|reg)-(\d+)$/);
  if(m&&Number(m[2])>0)match.append(node("span","pill competition-type",(m[1]==="pre"?"Preseason week ":"Week ")+Number(m[2])));
