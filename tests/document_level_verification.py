@@ -212,7 +212,9 @@ def score_rows(text, item):
         if len(headers)!=1 or norm(headers[0])!=norm(name):return None
     results=[]
     for i,line in enumerate(lines):
-        if not re.fullmatch(r"SCORE BY PERIOD 1 2 3 4(?: (?:\d+|(?:\d+)?OT))* FINAL",line,re.I):continue
+        if not re.fullmatch(r"SCORE BY PERIOD 1 2 3 4(?: (?:\d+|(?:\d+)?OT|OT[1-9]\d*))* FINAL",line,re.I):continue
+        # Require one score per printed period plus the final total.
+        column_count=len(line.split())-3
         if i+2>=len(lines):continue
         pair=[]
         for row,name in zip(lines[i+1:i+3],names):
@@ -221,7 +223,7 @@ def score_rows(text, item):
             nickname=norm(m.group(1))
             if not nickname or not norm(name).endswith(nickname):break
             vals=list(map(int,m.group(2).split()))
-            if sum(vals[:-1])!=vals[-1]:break
+            if len(vals)!=column_count or sum(vals[:-1])!=vals[-1]:break
             pair.append(vals[-1])
         if len(pair)==2:results.append(tuple(pair))
     return list(results[0]) if len(set(results))==1 else None
@@ -365,6 +367,8 @@ def inspect(item):
         except (requests.RequestException, OSError, ValueError) as exc:
             status, detail = "source_unavailable", str(exc)[:180]
     if item["kind"]=="PDF":
+        if item["league"] in ("NBA","WNBA"):
+            evidence["score_parser_version"]=2
         evidence.setdefault("score_status","official_score_unconfirmed" if expected_scores(item) is not None else "scoreboard_score_unavailable")
         if expected_scores(item) is not None:
             evidence.setdefault("scoreboard_scores",expected_scores(item))
@@ -383,6 +387,9 @@ def fresh(record, item, now):
         return False
     # Previously missing NFL scores become eligible for the exact-game fallback.
     if item.get("league")=="NFL" and record.get("score_status")=="scoreboard_score_unavailable":
+        return False
+    # Revisit inconclusive basketball tables once after the overtime parser fix.
+    if item.get("league") in ("NBA","WNBA") and record.get("score_status")=="official_score_unconfirmed" and record.get("score_parser_version")!=2:
         return False
     # Establish missing fingerprints once, within the existing bounded audit.
     if record.get("status") in GOOD and not record.get("content_sha256"):
