@@ -128,5 +128,17 @@ class DocumentVerificationTests(unittest.TestCase):
         self.assertEqual(status, "mismatched_game_id")
 
 
+    def test_verified_content_revision_preserves_baseline_and_drops_old_urls(self):
+        item=sample()
+        now=datetime(2026,11,29,tzinfo=timezone.utc)
+        prior={"results":{item["key"]:{"url":item["url"],"status":"verified_match","content_sha256":"a"}}}
+        result=make_report([item],[],prior,{item["key"]:{"url":item["url"],"status":"source_unavailable"}},now)
+        self.assertEqual(result["results"][item["key"]]["content_sha256"],"a")
+        checked={item["key"]:{"url":item["url"],"status":"verified_match","content_sha256":"b"}}
+        result=make_report([item],[],result,checked,now)
+        self.assertEqual(result["results"][item["key"]]["content_change_count"],1)
+        self.assertEqual(result["results"][item["key"]]["last_change_at"],now.isoformat())
+        self.assertEqual(make_report([],[],result,{},now)["results"],{})
+
 if __name__ == "__main__":
     unittest.main()

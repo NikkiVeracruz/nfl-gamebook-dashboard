@@ -83,6 +83,18 @@ def refresh_game(game,event):
     typ=event.get("status",{}).get("type",{})
     state=typ.get("state")
     name=typ.get("name","")
+    # Preserve identity and source context from the existing unique match.
+    if event.get("id"):g["scoreboard_id"]=str(event["id"])
+    if isinstance(event.get("date"),str):g["start_time"]=event["date"]
+    comp=(event.get("competitions") or [{}])[0]
+    if comp.get("neutralSite") is True:
+        g["neutral_site"]=True
+        venue=comp.get("venue") or {}
+        address=venue.get("address") or {}
+        for key,value in (("venue_name",venue.get("fullName")),("venue_city",address.get("city")),("venue_country",address.get("country"))):
+            if isinstance(value,str) and value:g[key]=value
+        if isinstance(address.get("country"),str) and address["country"].lower() not in ("usa","us","united states","united states of america"):
+            g["international_game"]=True
     # Display-only metadata from the already uniquely matched event.
     g.pop("exceptional_status",None)
     for text in (name,typ.get("description"),typ.get("shortDetail")):
@@ -112,6 +124,9 @@ def refresh_game(game,event):
         try: scores=[int(a["score"]),int(h["score"])]
         except (KeyError,TypeError,ValueError):return g
         if min(scores)<0:return g
+        lines={side:[x.get("value") for x in (team.get("linescores") or []) if isinstance(x,dict)] for side,team in (("away",a),("home",h))}
+        if lines["away"] and len(lines["away"])==len(lines["home"]) and all(type(x) in (int,float) and 0<=x<=1000 and x==int(x) for x in lines["away"]+lines["home"]) and [sum(lines["away"]),sum(lines["home"])]==scores:
+            g["period_scores"]={k:[int(x) for x in v] for k,v in lines.items()}
         g.update(status="Final",away_score=scores[0],home_score=scores[1],
                  away_name=a["team"]["displayName"],home_name=h["team"]["displayName"],
                  label=f"Watch Replay, {a['team']['name']} {scores[0]}, {h['team']['name']} {scores[1]}, {date.fromisoformat(g['date']):%A, %B %d}")

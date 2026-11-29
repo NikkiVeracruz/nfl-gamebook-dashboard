@@ -1479,6 +1479,233 @@ const data={
     ]
   }
 };
+
+// Approved agent reference expansions; source rulebooks and existing report examples.
+data.NFL.sources.push(["Official rules","https://operations.nfl.com/rules-officiating/2026-nfl-rulebook"]);
+data.NFL.terms.push(...[
+  {
+    "abbr": "Tackles",
+    "name": "Solo versus combined tackles",
+    "definition": "A solo tackle credits one defender; combined tackles include solo and assisted tackles. Use the final defensive statistics, not a count of play descriptions.",
+    "section": "Commonly confused statistics"
+  },
+  {
+    "abbr": "Pass yards",
+    "name": "Passing versus receiving yards",
+    "definition": "Passing yards credit the passer; receiving yards credit the receiver. Team net passing yards subtract sack yards; do not equate them with the quarterback's individual passing yards.",
+    "section": "Commonly confused statistics"
+  },
+  {
+    "abbr": "CMP%",
+    "name": "Completion percentage calculation",
+    "definition": "Completions divided by pass attempts, multiplied by 100. Undefined when there are no attempts.",
+    "section": "Statistical calculations"
+  },
+  {
+    "abbr": "Rating",
+    "name": "NFL passer rating calculation",
+    "definition": "Compute four components: (CMP/ATT − .3) × 5, (YDS/ATT − 3) × .25, TD/ATT × 20, and 2.375 − INT/ATT × 25. Clamp each to 0–2.375, sum, divide by six and multiply by 100. No rating with zero attempts.",
+    "section": "Statistical calculations"
+  },
+  {
+    "abbr": "Find stats",
+    "name": "Reading the NFL gamebook",
+    "definition": "Start with scoring summary for points; use individual statistics for passing/rushing/receiving, final defensive statistics for tackles, and play-by-play for chronology. Search within the PDF for the player's name or section heading.",
+    "section": "Gamebook navigation"
+  },
+  {
+    "abbr": "Q1–Q4",
+    "name": "Game structure",
+    "definition": "Four 15-minute regulation quarters, two halves; overtime follows the applicable regular-season or postseason rule. Check the season rulebook for possession and timing details.",
+    "section": "Game structure"
+  },
+  {
+    "abbr": "Sacks",
+    "name": "Cross-league terminology",
+    "definition": "An NFL sack is a quarterback brought down behind the line on a passing play; not a baseball strikeout or basketball block.",
+    "section": "Cross-sport distinctions"
+  }
+]);
+data.NBA.sources.push(["Official rules","https://official.nba.com/rulebook"]);
+data.NBA.terms.push(...[
+  {
+    "abbr": "FGM / FGA",
+    "name": "Made versus attempted field goals",
+    "definition": "Made field goals are successful two- and three-point field goals; attempts include misses. Free throws are separate.",
+    "section": "Commonly confused statistics"
+  },
+  {
+    "abbr": "REB",
+    "name": "Offensive versus defensive rebounds",
+    "definition": "Total rebounds combine offensive and defensive rebounds. Team rebounds can be listed separately from individual player rebounds.",
+    "section": "Commonly confused statistics"
+  },
+  {
+    "abbr": "FG%",
+    "name": "Field goal percentage calculation",
+    "definition": "FGM ÷ FGA × 100. Use the same convention for three-point and free-throw percentage; no attempts means no defined percentage.",
+    "section": "Statistical calculations"
+  },
+  {
+    "abbr": "PTS",
+    "name": "Points calculation",
+    "definition": "2 × two-point makes + 3 × three-point makes + made free throws. If using total FGM, calculate 2 × FGM + 3PM + FTM.",
+    "section": "Statistical calculations"
+  },
+  {
+    "abbr": "Find stats",
+    "name": "Reading the NBA gamebook",
+    "definition": "Look for individual player statistics, team totals, scoring by period and play-by-play. Review participation notation separately from zero-valued statistics.",
+    "section": "Gamebook navigation"
+  },
+  {
+    "abbr": "Q1–Q4",
+    "name": "Game structure",
+    "definition": "Four 12-minute regulation quarters, with five-minute overtime periods as necessary.",
+    "section": "Game structure"
+  },
+  {
+    "abbr": "AST",
+    "name": "Cross-league assists",
+    "definition": "NBA assists credit passes leading directly to a made field goal; NHL assists relate to goals and MLB assists to fielding plays.",
+    "section": "Cross-sport distinctions"
+  }
+]);
+data.WNBA.sources.push(["Official rules","https://www.wnba.com/wnba-rule-book"]);
+data.WNBA.terms.push(...[
+  {
+    "abbr": "FGM / FGA",
+    "name": "Made versus attempted field goals",
+    "definition": "Field goal makes include successful two- and three-point attempts, not free throws.",
+    "section": "Commonly confused statistics"
+  },
+  {
+    "abbr": "DNP",
+    "name": "Did not play versus zero statistics",
+    "definition": "A player who did not participate is not interchangeable with a player who entered the game and recorded zero in a statistic.",
+    "section": "Commonly confused statistics"
+  },
+  {
+    "abbr": "FG%",
+    "name": "Field goal percentage calculation",
+    "definition": "Made field goals divided by attempts, multiplied by 100; no attempts means the percentage is undefined.",
+    "section": "Statistical calculations"
+  },
+  {
+    "abbr": "PTS",
+    "name": "Points calculation",
+    "definition": "2 × FGM + 3PM + FTM, because total field goals already include three-point makes.",
+    "section": "Statistical calculations"
+  },
+  {
+    "abbr": "Find stats",
+    "name": "Reading the WNBA gamebook",
+    "definition": "Use individual player statistics and team totals, then scoring by quarter or play-by-play for event timing. Check participation and official scorer notes.",
+    "section": "Gamebook navigation"
+  },
+  {
+    "abbr": "Q1–Q4",
+    "name": "Game structure",
+    "definition": "Four 10-minute regulation quarters, with five-minute overtime periods as necessary.",
+    "section": "Game structure"
+  },
+  {
+    "abbr": "BLK",
+    "name": "Cross-league blocks",
+    "definition": "Basketball blocked shots are defensive deflections of field-goal attempts; NHL blocked shots are not the same as saves or shots on goal.",
+    "section": "Cross-sport distinctions"
+  }
+]);
+data.NHL.sources.push(["Official rules","https://www.nhl.com/info/frequently-asked-questions"]);
+data.NHL.terms.push(...[
+  {
+    "abbr": "SOG / SAT",
+    "name": "Shots on goal versus shot attempts",
+    "definition": "Shots on goal include goals and shots stopped by a goaltender. Missed or blocked attempts are not shots on goal.",
+    "section": "Commonly confused statistics"
+  },
+  {
+    "abbr": "SV / BS",
+    "name": "Saves versus blocked shots",
+    "definition": "A save is credited to a goaltender; a skater's blocked shot prevents a shot attempt from reaching the net.",
+    "section": "Commonly confused statistics"
+  },
+  {
+    "abbr": "SV%",
+    "name": "Save percentage calculation",
+    "definition": "Saves divided by shots on goal faced; multiply by 100 for a percentage. Use official goalie totals, excluding shootout attempts.",
+    "section": "Statistical calculations"
+  },
+  {
+    "abbr": "S%",
+    "name": "Shooting percentage calculation",
+    "definition": "Goals divided by shots on goal multiplied by 100; undefined with no shots on goal.",
+    "section": "Statistical calculations"
+  },
+  {
+    "abbr": "GS / ES",
+    "name": "Reading NHL reports",
+    "definition": "Game Summary provides scoring, penalties and goalie/team summaries. Event Summary provides individual skater totals such as shots, hits, blocks and time on ice.",
+    "section": "Gamebook navigation"
+  },
+  {
+    "abbr": "P1–P3",
+    "name": "Game structure",
+    "definition": "Three 20-minute regulation periods. Regular-season overtime and shootouts differ from playoff sudden-death overtime; see the season's rulebook.",
+    "section": "Game structure"
+  },
+  {
+    "abbr": "A",
+    "name": "Cross-league assists",
+    "definition": "Hockey assists credit qualifying players involved in a goal; basketball and baseball use different scoring definitions.",
+    "section": "Cross-sport distinctions"
+  }
+]);
+data.MLB.sources.push(["Official rules","https://www.mlb.com/glossary/rules"]);
+data.MLB.terms.push(...[
+  {
+    "abbr": "H / TB",
+    "name": "Hits versus total bases",
+    "definition": "Hits count successful hits; total bases weight singles, doubles, triples and home runs. Walks and stolen bases do not add total bases.",
+    "section": "Commonly confused statistics"
+  },
+  {
+    "abbr": "AB / PA",
+    "name": "At-bats versus plate appearances",
+    "definition": "Plate appearances include completed turns batting that may not count as at-bats, such as walks and certain sacrifices.",
+    "section": "Commonly confused statistics"
+  },
+  {
+    "abbr": "AVG / SLG",
+    "name": "Batting average and slugging calculation",
+    "definition": "AVG = hits ÷ at-bats; SLG = total bases ÷ at-bats. TB = singles + 2×doubles + 3×triples + 4×home runs.",
+    "section": "Statistical calculations"
+  },
+  {
+    "abbr": "ERA / IP",
+    "name": "Earned run average calculation",
+    "definition": "ERA = earned runs × 9 ÷ innings pitched. Convert innings notation .1 and .2 into one-third and two-thirds of an inning, not decimal tenths.",
+    "section": "Statistical calculations"
+  },
+  {
+    "abbr": "Find stats",
+    "name": "Reading MLB Gameday",
+    "definition": "Use Box Score for batting and pitching totals; use Play-by-Play to investigate each plate appearance, pitching change and scoring event. Check the game number in a doubleheader.",
+    "section": "Gamebook navigation"
+  },
+  {
+    "abbr": "Innings",
+    "name": "Game structure",
+    "definition": "Regulation is normally nine innings; teams alternate top and bottom halves. Ties can require extra innings and certain games end early or are suspended. Consult the rules for the applicable game.",
+    "section": "Game structure"
+  },
+  {
+    "abbr": "BS",
+    "name": "Cross-league abbreviation",
+    "definition": "In baseball BS means blown save; in an NHL report BS can mean blocked shots. Always interpret the abbreviation in its league and report section.",
+    "section": "Cross-sport distinctions"
+  }
+]);
 function search(league,query){const q=String(query||'').trim().toLowerCase();return Object.entries(data).filter(([l])=>league==='all'||l===league).flatMap(([l,v])=>v.terms.filter(t=>[t.abbr,t.name,t.definition,t.section].some(s=>s.toLowerCase().includes(q))).map(t=>({...t,league:l})));}
 const api={data,search};if(typeof module==='object'&&module.exports)module.exports=api;else root.MegaGlossary=api;
 })(typeof globalThis==='object'?globalThis:this);
