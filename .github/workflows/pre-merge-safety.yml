@@ -34,6 +34,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_nfl_archive_before_roll.py' -v
           python -m unittest discover -s tests -p 'test_nfl_older_pdf_recovery.py' -v
           python -m unittest discover -s tests -p 'test_document_level_verification.py' -v
+          python -m unittest discover -s tests -p 'test_missing_game_audit.py' -v
           PYTHONPATH=tests:. python -m unittest discover -s tests -p 'test_nfl_adaptive_health.py' -v
       - name: Read-only live Rams gamebook proof
         if: github.head_ref == 'fix/nfl-report-discovery-rollover'
@@ -44,6 +45,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_archive_safety.py' -v
       - name: Search and page integration regression tests
         run: |
+          node --check command-center/game-reference.js
           node --check command-center/search.js
           node --check command-center/report-status.js
           node --test tests/test_mega_search.cjs tests/test_report_status.cjs
