@@ -367,6 +367,8 @@ def inspect(item):
         except (requests.RequestException, OSError, ValueError) as exc:
             status, detail = "source_unavailable", str(exc)[:180]
     if item["kind"]=="PDF":
+        if item["league"] in ("NBA","WNBA"):
+            evidence["score_parser_version"]=2
         evidence.setdefault("score_status","official_score_unconfirmed" if expected_scores(item) is not None else "scoreboard_score_unavailable")
         if expected_scores(item) is not None:
             evidence.setdefault("scoreboard_scores",expected_scores(item))
@@ -385,6 +387,9 @@ def fresh(record, item, now):
         return False
     # Previously missing NFL scores become eligible for the exact-game fallback.
     if item.get("league")=="NFL" and record.get("score_status")=="scoreboard_score_unavailable":
+        return False
+    # Revisit inconclusive basketball tables once after the overtime parser fix.
+    if item.get("league") in ("NBA","WNBA") and record.get("score_status")=="official_score_unconfirmed" and record.get("score_parser_version")!=2:
         return False
     # Establish missing fingerprints once, within the existing bounded audit.
     if record.get("status") in GOOD and not record.get("content_sha256"):
