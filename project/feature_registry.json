@@ -1681,6 +1681,45 @@
         }
       ],
       "notes": "NBA producer PR8 and central branch prepared; exact-ID scoreboard fallback for current basketball only, no fuzzy match for competition classification. Source metadata not independently verified against official league schedule for every game. Premerge and deployment pending. NBA PR8 merged d2208f916514cd67d60160be02486e1c45bbcbac after safety 46216896925 passed and diff review; central PR69 merged f9994bd75cab6029e41a90c85ef307acd468238a after safety 46216931364 passed and diff review. Production NBA retention 46216950433 and Pages 46216950176 succeeded; central search safety 46216967820, register generation 46216967822, replacement Pages 46216978230 and independent missing-game audit 46218186312 succeeded. Initial central Pages cancelled by replacement. NBA current feed last updated before producer merge; first live metadata persistence and browser interaction still unverified. Older archives may remain unlabeled. WNBA and MLB offseason; live in-season validation pending."
+    },
+    {
+      "id": "PRJ-037",
+      "title": "Exceptional statuses, extended games, doubleheaders and playoff round indicators",
+      "area": "interface",
+      "decision": "accepted",
+      "state": "not_started",
+      "summary": "User approved all four game information improvements across applicable five leagues, on current and archived rows when explicit source metadata supports the indicator. Preserve forward-only archive eligibility, official report checks and monitoring schedules; omit unknown context.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/index.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "nfl_pending.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_report_status.cjs"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nhl-gamebook-dashboard",
+          "path": "monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/mlb-gamebook-dashboard",
+          "path": "monitor.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nba-gamebook-dashboard",
+          "path": "wnba_monitor.py"
+        }
+      ],
+      "notes": "Approved November 28. Development branches and producer PRs NBA #9, NHL #8, MLB #8 prepared; deployment and safety checks pending. Older archives may lack metadata; no backfill. Playoff notes and final periods shown only when available."
     }
   ]
 }

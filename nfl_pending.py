@@ -83,6 +83,26 @@ def refresh_game(game,event):
     typ=event.get("status",{}).get("type",{})
     state=typ.get("state")
     name=typ.get("name","")
+    # Display-only metadata from the already uniquely matched event.
+    g.pop("exceptional_status",None)
+    for text in (name,typ.get("description"),typ.get("shortDetail")):
+        token=str(text or "").lower()
+        for word,label in (("cancel","Cancelled"),("postpon","Postponed"),("suspend","Suspended"),("delay","Delayed"),("rescheduled","Rescheduled")):
+            if word in token:
+                g["exceptional_status"]=label
+                break
+        if "exceptional_status" in g:break
+    if state=="post" and typ.get("completed") is True and "FINAL" in name:
+        period=event.get("status",{}).get("period")
+        if type(period) is int and 4<period<=99:g["final_period"]=period
+    if (event.get("season") or {}).get("type") in (3,"3"):
+        for comp in event.get("competitions") or []:
+            for note in comp.get("notes") or []:
+                headline=note.get("headline") if isinstance(note,dict) else None
+                if isinstance(headline,str) and 0<len(headline)<=180:
+                    g["playoff_note"]=headline
+                    break
+            if g.get("playoff_note"):break
     if "CANCEL" in name or "POSTPON" in name:
         g["status"]="Postponed" if "POSTPON" in name else "Canceled"
         return g
