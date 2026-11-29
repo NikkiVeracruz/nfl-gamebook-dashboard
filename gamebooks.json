@@ -1,5 +1,5 @@
 {
-  "window_label": "Nov 26, 2026 \u2013 Dec 02, 2026 (ET)",
+  "window_label": "Nov 26, 2026 – Dec 02, 2026 (ET)",
   "games": [
     {
       "slug": "bears-at-lions-2026-reg-12",
@@ -237,40 +237,6 @@
           7
         ]
       },
-      "status": "Final",
-      "away_score": 9,
-      "home_score": 19,
-      "away_name": "New Orleans Saints",
-      "home_name": "Cincinnati Bengals"
-    },
-    {
-      "slug": "falcons-at-vikings-2026-reg-12",
-      "date": "2026-11-29",
-      "label": "Watch Replay, Falcons 14, Vikings 28, Sunday, November 29",
-      "game_url": "https://www.nfl.com/games/falcons-at-vikings-2026-reg-12",
-      "status": "Final",
-      "away_score": 14,
-      "home_score": 28,
-      "away_name": "Atlanta Falcons",
-      "home_name": "Minnesota Vikings",
-      "pdf_url": "https://static.www.nfl.com/image/upload/v1795986287/gamecenter/abdfd363-4feb-11f1-abca-2c54536568a9.pdf"
-    },
-    {
-      "slug": "giants-at-colts-2026-reg-12",
-      "date": "2026-11-29",
-      "label": "Watch Replay, Giants 34, Colts 30, Sunday, November 29",
-      "game_url": "https://www.nfl.com/games/giants-at-colts-2026-reg-12",
-      "status": "Final",
-      "away_score": 34,
-      "home_score": 30,
-      "away_name": "New York Giants",
-      "home_name": "Indianapolis Colts"
-    },
-    {
-      "slug": "saints-at-bengals-2026-reg-12",
-      "date": "2026-11-29",
-      "label": "Watch Replay, Saints 9, Bengals 19, Sunday, November 29",
-      "game_url": "https://www.nfl.com/games/saints-at-bengals-2026-reg-12",
       "status": "Final",
       "away_score": 9,
       "home_score": 19,
