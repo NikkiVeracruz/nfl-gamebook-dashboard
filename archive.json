@@ -1,11 +1,27 @@
 {
-  "updated_at": "2026-11-29T21:09:03.553556+00:00",
+  "updated_at": "2026-11-29T21:09:37.834873+00:00",
   "games": [
     {
       "slug": "falcons-at-vikings-2026-reg-12",
       "date": "2026-11-29",
       "label": "Watch Replay, Falcons 14, Vikings 28, Sunday, November 29",
       "game_url": "https://www.nfl.com/games/falcons-at-vikings-2026-reg-12",
+      "scoreboard_id": "401873084",
+      "start_time": "2026-11-29T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          7,
+          7,
+          0
+        ],
+        "home": [
+          14,
+          0,
+          0,
+          14
+        ]
+      },
       "status": "Final",
       "away_score": 14,
       "home_score": 28,
@@ -23,7 +39,23 @@
       "home_score": 27,
       "away_name": "Denver Broncos",
       "home_name": "Pittsburgh Steelers",
-      "pdf_url": "https://static.www.nfl.com/image/upload/v1795820335/gamecenter/abbf352d-4feb-11f1-abca-2c54536568a9.pdf"
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1795820335/gamecenter/abbf352d-4feb-11f1-abca-2c54536568a9.pdf",
+      "scoreboard_id": "401873083",
+      "start_time": "2026-11-27T20:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "home": [
+          14,
+          10,
+          0,
+          3
+        ]
+      }
     },
     {
       "slug": "eagles-at-cowboys-2026-reg-12",
@@ -35,7 +67,23 @@
       "home_score": 38,
       "away_name": "Philadelphia Eagles",
       "home_name": "Dallas Cowboys",
-      "pdf_url": "https://static.www.nfl.com/image/upload/v1795743510/gamecenter/abbf2f12-4feb-11f1-abca-2c54536568a9.pdf"
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1795743510/gamecenter/abbf2f12-4feb-11f1-abca-2c54536568a9.pdf",
+      "scoreboard_id": "401873080",
+      "start_time": "2026-11-26T21:30Z",
+      "period_scores": {
+        "away": [
+          0,
+          10,
+          7,
+          22
+        ],
+        "home": [
+          14,
+          14,
+          3,
+          7
+        ]
+      }
     },
     {
       "slug": "chiefs-at-bills-2026-reg-12",
@@ -47,7 +95,23 @@
       "home_score": 13,
       "away_name": "Kansas City Chiefs",
       "home_name": "Buffalo Bills",
-      "pdf_url": "https://static.www.nfl.com/image/upload/v1795753954/gamecenter/abbf321b-4feb-11f1-abca-2c54536568a9.pdf"
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1795753954/gamecenter/abbf321b-4feb-11f1-abca-2c54536568a9.pdf",
+      "scoreboard_id": "401873082",
+      "start_time": "2026-11-27T01:20Z",
+      "period_scores": {
+        "away": [
+          0,
+          3,
+          7,
+          0
+        ],
+        "home": [
+          0,
+          7,
+          0,
+          6
+        ]
+      }
     },
     {
       "slug": "bears-at-lions-2026-reg-12",
@@ -59,7 +123,23 @@
       "home_score": 35,
       "away_name": "Chicago Bears",
       "home_name": "Detroit Lions",
-      "pdf_url": "https://static.www.nfl.com/image/upload/v1795729166/gamecenter/abbf2c16-4feb-11f1-abca-2c54536568a9.pdf"
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1795729166/gamecenter/abbf2c16-4feb-11f1-abca-2c54536568a9.pdf",
+      "scoreboard_id": "401873081",
+      "start_time": "2026-11-26T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          10,
+          14,
+          15
+        ],
+        "home": [
+          3,
+          16,
+          7,
+          9
+        ]
+      }
     },
     {
       "slug": "packers-at-rams-2026-reg-12",
