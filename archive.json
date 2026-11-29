@@ -1,6 +1,149 @@
 {
-  "updated_at": "2026-11-29T21:09:37.834873+00:00",
+  "updated_at": "2026-11-29T21:55:52.549101+00:00",
   "games": [
+    {
+      "slug": "titans-at-jaguars-2026-reg-12",
+      "date": "2026-11-29",
+      "label": "Watch Replay, Titans 20, Jaguars 37, Sunday, November 29",
+      "game_url": "https://www.nfl.com/games/titans-at-jaguars-2026-reg-12",
+      "scoreboard_id": "401873090",
+      "start_time": "2026-11-29T18:00Z",
+      "period_scores": {
+        "away": [
+          7,
+          3,
+          10,
+          0
+        ],
+        "home": [
+          7,
+          21,
+          3,
+          6
+        ]
+      },
+      "status": "Final",
+      "away_score": 20,
+      "home_score": 37,
+      "away_name": "Tennessee Titans",
+      "home_name": "Jacksonville Jaguars",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1795986827/gamecenter/abdfd663-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "saints-at-bengals-2026-reg-12",
+      "date": "2026-11-29",
+      "label": "Watch Replay, Saints 9, Bengals 19, Sunday, November 29",
+      "game_url": "https://www.nfl.com/games/saints-at-bengals-2026-reg-12",
+      "scoreboard_id": "401873087",
+      "start_time": "2026-11-29T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          0,
+          3,
+          6
+        ],
+        "home": [
+          6,
+          3,
+          3,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 9,
+      "home_score": 19,
+      "away_name": "New Orleans Saints",
+      "home_name": "Cincinnati Bengals",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1795986707/gamecenter/abbf3917-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "ravens-at-texans-2026-reg-12",
+      "date": "2026-11-29",
+      "label": "Watch Replay, Ravens 23, Texans 26, Sunday, November 29",
+      "game_url": "https://www.nfl.com/games/ravens-at-texans-2026-reg-12",
+      "scoreboard_id": "401873085",
+      "start_time": "2026-11-29T18:00Z",
+      "final_period": 5,
+      "period_scores": {
+        "away": [
+          7,
+          6,
+          7,
+          3,
+          0
+        ],
+        "home": [
+          3,
+          3,
+          7,
+          10,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 23,
+      "home_score": 26,
+      "away_name": "Baltimore Ravens",
+      "home_name": "Houston Texans",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1795987787/gamecenter/abdfc3c2-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "jets-at-dolphins-2026-reg-12",
+      "date": "2026-11-29",
+      "label": "Watch Replay, Jets 23, Dolphins 12, Sunday, November 29",
+      "game_url": "https://www.nfl.com/games/jets-at-dolphins-2026-reg-12",
+      "scoreboard_id": "401873089",
+      "start_time": "2026-11-29T18:00Z",
+      "period_scores": {
+        "away": [
+          3,
+          14,
+          0,
+          6
+        ],
+        "home": [
+          0,
+          3,
+          3,
+          6
+        ]
+      },
+      "status": "Final",
+      "away_score": 23,
+      "home_score": 12,
+      "away_name": "New York Jets",
+      "home_name": "Miami Dolphins",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1795987789/gamecenter/abdfd040-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "giants-at-colts-2026-reg-12",
+      "date": "2026-11-29",
+      "label": "Watch Replay, Giants 34, Colts 30, Sunday, November 29",
+      "game_url": "https://www.nfl.com/games/giants-at-colts-2026-reg-12",
+      "scoreboard_id": "401873088",
+      "start_time": "2026-11-29T18:00Z",
+      "period_scores": {
+        "away": [
+          6,
+          14,
+          0,
+          14
+        ],
+        "home": [
+          7,
+          16,
+          0,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 34,
+      "home_score": 30,
+      "away_name": "New York Giants",
+      "home_name": "Indianapolis Colts",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1795986708/gamecenter/abdfccbb-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "falcons-at-vikings-2026-reg-12",
       "date": "2026-11-29",
