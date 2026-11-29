@@ -1,5 +1,5 @@
 {
-  "last_checked_at": "2026-11-29T20:16:29.945730+00:00",
+  "last_checked_at": "2026-11-29T21:09:03.426822+00:00",
   "notified": {},
   "pending_games": {
     "commanders-at-cardinals-2026-reg-12": {
@@ -8,22 +8,21 @@
       "label": "Commanders at Cardinals, Sunday, November 29th, 4:25 PM, FOX",
       "slug": "commanders-at-cardinals-2026-reg-12"
     },
-    "falcons-at-vikings-2026-reg-12": {
-      "date": "2026-11-29",
-      "game_url": "https://www.nfl.com/games/falcons-at-vikings-2026-reg-12",
-      "label": "Falcons at Vikings, Sunday, November 29th, 1:00 PM, FOX",
-      "slug": "falcons-at-vikings-2026-reg-12"
-    },
     "giants-at-colts-2026-reg-12": {
+      "away_name": "New York Giants",
+      "away_score": 34,
       "date": "2026-11-29",
       "game_url": "https://www.nfl.com/games/giants-at-colts-2026-reg-12",
-      "label": "Giants at Colts, Sunday, November 29th, 1:00 PM, FOX",
-      "slug": "giants-at-colts-2026-reg-12"
+      "home_name": "Indianapolis Colts",
+      "home_score": 30,
+      "label": "Watch Replay, Giants 34, Colts 30, Sunday, November 29",
+      "slug": "giants-at-colts-2026-reg-12",
+      "status": "Final"
     },
     "jets-at-dolphins-2026-reg-12": {
       "date": "2026-11-29",
       "game_url": "https://www.nfl.com/games/jets-at-dolphins-2026-reg-12",
-      "label": "Jets at Dolphins, Sunday, November 29th, 1:00 PM, CBS",
+      "label": "Jets 23, Dolphins 6, Q4, CBS",
       "slug": "jets-at-dolphins-2026-reg-12"
     },
     "panthers-at-buccaneers-2026-reg-12": {
@@ -35,7 +34,7 @@
     "patriots-at-chargers-2026-reg-12": {
       "date": "2026-11-29",
       "game_url": "https://www.nfl.com/games/patriots-at-chargers-2026-reg-12",
-      "label": "Patriots at Chargers, Sunday, November 29th, 4:05 PM, CBS",
+      "label": "Patriots 0, Chargers 0, Q1, CBS",
       "slug": "patriots-at-chargers-2026-reg-12"
     },
     "raiders-at-browns-2026-reg-12": {
@@ -47,14 +46,19 @@
     "ravens-at-texans-2026-reg-12": {
       "date": "2026-11-29",
       "game_url": "https://www.nfl.com/games/ravens-at-texans-2026-reg-12",
-      "label": "Ravens at Texans, Sunday, November 29th, 1:00 PM, CBS",
+      "label": "Ravens 23, Texans 23, OT, CBS",
       "slug": "ravens-at-texans-2026-reg-12"
     },
     "saints-at-bengals-2026-reg-12": {
+      "away_name": "New Orleans Saints",
+      "away_score": 9,
       "date": "2026-11-29",
       "game_url": "https://www.nfl.com/games/saints-at-bengals-2026-reg-12",
-      "label": "Saints at Bengals, Sunday, November 29th, 1:00 PM, CBS",
-      "slug": "saints-at-bengals-2026-reg-12"
+      "home_name": "Cincinnati Bengals",
+      "home_score": 19,
+      "label": "Watch Replay, Saints 9, Bengals 19, Sunday, November 29",
+      "slug": "saints-at-bengals-2026-reg-12",
+      "status": "Final"
     },
     "seahawks-at-49ers-2026-reg-12": {
       "date": "2026-11-29",
@@ -63,12 +67,21 @@
       "slug": "seahawks-at-49ers-2026-reg-12"
     },
     "titans-at-jaguars-2026-reg-12": {
+      "away_name": "Tennessee Titans",
+      "away_score": 20,
       "date": "2026-11-29",
       "game_url": "https://www.nfl.com/games/titans-at-jaguars-2026-reg-12",
-      "label": "Titans at Jaguars, Sunday, November 29th, 1:00 PM, FOX",
-      "slug": "titans-at-jaguars-2026-reg-12"
+      "home_name": "Jacksonville Jaguars",
+      "home_score": 37,
+      "label": "Watch Replay, Titans 20, Jaguars 37, Sunday, November 29",
+      "slug": "titans-at-jaguars-2026-reg-12",
+      "status": "Final"
     }
   },
-  "pending_overdue_pdf": false,
-  "unresolved_final_games": []
+  "pending_overdue_pdf": true,
+  "unresolved_final_games": [
+    "giants-at-colts-2026-reg-12",
+    "saints-at-bengals-2026-reg-12",
+    "titans-at-jaguars-2026-reg-12"
+  ]
 }
