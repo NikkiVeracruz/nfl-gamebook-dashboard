@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**64 tracked items:** 41 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 10 not started · 3 open
+**64 tracked items:** 42 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 9 not started · 3 open
 
 | State | Meaning |
 |---|---|
@@ -307,7 +307,7 @@ All five leagues' current 2026 franchise lists are available in both the active-
 
 For every future Mega Board code/configuration change, develop on a task-specific branch, run tests before opening the pull request where possible, obtain a green read-only pre-merge safety check in every affected repository, review the PR, merge to main only after validation, then verify production deployment and existing monitoring. Do not weaken report discovery, tests, or GitHub error notifications.
 
-*Notes:* Explicit user approval November 23, 2026. CI workflows are read-only pull_request checks. Branch protection/rulesets cannot be assumed enabled; this is a mandatory documented working practice, not yet repository-enforced merge blocking. Staging checks complement, not replace, post-merge monitoring. November 28, 2026: user explicitly authorizes merge and deployment of previously approved scope after applicable green safety checks and final diff review, without separate approval. Failed checks must be fixed within scope; material changes require approval. This is procedural authorization, not unattended merge automation.
+*Notes:* Explicit user approval November 23, 2026. CI workflows are read-only pull_request checks. Branch protection/rulesets cannot be assumed enabled; this is a mandatory documented working practice, not yet repository-enforced merge blocking. Staging checks complement, not replace, post-merge monitoring. November 28, 2026: user explicitly authorizes merge and deployment of previously approved scope after applicable green safety checks and final diff review, without separate approval. Failed checks must be fixed within scope; material changes require approval. This is procedural authorization, not unattended merge automation. User reiterated Nov28: approved features should be developed, tested, reviewed, merged after green checks, and production verified within the active response when practical without another approval or scheduled follow-up. Do not bypass safety gates or claim unverified results.
 
 *Implementation evidence:* [DEVELOPMENT_WORKFLOW.md](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/DEVELOPMENT_WORKFLOW.md), [.github/workflows/pre-merge-safety.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/pre-merge-safety.yml), [.github/workflows/pre-merge-safety.yml](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/.github/workflows/pre-merge-safety.yml), [.github/workflows/pre-merge-safety.yml](https://github.com/NikkiVeracruz/nhl-gamebook-dashboard/blob/main/.github/workflows/pre-merge-safety.yml), [.github/workflows/pre-merge-safety.yml](https://github.com/NikkiVeracruz/mlb-gamebook-dashboard/blob/main/.github/workflows/pre-merge-safety.yml)
 
@@ -410,6 +410,16 @@ User reported MLB and WNBA incorrectly show paused/no games rather than offseaso
 *Notes:* Both MLB and WNBA main gamebooks feeds confirmed offseason=true, zero current games, November 28. Root cause pollInfo inactive branch bypassed existing offseason classification. Branch adds status precedence and regression assertions. Premerge and production validation pending. PR68 merged fb61221d6796c19caafb9bf7893d869f1e1c8e4f after safety 46195613507 passed; production search 46196317666, register generation 46196317644 and replacement Pages deployment 46196330085 passed.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
+
+### PRJ-036 — Competition type indicators for current and archived games
+
+**Decision:** accepted · **Status:** implemented · **Area:** interface
+
+User explicitly approved competition type labels in current and archive rows, with unknown classifications omitted. NFL official slug, NHL game ID, MLB official game type, NBA/WNBA explicit existing ESPN scoreboard season/competition notes retained by producer. No new calls, backfill, report eligibility or archive membership changes. Existing older basketball archives without metadata may remain unlabeled.
+
+*Notes:* NBA producer PR8 and central branch prepared; exact-ID scoreboard fallback for current basketball only, no fuzzy match for competition classification. Source metadata not independently verified against official league schedule for every game. Premerge and deployment pending. NBA PR8 merged d2208f916514cd67d60160be02486e1c45bbcbac after safety 46216896925 passed and diff review; central PR69 merged f9994bd75cab6029e41a90c85ef307acd468238a after safety 46216931364 passed and diff review. Production NBA retention 46216950433 and Pages 46216950176 succeeded; central search safety 46216967820, register generation 46216967822, replacement Pages 46216978230 and independent missing-game audit 46218186312 succeeded. Initial central Pages cancelled by replacement. NBA current feed last updated before producer merge; first live metadata persistence and browser interaction still unverified. Older archives may remain unlabeled. WNBA and MLB offseason; live in-season validation pending.
+
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs), [monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/monitor.py), [wnba_monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/wnba_monitor.py), [tests/test_three_day_window.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/tests/test_three_day_window.py)
 
 
 ## Explicitly declined, removed, or superseded
@@ -592,16 +602,6 @@ User approved November 28 tackling monitoring frequency, NBA Cup matchups, archi
 *Notes:* PR59 merged 59cb78bb809f120d8c3d9e9c3877afa8663976a4 after exact-head safety run 46183608721 passed; search safety 46183965701, register generation 46183965719, replacement Pages deployment 46183978045 and independent missing-game audit 46184004444 passed. Initial Pages run cancelled by newer deployment. Governance run 46183965700 failed in offline integration test because it checked out the new JSON before generated Markdown was published; issue 60 created. User approved correcting coordination. Branch adds bounded fresh-main consistency retries before tests/audit; persistent mismatches still fail and alert. No schedule or safeguard reductions. Coordination repair premerge and production verification pending. Remaining four priorities not completed. PR61 merged 9bb029010f95127e5aabcd17ea64c72db4cb9953; safety 46184448896, governance 46187877598, register 46187877642 and Pages 46187907989 passed; zero governance findings.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [.github/workflows/project-governance-monitor.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/project-governance-monitor.yml), [project/drift_monitor.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/drift_monitor.py), [project/test_register.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/test_register.py)
-
-### PRJ-036 — Competition type indicators for current and archived games
-
-**Decision:** accepted · **Status:** not started · **Area:** interface
-
-User explicitly approved competition type labels in current and archive rows, with unknown classifications omitted. NFL official slug, NHL game ID, MLB official game type, NBA/WNBA explicit existing ESPN scoreboard season/competition notes retained by producer. No new calls, backfill, report eligibility or archive membership changes. Existing older basketball archives without metadata may remain unlabeled.
-
-*Notes:* NBA producer PR8 and central branch prepared; exact-ID scoreboard fallback for current basketball only, no fuzzy match for competition classification. Source metadata not independently verified against official league schedule for every game. Premerge and deployment pending.
-
-*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs), [monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/monitor.py), [wnba_monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/wnba_monitor.py), [tests/test_three_day_window.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/tests/test_three_day_window.py)
 
 
 ## Suggested features / undecided requests
