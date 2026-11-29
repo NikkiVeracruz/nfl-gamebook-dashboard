@@ -69,6 +69,8 @@ jobs:
               git pull --rebase -X theirs origin main
               # Re-check against the freshly fetched remote after conflict resolution.
               python tests/archive_integrity_gate.py archive.json --baseline-ref FETCH_HEAD
+              # Git can merge JSON list edits cleanly while introducing duplicate games.
+              python -c 'from archive import load_payload, validate_games, LIVE; validate_games(load_payload(LIVE, "NFL current feed"), "NFL current feed")'
               sleep 2
             done
             echo "Could not publish after retries" >&2
