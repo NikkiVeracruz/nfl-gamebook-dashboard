@@ -75,3 +75,18 @@ jobs:
             sleep 2
           done
           exit 1
+
+      - name: Alert on independently confirmed final-score conflicts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path("document-verification/2026.json").read_text())
+          conflicts=[(key, row) for key,row in report.get("results",{}).items()
+                     if row.get("score_status")=="conflict"]
+          for key,row in conflicts:
+              print(f"::error::{key}: official PDF {row.get('official_scores')} differs from scoreboard {row.get('scoreboard_scores')}")
+          if conflicts:
+              raise SystemExit(1)
+          print("No recorded independent PDF score conflicts; see coverage counts for unconfirmed scores.")
+          PY

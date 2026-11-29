@@ -9,7 +9,7 @@ from unittest.mock import patch
 from pypdf import PdfWriter
 from document_level_verification import (
     archive_documents, bounded_get, fresh, inspect_nhl, inspect_pdf,
-    make_report, valid_url, inspect_mlb, pdf_date_match, select_due,
+    make_report, valid_url, inspect_mlb, pdf_date_match, select_due, score_rows, compare_pdf_score,
 )
 
 
@@ -99,7 +99,7 @@ class DocumentVerificationTests(unittest.TestCase):
     def test_stale_or_changed_url_rechecked(self):
         item = sample()
         now = datetime(2026, 11, 23, tzinfo=timezone.utc)
-        fresh_record = {"url": item["url"], "status": "verified_match",
+        fresh_record = {"url": item["url"], "status": "verified_match", "content_sha256":"baseline",
                         "checked_at": (now - timedelta(days=2)).isoformat()}
         self.assertTrue(fresh(fresh_record, item, now))
         self.assertFalse(fresh({**fresh_record, "url": "https://different.example"}, item, now))
@@ -139,6 +139,90 @@ class DocumentVerificationTests(unittest.TestCase):
         self.assertEqual(result["results"][item["key"]]["content_change_count"],1)
         self.assertEqual(result["results"][item["key"]]["last_change_at"],now.isoformat())
         self.assertEqual(make_report([],[],result,{},now)["results"],{})
+
+    def test_official_final_box_scores_and_wrong_identity(self):
+        from unittest.mock import Mock
+        nba=sample(date="2025-11-23",label="Miami Heat @ Philadelphia 76ers",
+                   scoreboard_scores=[127,117])
+        nba_text="""NATIONAL BASKETBALL ASSOCIATION OFFICIAL SCORER'S REPORT
+FINAL BOX
+Sunday, November 23, 2025
+VISITOR: Miami Heat (11-6)
+HOME: PHILADELPHIA 76ERS (9-7)
+SCORE BY PERIOD 1 2 3 4 FINAL
+Heat 37 34 28 28 127
+76ERS 27 40 26 24 117"""
+        self.assertEqual(score_rows(nba_text,nba),[127,117])
+        self.assertIsNone(score_rows(nba_text,dict(nba,date="2025-11-24")))
+        self.assertIsNone(score_rows(nba_text,dict(nba,label="Philadelphia 76ers @ Miami Heat")))
+        self.assertIsNone(score_rows(nba_text.replace("FINAL BOX","1st QUARTER ONLY"),nba))
+        self.assertIsNone(score_rows(nba_text.replace("28 127","28 128"),nba))
+        reader=Mock()
+        page=Mock()
+        page.extract_text.return_value=nba_text
+        reader.pages=[page]
+        self.assertEqual(compare_pdf_score(nba,reader)["score_status"],"matched")
+        result=compare_pdf_score(dict(nba,scoreboard_scores=[126,117]),reader)
+        self.assertEqual(result["score_status"],"conflict")
+        self.assertEqual(result["official_scores"],[127,117])
+        self.assertEqual(compare_pdf_score(dict(nba,scoreboard_scores=None),reader)["score_status"],"scoreboard_score_unavailable")
+        wnba=sample(league="WNBA",date="2025-09-14",label="Seattle Storm @ Las Vegas Aces",scoreboard_scores=[77,102])
+        wnba_text="""WOMEN'S NATIONAL BASKETBALL ASSOCIATION OFFICIAL SCORER'S REPORT
+FINAL BOX
+Sunday, September 14, 2025
+VISITOR: Seattle Storm (0-1)
+HOME: LAS VEGAS ACES (1-0)
+SCORE BY PERIOD 1 2 3 4 FINAL
+Storm 12 13 27 25 77
+ACES 22 23 31 26 102"""
+        self.assertEqual(score_rows(wnba_text,wnba),[77,102])
+        self.assertIsNone(score_rows(wnba_text,dict(wnba,league="NBA")))
+        self.assertEqual(score_rows(wnba_text.replace("4 FINAL","4 OT FINAL").replace("25 77","25 6 83").replace("26 102","26 5 107"),wnba),[83,107])
+
+    def test_nfl_official_score_table(self):
+        item=sample(league="NFL",id="titans-at-jaguars-2024-reg-17",date="2024-12-29",scoreboard_scores=[13,20])
+        text="""National Football League Game Summary
+Date: Sunday, 12/29/2024
+1 2 3 4 OT Total
+VISITOR: Tennessee Titans 0 3 7 3 0 13
+HOME: Jacksonville Jaguars 3 10 0 7 0 20
+Scoring Plays"""
+        self.assertEqual(score_rows(text,item),[13,20])
+        self.assertIsNone(score_rows(text,dict(item,id="jaguars-at-titans-2024-reg-17")))
+        self.assertIsNone(score_rows(text.replace("0 13","0 14"),item))
+        self.assertIsNone(score_rows(text.replace("Total","Partial"),item))
+        self.assertIsNone(score_rows(text.replace("Tennessee Titans","Houston Texans"),item))
+
+    def test_new_fingerprints_and_changed_scores_are_due(self):
+        now=datetime(2026,11,29,tzinfo=timezone.utc)
+        item=sample(scoreboard_scores=[100,101])
+        record={"url":item["url"],"status":"verified_match","checked_at":now.isoformat(),"score_status":"matched","scoreboard_scores":[100,101]}
+        self.assertFalse(fresh(record,item,now))
+        record["content_sha256"]="baseline"
+        self.assertTrue(fresh(record,item,now))
+        self.assertFalse(fresh(record,dict(item,scoreboard_scores=[101,102]),now))
+        self.assertFalse(fresh(dict(record,score_status=None),item,now))
+
+    @patch("document_level_verification.fetch_json")
+    def test_basketball_scoreboard_fallback_requires_exact_final_id_and_teams(self,fetch):
+        from document_level_verification import attach_scoreboard_finals
+        item=sample(id="123",date="2026-11-25",label="Miami Heat @ Philadelphia 76ers")
+        event={"id":"123","status":{"type":{"completed":True,"state":"post","name":"STATUS_FINAL"}},"competitions":[{"competitors":[{"homeAway":"away","score":"100","team":{"displayName":"Miami Heat"}},{"homeAway":"home","score":"105","team":{"displayName":"Philadelphia 76ers"}}]}]}
+        fetch.return_value={"events":[event]}
+        wrong=dict(item,id="456")
+        reversed_game=dict(item,label="Philadelphia 76ers @ Miami Heat")
+        attach_scoreboard_finals([item,wrong,reversed_game])
+        self.assertEqual(item["scoreboard_scores"],[100,105])
+        self.assertNotIn("scoreboard_scores",wrong)
+        self.assertNotIn("scoreboard_scores",reversed_game)
+        self.assertEqual(fetch.call_count,1)
+        ambiguous=sample(id="123",date="2026-11-25",label="Miami Heat @ Philadelphia 76ers")
+        fetch.return_value={"events":[event,event]}
+        attach_scoreboard_finals([ambiguous])
+        self.assertNotIn("scoreboard_scores",ambiguous)
+        fetch.return_value={"events":[dict(event,status={"type":{"completed":False,"state":"in"}})]}
+        attach_scoreboard_finals([ambiguous])
+        self.assertNotIn("scoreboard_scores",ambiguous)
 
 if __name__ == "__main__":
     unittest.main()
