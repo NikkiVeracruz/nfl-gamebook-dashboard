@@ -266,5 +266,14 @@ Scoring Plays"""
                         self.assertIsNone(score_rows(text.replace("November 23","November 24"),item))
                         self.assertIsNone(score_rows(text.replace(str(sum(home)),str(sum(home)+1)),item))
 
+    def test_old_inconclusive_basketball_score_is_due_once(self):
+        now=datetime(2026,11,29,tzinfo=timezone.utc)
+        for league in ("NBA","WNBA"):
+            item=sample(league=league,scoreboard_scores=[100,101])
+            record={"url":item["url"],"status":"verified_match","content_sha256":"baseline","checked_at":now.isoformat(),"score_status":"official_score_unconfirmed","scoreboard_scores":[100,101]}
+            self.assertFalse(fresh(record,item,now))
+            self.assertTrue(fresh(dict(record,score_parser_version=2),item,now))
+            self.assertTrue(fresh(dict(record,score_status="matched"),item,now))
+
 if __name__ == "__main__":
     unittest.main()
