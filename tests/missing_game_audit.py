@@ -61,6 +61,56 @@ def independent_games(league, day):
         raise ValueError("ESPN schedule missing events list")
     return {str(g["id"]) for g in events if isinstance(g, dict) and g.get("id")}
 
+def independent_score_discrepancies(league, day, games):
+    """Compare official NHL/MLB final scores with an independent scoreboard.
+    Same-team doubleheaders and uncertain time/team identities are skipped.
+    The normal game coverage audit still verifies all source game IDs.
+    """
+    if league not in ("NHL", "MLB"):
+        return []
+    eligible=[g for g in games if str(g.get("status","")).lower() in ("final","off","game over","completed early")
+              and not g.get("doubleheader") and g.get("start_time")
+              and all(type(g.get(k)) is int and g[k]>=0 for k in ("away_score","home_score"))]
+    if not eligible:return []
+    sport="hockey/nhl" if league=="NHL" else "baseball/mlb"
+    try:
+        data=fetch_json("https://site.api.espn.com/apis/site/v2/sports/"+sport+"/scoreboard?dates="+day.replace("-","")+"&limit=200")
+        events=data.get("events")
+        if not isinstance(events,list):raise ValueError("missing events")
+    except (OSError,ValueError,TypeError) as exc:
+        print(f"SCORE COMPARISON INCONCLUSIVE {league} {day}: {exc}")
+        return [] # optional comparison, not a pass or coverage audit failure
+    def normalize_name(name):
+        return "".join(ch for ch in str(name).lower() if ch.isalnum())
+    def stamp(value):
+        try:return datetime.fromisoformat(value.replace("Z","+00:00")).timestamp()
+        except (ValueError,AttributeError,TypeError):return None
+    issues=[]
+    for game in eligible:
+        pair=str(game.get("label","")).split(" @ ")
+        if len(pair)!=2:continue
+        start=stamp(game["start_time"])
+        if start is None:continue
+        candidates=[]
+        for event in events:
+            when=stamp(event.get("date"))
+            if when is None or abs(start-when)>300:continue
+            comp=(event.get("competitions") or [{}])[0]
+            sides={c.get("homeAway"):c for c in comp.get("competitors",[])}
+            if set(sides)!={"away","home"}:continue
+            if not all(normalize_name(pair[i]) in {normalize_name((sides[side].get("team") or {}).get(k,"")) for k in ("name","displayName","shortDisplayName","abbreviation")} for i,side in enumerate(("away","home"))):continue
+            candidates.append((event,sides))
+        if len(candidates)!=1:continue
+        event,sides=candidates[0]
+        typ=(event.get("status") or {}).get("type") or {}
+        if typ.get("completed") is not True or typ.get("state")!="post" or "FINAL" not in str(typ.get("name","")):continue
+        try:other=[int(sides[side]["score"]) for side in ("away","home")]
+        except (ValueError,TypeError,KeyError):continue
+        if min(other)<0:continue
+        expected=[game["away_score"],game["home_score"]]
+        if expected!=other:issues.append(f"{day}: conflicting final score for {game.get('id')}: official {expected}, ESPN {other}")
+    return issues
+
 def audit(league, data):
     if not isinstance(data, dict) or not isinstance(data.get("games"), list):
         return ["invalid published games list"]
@@ -75,6 +125,10 @@ def audit(league, data):
     if len(dates) > MAX_DAYS:
         return [f"{len(dates)} dates in feed; audit limited to {MAX_DAYS} most recent dates"]
     issues = []
+    # Reject duplicate exact identities across dates as well as within a day.
+    identities=[str(g.get("slug") if league=="NFL" else g.get("id")) for g in games if isinstance(g,dict)]
+    repeated=[k for k,v in Counter(identities).items() if k!="None" and v>1]
+    if repeated:issues.append(f"Repeated game identities across current feed: {sorted(repeated)}")
     for day in dates:
         day_games = [g for g in games if isinstance(g, dict) and g.get("date") == day]
         try:
@@ -103,6 +157,7 @@ def audit(league, data):
             if not absent and not extra and len(observed) == len(day_games):
                 print(f"PASS NFL {day}: all {len(observed)} exact matchups match independent schedule")
             continue
+        issues.extend(independent_score_discrepancies(league,day,day_games))
         observed_ids = [str(g.get("id")) for g in day_games if g.get("id")]
         observed_set = set(observed_ids)
         if len(observed_ids) != len(day_games):
