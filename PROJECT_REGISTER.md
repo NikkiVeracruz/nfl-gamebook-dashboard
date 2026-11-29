@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**65 tracked items:** 42 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 10 not started · 3 open
+**69 tracked items:** 43 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 13 not started · 3 open
 
 | State | Meaning |
 |---|---|
@@ -417,9 +417,19 @@ User reported MLB and WNBA incorrectly show paused/no games rather than offseaso
 
 User explicitly approved competition type labels in current and archive rows, with unknown classifications omitted. NFL official slug, NHL game ID, MLB official game type, NBA/WNBA explicit existing ESPN scoreboard season/competition notes retained by producer. No new calls, backfill, report eligibility or archive membership changes. Existing older basketball archives without metadata may remain unlabeled.
 
-*Notes:* NBA producer PR8 and central branch prepared; exact-ID scoreboard fallback for current basketball only, no fuzzy match for competition classification. Source metadata not independently verified against official league schedule for every game. Premerge and deployment pending. NBA PR8 merged d2208f916514cd67d60160be02486e1c45bbcbac after safety 46216896925 passed and diff review; central PR69 merged f9994bd75cab6029e41a90c85ef307acd468238a after safety 46216931364 passed and diff review. Production NBA retention 46216950433 and Pages 46216950176 succeeded; central search safety 46216967820, register generation 46216967822, replacement Pages 46216978230 and independent missing-game audit 46218186312 succeeded. Initial central Pages cancelled by replacement. NBA current feed last updated before producer merge; first live metadata persistence and browser interaction still unverified. Older archives may remain unlabeled. WNBA and MLB offseason; live in-season validation pending.
+*Notes:* NBA producer PR8 and central branch prepared; exact-ID scoreboard fallback for current basketball only, no fuzzy match for competition classification. Source metadata not independently verified against official league schedule for every game. Premerge and deployment pending. NBA PR8 merged d2208f916514cd67d60160be02486e1c45bbcbac after safety 46216896925 passed and diff review; central PR69 merged f9994bd75cab6029e41a90c85ef307acd468238a after safety 46216931364 passed and diff review. Production NBA retention 46216950433 and Pages 46216950176 succeeded; central search safety 46216967820, register generation 46216967822, replacement Pages 46216978230 and independent missing-game audit 46218186312 succeeded. Initial central Pages cancelled by replacement. NBA current feed last updated before producer merge; first live metadata persistence and browser interaction still unverified. Older archives may remain unlabeled. WNBA and MLB offseason; live in-season validation pending. NBA production update 46220576722 verified 26 of 26 current games classified (11 Cup, 15 regular season) and 15 of 44 retained archive entries had metadata; older unlabeled entries intentionally unchanged.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs), [monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/monitor.py), [wnba_monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/wnba_monitor.py), [tests/test_three_day_window.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/tests/test_three_day_window.py)
+
+### PRJ-037 — Exceptional statuses, extended games, doubleheaders and playoff round indicators
+
+**Decision:** accepted · **Status:** implemented · **Area:** interface
+
+User approved all four game information improvements across applicable five leagues, on current and archived rows when explicit source metadata supports the indicator. Preserve forward-only archive eligibility, official report checks and monitoring schedules; omit unknown context.
+
+*Notes:* Approved November 28. Development branches and producer PRs NBA #9, NHL #8, MLB #8 prepared; deployment and safety checks pending. Older archives may lack metadata; no backfill. Playoff notes and final periods shown only when available. Production merged NBA PR9, NHL/MLB PR8 and central PR71. Premerge runs 46302118966, 46302122143, 46302126367 and 46302145406 passed; producer retention and Pages runs NBA 46302177405/46302177003, NHL 46302185235/46302184792, MLB 46302193836/46302193147 succeeded. Central search safety 46302210489, calendar 46302210431, register 46302210452 and replacement Pages 46302290706 succeeded. Live exceptional/offseason/postseason scenarios still require actual source observations.
+
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [nfl_pending.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/nfl_pending.py), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs), [monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/monitor.py), [monitor.py](https://github.com/NikkiVeracruz/nhl-gamebook-dashboard/blob/main/monitor.py), +2 additional in JSON
 
 
 ## Explicitly declined, removed, or superseded
@@ -603,15 +613,45 @@ User approved November 28 tackling monitoring frequency, NBA Cup matchups, archi
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [.github/workflows/project-governance-monitor.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/project-governance-monitor.yml), [project/drift_monitor.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/drift_monitor.py), [project/test_register.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/test_register.py)
 
-### PRJ-037 — Exceptional statuses, extended games, doubleheaders and playoff round indicators
+### PRJ-038 — Additional game metadata and period scoring
 
 **Decision:** accepted · **Status:** not started · **Area:** interface
 
-User approved all four game information improvements across applicable five leagues, on current and archived rows when explicit source metadata supports the indicator. Preserve forward-only archive eligibility, official report checks and monitoring schedules; omit unknown context.
+Approved all five: NFL week, archived final scores, neutral-site and international indicators, Cup stage, expandable period-by-period scoring. Source-confirmed metadata only; preserve compact rows and report verification. Existing archives without fields are not backfilled.
 
-*Notes:* Approved November 28. Development branches and producer PRs NBA #9, NHL #8, MLB #8 prepared; deployment and safety checks pending. Older archives may lack metadata; no backfill. Playoff notes and final periods shown only when available.
+*Notes:* Producer PRs NBA #10, NHL #9, MLB #9. Stage and venue source fields optional; scoring breakdown shown only when totals reconcile, omit shootout periods and incomplete linescores. International designation derived only from confirmed neutral venue country outside normal league territory when country supplied. Older archived entries not rewritten. No new producer network calls; MLB expands existing schedule hydration. Exact ID or unique team/start time context required for supplementary scores.
 
-*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [nfl_pending.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/nfl_pending.py), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs), [monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/monitor.py), [monitor.py](https://github.com/NikkiVeracruz/nhl-gamebook-dashboard/blob/main/monitor.py), +2 additional in JSON
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [command-center/game-reference.js](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/game-reference.js), [nfl_pending.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/nfl_pending.py), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs), [monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/monitor.py), +3 additional in JSON
+
+### PRJ-039 — Additional search and navigation controls
+
+**Decision:** accepted · **Status:** not started · **Area:** interface
+
+Approved inclusive archive date range, competition, selected team's designated home/away role, reset, date shortcuts, matching result highlighting, scheduled-time zone selector. Preserve current/archive separation, existing aliases, filters and 200 result cap.
+
+*Notes:* Eastern calendar dates are used for date ranges/shortcuts; selected timezone changes only confirmed game start-time display. Home/away filter requires selected team. Missing metadata omitted; no persisted user preferences.
+
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [command-center/game-reference.js](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/game-reference.js), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
+
+### PRJ-040 — Expanded official-report reference guides
+
+**Decision:** accepted · **Status:** not started · **Area:** interface
+
+Approved commonly confused statistics, report navigation, calculation guides, official rules directory, game structure, cross-league distinctions for each supported league, within searchable glossary.
+
+*Notes:* 35 new original concise reference entries and five official rule links. Existing league report examples and 231 entries retained. Not sportsbook settlement guidance.
+
+*Implementation evidence:* [command-center/glossary.js](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/glossary.js), [command-center/glossary.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/glossary.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
+
+### PRJ-041 — Incremental reliability and game-specific feedback
+
+**Decision:** accepted · **Status:** not started · **Area:** reliability
+
+Approved report revision detection, stronger duplicate identity protection, temporary connection-loss retention with explicit warning, game-specific feedback and cross-source final score checks. Extend current audits rather than add watchdogs.
+
+*Notes:* Fingerprint verified PDFs/HTML and MLB official stats sections on existing document audit cadence (monthly repeat of successes); changed bytes/content are possible revisions, not proof of stat corrections. No old URLs retained; baseline persists through temporary source failures. Duplicate IDs across dates and conservative scoreboard association checks. Internal independent final-score audit covers NHL/MLB exact team/start matches only; NFL/NBA/WNBA producer and browser share ESPN, so independent official score reconciliation for those three remains incomplete. Temporary refresh errors retain last loaded rows only in current session, with explicit warning, no staleness monitor. Feedback prefills public game context and requires manual submission. Existing monitoring and archive policy unchanged.
+
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [command-center/game-reference.js](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/game-reference.js), [tests/document_level_verification.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/document_level_verification.py), [tests/test_document_level_verification.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_document_level_verification.py), [tests/missing_game_audit.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/missing_game_audit.py), +1 additional in JSON
 
 
 ## Suggested features / undecided requests
