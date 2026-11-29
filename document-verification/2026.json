@@ -1,24 +1,24 @@
 {
   "scope": "2026",
-  "updated_at": "2026-11-28T11:15:49.766774+00:00",
+  "updated_at": "2026-11-29T11:17:20.035333+00:00",
   "meaning": "A successful workflow does not mean every document has passed.",
   "summary": {
-    "linked": 97,
-    "inspected": 97,
+    "linked": 100,
+    "inspected": 100,
     "no_link": 0,
     "statuses": {
-      "verified_match": 43,
+      "verified_match": 46,
       "verified_report": 54
     }
   },
   "leagues": {
     "NFL": {
-      "linked": 14,
-      "inspected": 14,
+      "linked": 17,
+      "inspected": 17,
       "uninspected": 0,
       "no_link": 0,
       "statuses": {
-        "verified_match": 14
+        "verified_match": 17
       }
     },
     "NBA": {
@@ -346,6 +346,16 @@
       "detail": "20 pages; team names and date matched text",
       "checked_at": "2026-11-26T05:15:16.998254+00:00"
     },
+    "NFL:bears-at-lions-2026-reg-12:PDF": {
+      "url": "https://static.www.nfl.com/image/upload/v1795729166/gamecenter/abbf2c16-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "bears-at-lions-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-26",
+      "status": "verified_match",
+      "detail": "17 pages; team names and date matched text",
+      "checked_at": "2026-11-29T11:17:21.924214+00:00"
+    },
     "NFL:bengals-at-commanders-2026-reg-11:PDF": {
       "url": "https://static.www.nfl.com/image/upload/v1795494250/gamecenter/abbf25b8-4feb-11f1-abca-2c54536568a9.pdf",
       "league": "NFL",
@@ -376,6 +386,16 @@
       "detail": "15 pages; team names and date matched text",
       "checked_at": "2026-11-25T11:26:02.985915+00:00"
     },
+    "NFL:chiefs-at-bills-2026-reg-12:PDF": {
+      "url": "https://static.www.nfl.com/image/upload/v1795753954/gamecenter/abbf321b-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "chiefs-at-bills-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-26",
+      "status": "verified_match",
+      "detail": "15 pages; team names and date matched text",
+      "checked_at": "2026-11-29T11:17:21.862385+00:00"
+    },
     "NFL:colts-at-texans-2026-reg-11:PDF": {
       "url": "https://static.www.nfl.com/image/upload/v1795147937/gamecenter/ab997d97-4feb-11f1-abca-2c54536568a9.pdf",
       "league": "NFL",
@@ -395,6 +415,16 @@
       "status": "verified_match",
       "detail": "17 pages; team names and date matched text",
       "checked_at": "2026-11-25T11:26:04.012492+00:00"
+    },
+    "NFL:eagles-at-cowboys-2026-reg-12:PDF": {
+      "url": "https://static.www.nfl.com/image/upload/v1795743510/gamecenter/abbf2f12-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "eagles-at-cowboys-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-26",
+      "status": "verified_match",
+      "detail": "17 pages; team names and date matched text",
+      "checked_at": "2026-11-29T11:17:21.862526+00:00"
     },
     "NFL:jaguars-at-giants-2026-reg-11:PDF": {
       "url": "https://static.www.nfl.com/image/upload/v1795395578/gamecenter/ab999b80-4feb-11f1-abca-2c54536568a9.pdf",
