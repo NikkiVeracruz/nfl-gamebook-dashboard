@@ -190,3 +190,28 @@ test("offseason label respects explicit feed status and never conceals active mo
  assert.equal(monitor(summer,{offseason:true}).active,false);
  assert.ok(html.includes("League is in its offseason. Outstanding official reports receive daily recovery checks."));
 });
+
+test("competition labels are based on exact game identifiers and explicit source metadata",()=>{
+ const html=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
+ const vm=require("node:vm");
+ const label=vm.runInNewContext(html.slice(html.indexOf("function competitionLabel("),html.indexOf("function card("))+"\ncompetitionLabel");
+ for(const [slug,want] of [["bears-at-lions-2026-reg-12","Regular season"],["bears-at-lions-2026-pre-1","Preseason"],["bears-at-lions-2026-post-1","Playoffs"],["bears-at-lions-2026-other-1",null]])
+   assert.equal(label({slug},"NFL"),want);
+ for(const [id,want] of [["2026010001","Preseason"],["2026020408","Regular season"],["2026030001","Playoffs"],["2026040001","All-Star"],["2026090001",null]])
+   assert.equal(label({id},"NHL"),want);
+ for(const [game_type,want] of [["S","Spring training"],["R","Regular season"],["F","Wild Card"],["D","Division Series"],["L","League Championship Series"],["W","World Series"],["A","All-Star"],["E","Exhibition"],["X",null]])
+   assert.equal(label({game_type},"MLB"),want);
+ const g={id:"123"};
+ const e={id:"123",season:{type:2},competitions:[{notes:[{headline:"Emirates NBA Cup - Group Play"}]}]};
+ assert.equal(label(g,"NBA",e),"NBA Cup");
+ assert.equal(label(g,"NBA",{...e,id:"456"}),null);
+ assert.equal(label(g,"NBA"),null);
+ assert.equal(label({...g,competition:"nba_cup"},"NBA"),"NBA Cup");
+ assert.equal(label({...g,competition:"commissioners_cup"},"WNBA"),"Commissioner's Cup");
+ assert.equal(label(g,"WNBA",{...e,competitions:[],season:{type:3}}),"Playoffs");
+ assert.equal(label({id:"123",competition:"toString"},"NBA"),null);
+ assert.equal(label({date:"2026-11-28"},"MLB"),null);
+ assert.ok(html.includes("competitionLabel(g,l,info.event)"));
+ assert.ok(html.includes("competitionLabel(item.g,item.league,"));
+ assert.ok(html.includes("found.slice(0,200)"));
+});
