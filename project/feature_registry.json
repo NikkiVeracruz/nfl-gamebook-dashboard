@@ -1760,9 +1760,9 @@
           "path": "wnba_monitor.py"
         }
       ],
-      "notes": "Producer PRs NBA #10, NHL #9, MLB #9. Stage and venue source fields optional; scoring breakdown shown only when totals reconcile, omit shootout periods and incomplete linescores. International designation derived only from confirmed neutral venue country outside normal league territory when country supplied. Older archived entries not rewritten. No new producer network calls; MLB expands existing schedule hydration. Exact ID or unique team/start time context required for supplementary scores.",
+      "notes": "Producer PRs NBA #10, NHL #9, MLB #9. Stage and venue source fields optional; scoring breakdown shown only when totals reconcile, omit shootout periods and incomplete linescores. International designation derived only from confirmed neutral venue country outside normal league territory when country supplied. Older archived entries not rewritten. No new producer network calls; MLB expands existing schedule hydration. Exact ID or unique team/start time context required for supplementary scores. NBA PR10 merge 4c9927786ee28934e9164a7ce8a0281897a3f45b, NHL PR9 merge 53f081283539b7ad5a08be0b8b8df0fa633dbf67, MLB PR9 merge f2465d0b263ef7faf17cf4c3b5366e42fc78cc79 and central PR72 merge c035d2190d52e98473a17f3c5dccc9a541d11de4. Exact-head premerge checks 46309960459, 46309965023, corrected MLB 46310386070 and central 46310033216 passed; diff reviewed. MLB initial failure 46309968555 caused by brittle string assertion; replaced with behavior-level tests. Producer retention checks 46310415884, 46310426061, 46310446324 and Pages 46310415869, 46310425933, 46310445636 passed. Central production search 46310471787, schedule audit 46310471861, calendar 46310471783, register 46310471806, document audit 46310471850 and NFL update 46310490548 passed. Replacement Pages 46310561393 succeeded after superseded runs cancelled. No independent browser testing. NFL live data observed 18 games, 11 with scores, 8 with period scoring, 15 with start times. NBA/NHL producer feeds had not refreshed since merge when inspected; MLB/WNBA offseason. Live venue/tournament metadata, basketball/hockey retention and special situations still unverified.",
       "decision": "accepted",
-      "state": "not_started"
+      "state": "implemented"
     },
     {
       "id": "PRJ-039",
@@ -1783,9 +1783,9 @@
           "path": "tests/test_report_status.cjs"
         }
       ],
-      "notes": "Eastern calendar dates are used for date ranges/shortcuts; selected timezone changes only confirmed game start-time display. Home/away filter requires selected team. Missing metadata omitted; no persisted user preferences.",
+      "notes": "Eastern calendar dates are used for date ranges/shortcuts; selected timezone changes only confirmed game start-time display. Home/away filter requires selected team. Missing metadata omitted; no persisted user preferences. NBA PR10 merge 4c9927786ee28934e9164a7ce8a0281897a3f45b, NHL PR9 merge 53f081283539b7ad5a08be0b8b8df0fa633dbf67, MLB PR9 merge f2465d0b263ef7faf17cf4c3b5366e42fc78cc79 and central PR72 merge c035d2190d52e98473a17f3c5dccc9a541d11de4. Exact-head premerge checks 46309960459, 46309965023, corrected MLB 46310386070 and central 46310033216 passed; diff reviewed. MLB initial failure 46309968555 caused by brittle string assertion; replaced with behavior-level tests. Producer retention checks 46310415884, 46310426061, 46310446324 and Pages 46310415869, 46310425933, 46310445636 passed. Central production search 46310471787, schedule audit 46310471861, calendar 46310471783, register 46310471806, document audit 46310471850 and NFL update 46310490548 passed. Replacement Pages 46310561393 succeeded after superseded runs cancelled. No independent browser testing.",
       "decision": "accepted",
-      "state": "not_started"
+      "state": "implemented"
     },
     {
       "id": "PRJ-040",
@@ -1806,9 +1806,9 @@
           "path": "tests/test_report_status.cjs"
         }
       ],
-      "notes": "35 new original concise reference entries and five official rule links. Existing league report examples and 231 entries retained. Not sportsbook settlement guidance.",
+      "notes": "35 new original concise reference entries and five official rule links. Existing league report examples and 231 entries retained. Not sportsbook settlement guidance. NBA PR10 merge 4c9927786ee28934e9164a7ce8a0281897a3f45b, NHL PR9 merge 53f081283539b7ad5a08be0b8b8df0fa633dbf67, MLB PR9 merge f2465d0b263ef7faf17cf4c3b5366e42fc78cc79 and central PR72 merge c035d2190d52e98473a17f3c5dccc9a541d11de4. Exact-head premerge checks 46309960459, 46309965023, corrected MLB 46310386070 and central 46310033216 passed; diff reviewed. MLB initial failure 46309968555 caused by brittle string assertion; replaced with behavior-level tests. Producer retention checks 46310415884, 46310426061, 46310446324 and Pages 46310415869, 46310425933, 46310445636 passed. Central production search 46310471787, schedule audit 46310471861, calendar 46310471783, register 46310471806, document audit 46310471850 and NFL update 46310490548 passed. Replacement Pages 46310561393 succeeded after superseded runs cancelled. No independent browser testing.",
       "decision": "accepted",
-      "state": "not_started"
+      "state": "implemented"
     },
     {
       "id": "PRJ-041",
@@ -1839,9 +1839,13 @@
         {
           "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
           "path": "tests/test_missing_game_audit.py"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": ".github/workflows/update.yml"
         }
       ],
-      "notes": "Fingerprint verified PDFs/HTML and MLB official stats sections on existing document audit cadence (monthly repeat of successes); changed bytes/content are possible revisions, not proof of stat corrections. No old URLs retained; baseline persists through temporary source failures. Duplicate IDs across dates and conservative scoreboard association checks. Internal independent final-score audit covers NHL/MLB exact team/start matches only; NFL/NBA/WNBA producer and browser share ESPN, so independent official score reconciliation for those three remains incomplete. Temporary refresh errors retain last loaded rows only in current session, with explicit warning, no staleness monitor. Feedback prefills public game context and requires manual submission. Existing monitoring and archive policy unchanged.",
+      "notes": "Fingerprint verified PDFs/HTML and MLB official stats sections on existing document audit cadence (monthly repeat of successes); changed bytes/content are possible revisions, not proof of stat corrections. No old URLs retained; baseline persists through temporary source failures. Duplicate IDs across dates and conservative scoreboard association checks. Internal independent final-score audit covers NHL/MLB exact team/start matches only; NFL/NBA/WNBA producer and browser share ESPN, so independent official score reconciliation for those three remains incomplete. Temporary refresh errors retain last loaded rows only in current session, with explicit warning, no staleness monitor. Feedback prefills public game context and requires manual submission. Existing monitoring and archive policy unchanged. NBA PR10 merge 4c9927786ee28934e9164a7ce8a0281897a3f45b, NHL PR9 merge 53f081283539b7ad5a08be0b8b8df0fa633dbf67, MLB PR9 merge f2465d0b263ef7faf17cf4c3b5366e42fc78cc79 and central PR72 merge c035d2190d52e98473a17f3c5dccc9a541d11de4. Exact-head premerge checks 46309960459, 46309965023, corrected MLB 46310386070 and central 46310033216 passed; diff reviewed. MLB initial failure 46309968555 caused by brittle string assertion; replaced with behavior-level tests. Producer retention checks 46310415884, 46310426061, 46310446324 and Pages 46310415869, 46310425933, 46310445636 passed. Central production search 46310471787, schedule audit 46310471861, calendar 46310471783, register 46310471806, document audit 46310471850 and NFL update 46310490548 passed. Replacement Pages 46310561393 succeeded after superseded runs cancelled. No independent browser testing. Deployed partial implementation, NOT complete: independent score comparison for NFL/NBA/WNBA remains unimplemented. Document audit completed with 100 verified documents but no fingerprint baselines yet (already fresh, not due); real revision detection not proven. Existing checks retained. State not_started is registry vocabulary for an approved item not yet fully implemented. Final evidence PR73 safety run 46310803287 found duplicate NFL current game identities (three duplicate rows) introduced by a concurrent data publication rebase in production run 46310490548; the post-rebase gate checked archive only. Corrected branch feed by retaining the richer matching record for each identical identity, checking every overlapping field for conflicts and preserving all links. Added strict current-feed validation after rebase in update.yml. No archive changes or safeguard bypass.",
       "decision": "accepted",
       "state": "not_started"
     }
