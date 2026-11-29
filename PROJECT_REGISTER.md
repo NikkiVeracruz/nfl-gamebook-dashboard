@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**63 tracked items:** 40 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 10 not started · 3 open
+**64 tracked items:** 41 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 10 not started · 3 open
 
 | State | Meaning |
 |---|---|
@@ -401,6 +401,16 @@ User approved November 28 making glossary league sections dropdowns similar to t
 
 *Implementation evidence:* [command-center/glossary.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/glossary.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
 
+### PRJ-035 — Correct offseason status labels on Mega Board
+
+**Decision:** accepted · **Status:** implemented · **Area:** interface
+
+User reported MLB and WNBA incorrectly show paused/no games rather than offseason. Respect producer offseason flags and month fallback for inactive leagues, preserve active game/recovery and feed-error precedence, distinguish in-season idle status, and explain offseason recovery where applicable. No polling or archive changes.
+
+*Notes:* Both MLB and WNBA main gamebooks feeds confirmed offseason=true, zero current games, November 28. Root cause pollInfo inactive branch bypassed existing offseason classification. Branch adds status precedence and regression assertions. Premerge and production validation pending. PR68 merged fb61221d6796c19caafb9bf7893d869f1e1c8e4f after safety 46195613507 passed; production search 46196317666, register generation 46196317644 and replacement Pages deployment 46196330085 passed.
+
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
+
 
 ## Explicitly declined, removed, or superseded
 
@@ -583,15 +593,15 @@ User approved November 28 tackling monitoring frequency, NBA Cup matchups, archi
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [.github/workflows/project-governance-monitor.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/project-governance-monitor.yml), [project/drift_monitor.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/drift_monitor.py), [project/test_register.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/test_register.py)
 
-### PRJ-035 — Correct offseason status labels on Mega Board
+### PRJ-036 — Competition type indicators for current and archived games
 
 **Decision:** accepted · **Status:** not started · **Area:** interface
 
-User reported MLB and WNBA incorrectly show paused/no games rather than offseason. Respect producer offseason flags and month fallback for inactive leagues, preserve active game/recovery and feed-error precedence, distinguish in-season idle status, and explain offseason recovery where applicable. No polling or archive changes.
+User explicitly approved competition type labels in current and archive rows, with unknown classifications omitted. NFL official slug, NHL game ID, MLB official game type, NBA/WNBA explicit existing ESPN scoreboard season/competition notes retained by producer. No new calls, backfill, report eligibility or archive membership changes. Existing older basketball archives without metadata may remain unlabeled.
 
-*Notes:* Both MLB and WNBA main gamebooks feeds confirmed offseason=true, zero current games, November 28. Root cause pollInfo inactive branch bypassed existing offseason classification. Branch adds status precedence and regression assertions. Premerge and production validation pending.
+*Notes:* NBA producer PR8 and central branch prepared; exact-ID scoreboard fallback for current basketball only, no fuzzy match for competition classification. Source metadata not independently verified against official league schedule for every game. Premerge and deployment pending.
 
-*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs), [monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/monitor.py), [wnba_monitor.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/wnba_monitor.py), [tests/test_three_day_window.py](https://github.com/NikkiVeracruz/nba-gamebook-dashboard/blob/main/tests/test_three_day_window.py)
 
 
 ## Suggested features / undecided requests
