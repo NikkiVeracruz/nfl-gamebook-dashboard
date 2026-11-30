@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T03:51:28.751901+00:00",
+  "updated_at": "2026-11-30T04:59:11.826192+00:00",
   "games": [
     {
       "slug": "titans-at-jaguars-2026-reg-12",
@@ -115,6 +115,34 @@
       "away_name": "Baltimore Ravens",
       "home_name": "Houston Texans",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1795987787/gamecenter/abdfc3c2-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "raiders-at-browns-2026-reg-12",
+      "date": "2026-11-29",
+      "label": "Watch Replay, Raiders 16, Browns 13, Sunday, November 29",
+      "game_url": "https://www.nfl.com/games/raiders-at-browns-2026-reg-12",
+      "scoreboard_id": "401873086",
+      "start_time": "2026-11-30T01:20Z",
+      "period_scores": {
+        "away": [
+          0,
+          3,
+          7,
+          6
+        ],
+        "home": [
+          0,
+          10,
+          3,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 16,
+      "home_score": 13,
+      "away_name": "Las Vegas Raiders",
+      "home_name": "Cleveland Browns",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796012815/gamecenter/abbf3c97-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "patriots-at-chargers-2026-reg-12",
