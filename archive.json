@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T23:26:51.594904+00:00",
+  "updated_at": "2026-11-30T00:16:17.640451+00:00",
   "games": [
     {
       "slug": "titans-at-jaguars-2026-reg-12",
@@ -87,6 +87,34 @@
       "away_name": "Baltimore Ravens",
       "home_name": "Houston Texans",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1795987787/gamecenter/abdfc3c2-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "patriots-at-chargers-2026-reg-12",
+      "date": "2026-11-29",
+      "label": "Watch Replay, Patriots 35, Chargers 10, Sunday, November 29",
+      "game_url": "https://www.nfl.com/games/patriots-at-chargers-2026-reg-12",
+      "scoreboard_id": "401873093",
+      "start_time": "2026-11-29T21:05Z",
+      "period_scores": {
+        "away": [
+          0,
+          21,
+          7,
+          7
+        ],
+        "home": [
+          7,
+          0,
+          3,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 35,
+      "home_score": 10,
+      "away_name": "New England Patriots",
+      "home_name": "Los Angeles Chargers",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1795997632/gamecenter/abdfe0ab-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "jets-at-dolphins-2026-reg-12",
