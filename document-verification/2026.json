@@ -1,42 +1,42 @@
 {
   "score_verification": {
     "NFL": {
-      "matched": 18
+      "matched": 28
     },
     "NBA": {
-      "matched": 45
+      "matched": 55
     },
     "WNBA": {}
   },
   "scope": "2026",
-  "updated_at": "2026-12-01T12:40:31.128704+00:00",
+  "updated_at": "2026-12-02T12:39:04.480120+00:00",
   "meaning": "A successful workflow does not mean every document has passed.",
   "summary": {
-    "linked": 173,
-    "inspected": 173,
+    "linked": 197,
+    "inspected": 197,
     "no_link": 0,
     "statuses": {
-      "verified_match": 63,
-      "verified_report": 110
+      "verified_match": 83,
+      "verified_report": 114
     }
   },
   "leagues": {
     "NFL": {
-      "linked": 18,
-      "inspected": 18,
+      "linked": 28,
+      "inspected": 28,
       "uninspected": 0,
       "no_link": 0,
       "statuses": {
-        "verified_match": 18
+        "verified_match": 28
       }
     },
     "NBA": {
-      "linked": 45,
-      "inspected": 45,
+      "linked": 55,
+      "inspected": 55,
       "uninspected": 0,
       "no_link": 0,
       "statuses": {
-        "verified_match": 45
+        "verified_match": 55
       }
     },
     "WNBA": {
@@ -47,12 +47,12 @@
       "statuses": {}
     },
     "NHL": {
-      "linked": 110,
-      "inspected": 110,
+      "linked": 114,
+      "inspected": 114,
       "uninspected": 0,
       "no_link": 0,
       "statuses": {
-        "verified_report": 110
+        "verified_report": 114
       }
     },
     "MLB": {
@@ -1028,6 +1028,226 @@
       "detail": "17 pages; team names and date matched text",
       "checked_at": "2026-12-01T12:40:36.321555+00:00"
     },
+    "NBA:401910051:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        103,
+        95
+      ],
+      "official_scores": [
+        103,
+        95
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "3c1ac7bc0da76c582df60703e05201fe60d50a1bc96883da1a4c12ce67eda972",
+      "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_LALMEM_book.pdf",
+      "league": "NBA",
+      "id": "401910051",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "19 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:07.971554+00:00"
+    },
+    "NBA:401910052:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        105,
+        126
+      ],
+      "official_scores": [
+        105,
+        126
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "7503c1ff67cf9ff4495d318a49c760d8726dbd4fcb2b875c1b0303cad5d78ff9",
+      "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_BOSSAS_book.pdf",
+      "league": "NBA",
+      "id": "401910052",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "18 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:08.125805+00:00"
+    },
+    "NBA:401910053:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        105,
+        112
+      ],
+      "official_scores": [
+        105,
+        112
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "81b210e13979366630220a291be41ed4aa7163307cb0d4b7fc608b5325e13b0f",
+      "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_PHXUTA_book.pdf",
+      "league": "NBA",
+      "id": "401910053",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "17 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:07.861535+00:00"
+    },
+    "NBA:401910054:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        124,
+        119
+      ],
+      "official_scores": [
+        124,
+        119
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "157c49522256697c3ebe999e6027809005fb9461cf4bde1501a2609723539d89",
+      "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_MIACLE_book.pdf",
+      "league": "NBA",
+      "id": "401910054",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "20 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:09.657308+00:00"
+    },
+    "NBA:401910055:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        108,
+        101
+      ],
+      "official_scores": [
+        108,
+        101
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "69a5dbf1b4fc86f270e51ef96b4ebb0802e61bbd4a42fb9087c6ca1f5fc20596",
+      "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_ORLDET_book.pdf",
+      "league": "NBA",
+      "id": "401910055",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "18 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:10.648187+00:00"
+    },
+    "NBA:401910056:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        132,
+        108
+      ],
+      "official_scores": [
+        132,
+        108
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "029102639fc4f90f0b4a57f84c0a6c7659b030a5ef2267749c13320ffe8b42e4",
+      "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_ATLNYK_book.pdf",
+      "league": "NBA",
+      "id": "401910056",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "19 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:11.276841+00:00"
+    },
+    "NBA:401910057:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        105,
+        118
+      ],
+      "official_scores": [
+        105,
+        118
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "d7e5d3a65c3df7704064762355dc745815bbb771210c5e70437ecc6b16550d7e",
+      "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_DENTOR_book.pdf",
+      "league": "NBA",
+      "id": "401910057",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "17 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:12.639788+00:00"
+    },
+    "NBA:401910058:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        109,
+        112
+      ],
+      "official_scores": [
+        109,
+        112
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "460d7f246a4cdbb5dba425b407ef902d1af7b215eda87ff6a2214974ba9e087d",
+      "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_NOPPOR_book.pdf",
+      "league": "NBA",
+      "id": "401910058",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "20 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:12.527730+00:00"
+    },
+    "NBA:401910059:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        103,
+        105
+      ],
+      "official_scores": [
+        103,
+        105
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "e79e2749b02e7961da567183adcd8e601147102c01b8ed3ad55a40bb20f8e6b5",
+      "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_LACGSW_book.pdf",
+      "league": "NBA",
+      "id": "401910059",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "17 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:13.360116+00:00"
+    },
+    "NBA:401910060:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        116,
+        98
+      ],
+      "official_scores": [
+        116,
+        98
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "e09add641dec1f9d8da4a8d56168fa82511b97b8b442996ed08e096db06b30f6",
+      "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_MINSAC_book.pdf",
+      "league": "NBA",
+      "id": "401910060",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "20 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:14.171879+00:00"
+    },
     "NFL:bears-at-lions-2026-reg-12:PDF": {
       "score_status": "matched",
       "scoreboard_scores": [
@@ -1177,6 +1397,27 @@
       "detail": "17 pages; team names and date matched text",
       "checked_at": "2026-11-29T21:57:01.583926+00:00"
     },
+    "NFL:commanders-at-cardinals-2026-reg-12:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        27,
+        17
+      ],
+      "official_scores": [
+        27,
+        17
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "15405c95be600c1cda1a34d1b166eddd42da258971e9c1cce5d2c0b6e3192884",
+      "url": "https://static.www.nfl.com/image/upload/v1795998411/gamecenter/abdfd959-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "commanders-at-cardinals-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "16 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:07.035386+00:00"
+    },
     "NFL:dolphins-at-bills-2026-reg-11:PDF": {
       "score_status": "matched",
       "scoreboard_scores": [
@@ -1221,6 +1462,48 @@
       "detail": "17 pages; team names and date matched text",
       "checked_at": "2026-11-29T21:50:22.098344+00:00"
     },
+    "NFL:falcons-at-vikings-2026-reg-12:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        14,
+        28
+      ],
+      "official_scores": [
+        14,
+        28
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "b2fd4d2f34f6e470e65fe93a1e00734b3e037da37e950d1178c142a4e9ef3582",
+      "url": "https://static.www.nfl.com/image/upload/v1795986287/gamecenter/abdfd363-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "falcons-at-vikings-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "14 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:06.558994+00:00"
+    },
+    "NFL:giants-at-colts-2026-reg-12:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        34,
+        30
+      ],
+      "official_scores": [
+        34,
+        30
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "bcdf482b278eaaab6b99c4819102757808803187f18ab39bedcd9cd1a1840256",
+      "url": "https://static.www.nfl.com/image/upload/v1795986708/gamecenter/abdfccbb-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "giants-at-colts-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "18 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:08.125574+00:00"
+    },
     "NFL:jaguars-at-giants-2026-reg-11:PDF": {
       "score_status": "matched",
       "scoreboard_scores": [
@@ -1263,6 +1546,27 @@
       "detail": "15 pages; team names and date matched text",
       "checked_at": "2026-11-29T21:57:02.042687+00:00"
     },
+    "NFL:jets-at-dolphins-2026-reg-12:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        23,
+        12
+      ],
+      "official_scores": [
+        23,
+        12
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "dd0ebbe0341b5b423696f8f9a332eefc961945a58947a02ac31ab93e452381cf",
+      "url": "https://static.www.nfl.com/image/upload/v1795987789/gamecenter/abdfd040-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "jets-at-dolphins-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "16 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:09.524535+00:00"
+    },
     "NFL:packers-at-rams-2026-reg-12:PDF": {
       "score_status": "matched",
       "scoreboard_scores": [
@@ -1283,6 +1587,27 @@
       "status": "verified_match",
       "detail": "17 pages; team names and date matched text",
       "checked_at": "2026-11-29T21:50:18.998672+00:00"
+    },
+    "NFL:patriots-at-chargers-2026-reg-12:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        35,
+        10
+      ],
+      "official_scores": [
+        35,
+        10
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "2fb4fd682d440edfd2027039981180b2c997794e1f55cffd193f7115d14ff182",
+      "url": "https://static.www.nfl.com/image/upload/v1795997632/gamecenter/abdfe0ab-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "patriots-at-chargers-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "17 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:10.345741+00:00"
     },
     "NFL:raiders-at-broncos-2026-reg-11:PDF": {
       "score_status": "matched",
@@ -1305,6 +1630,27 @@
       "detail": "19 pages; team names and date matched text",
       "checked_at": "2026-11-29T21:57:04.125282+00:00"
     },
+    "NFL:raiders-at-browns-2026-reg-12:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        16,
+        13
+      ],
+      "official_scores": [
+        16,
+        13
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "e122c2d512c8774eeca6d61c3050ad2f0ad9d4008106ab2ed9a337753260ccc7",
+      "url": "https://static.www.nfl.com/image/upload/v1796012815/gamecenter/abbf3c97-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "raiders-at-browns-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "15 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:10.263735+00:00"
+    },
     "NFL:ravens-at-panthers-2026-reg-11:PDF": {
       "score_status": "matched",
       "scoreboard_scores": [
@@ -1326,6 +1672,27 @@
       "detail": "19 pages; team names and date matched text",
       "checked_at": "2026-11-29T21:57:04.537828+00:00"
     },
+    "NFL:ravens-at-texans-2026-reg-12:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        23,
+        26
+      ],
+      "official_scores": [
+        23,
+        26
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "44f1ecd967fa61fd47e776a1d914b9c5f4078e4b394a400079e8fb78f174d1d1",
+      "url": "https://static.www.nfl.com/image/upload/v1795987787/gamecenter/abdfc3c2-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "ravens-at-texans-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "21 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:12.808816+00:00"
+    },
     "NFL:saints-at-bears-2026-reg-11:PDF": {
       "score_status": "matched",
       "scoreboard_scores": [
@@ -1346,6 +1713,48 @@
       "status": "verified_match",
       "detail": "17 pages; team names and date matched text",
       "checked_at": "2026-11-29T21:57:04.394488+00:00"
+    },
+    "NFL:saints-at-bengals-2026-reg-12:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        9,
+        19
+      ],
+      "official_scores": [
+        9,
+        19
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "84e429c24126697f01c2f2e73efa11f7cace277516d6e45eb35a849bcbe7bd52",
+      "url": "https://static.www.nfl.com/image/upload/v1795986707/gamecenter/abbf3917-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "saints-at-bengals-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "17 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:12.333183+00:00"
+    },
+    "NFL:seahawks-at-49ers-2026-reg-12:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        17,
+        20
+      ],
+      "official_scores": [
+        17,
+        20
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "1ec8c233e7ebe8151d083627264b8b638733b086dcdb3e05142d30a7b96be41e",
+      "url": "https://static.www.nfl.com/image/upload/v1795999251/gamecenter/abdfdd00-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "seahawks-at-49ers-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "15 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:13.888515+00:00"
     },
     "NFL:steelers-at-eagles-2026-reg-11:PDF": {
       "score_status": "matched",
@@ -1388,6 +1797,27 @@
       "status": "verified_match",
       "detail": "17 pages; team names and date matched text",
       "checked_at": "2026-11-29T21:57:04.944544+00:00"
+    },
+    "NFL:titans-at-jaguars-2026-reg-12:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        20,
+        37
+      ],
+      "official_scores": [
+        20,
+        37
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "5134f3ada59d16532695432b17168e825840fb9398bcc3ea8b2ba096246f8872",
+      "url": "https://static.www.nfl.com/image/upload/v1795986827/gamecenter/abdfd663-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "titans-at-jaguars-2026-reg-12",
+      "kind": "PDF",
+      "date": "2026-11-29",
+      "status": "verified_match",
+      "detail": "17 pages; team names and date matched text",
+      "checked_at": "2026-12-02T12:39:14.205468+00:00"
     },
     "NFL:vikings-at-49ers-2026-reg-11:PDF": {
       "score_status": "matched",
@@ -2621,6 +3051,50 @@
       "status": "verified_report",
       "detail": "Official GS HTML contains expected report heading",
       "checked_at": "2026-12-01T12:40:36.991731+00:00"
+    },
+    "NHL:2026020428:ES": {
+      "content_sha256": "c46a10bc17b11fb959c7995d9a3cfbf58824571e375d5da399a7b16f81f9babb",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020428.HTM",
+      "league": "NHL",
+      "id": "2026020428",
+      "kind": "ES",
+      "date": "2026-11-29",
+      "status": "verified_report",
+      "detail": "Official ES HTML contains expected report heading",
+      "checked_at": "2026-12-02T12:39:05.861761+00:00"
+    },
+    "NHL:2026020428:GS": {
+      "content_sha256": "cce4294859d944b1294298ad40752f4182fe76c9d3363146be5f8227c8d33a74",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020428.HTM",
+      "league": "NHL",
+      "id": "2026020428",
+      "kind": "GS",
+      "date": "2026-11-29",
+      "status": "verified_report",
+      "detail": "Official GS HTML contains expected report heading",
+      "checked_at": "2026-12-02T12:39:05.814617+00:00"
+    },
+    "NHL:2026020429:ES": {
+      "content_sha256": "690c6e3dcd23f9d419bb0664bb8ffa7cd638053918930dc34577d677cba66eeb",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020429.HTM",
+      "league": "NHL",
+      "id": "2026020429",
+      "kind": "ES",
+      "date": "2026-11-29",
+      "status": "verified_report",
+      "detail": "Official ES HTML contains expected report heading",
+      "checked_at": "2026-12-02T12:39:07.977851+00:00"
+    },
+    "NHL:2026020429:GS": {
+      "content_sha256": "4b32a2bc38cbfc9cc01d62a1fa69ed0d01a5eb3bb476a799dbfc880614495068",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020429.HTM",
+      "league": "NHL",
+      "id": "2026020429",
+      "kind": "GS",
+      "date": "2026-11-29",
+      "status": "verified_report",
+      "detail": "Official GS HTML contains expected report heading",
+      "checked_at": "2026-12-02T12:39:08.404281+00:00"
     }
   }
 }
