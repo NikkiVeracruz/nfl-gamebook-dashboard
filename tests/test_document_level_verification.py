@@ -9,7 +9,7 @@ from unittest.mock import patch
 from pypdf import PdfWriter
 from document_level_verification import (
     archive_documents, bounded_get, fresh, inspect_nhl, inspect_pdf,
-    make_report, valid_url, inspect_mlb, pdf_date_match, select_due, score_rows, compare_pdf_score,
+    make_report, valid_url, inspect_mlb, pdf_date_match, select_due, score_rows, compare_pdf_score, slugs_from_label,
 )
 
 
@@ -23,6 +23,21 @@ def sample(**kwargs):
 
 
 class DocumentVerificationTests(unittest.TestCase):
+    def test_january_playoffs_and_next_nfl_season_keep_game_identity(self):
+        for day, slug in (
+            ("2027-01-17", "bears-at-lions-2026-post-2"),
+            ("2027-09-12", "bears-at-lions-2027-reg-1"),
+        ):
+            with self.subTest(day=day):
+                game = {"slug": slug, "date": day, "status": "Final",
+                        "pdf_url": "https://static.www.nfl.com/gamebook.pdf"}
+                today = date.fromisoformat(day) + timedelta(days=3)
+                linked, missing = archive_documents("NFL", [game], today)
+                self.assertEqual(missing, [])
+                self.assertEqual(slugs_from_label(linked[0]), ("bears", "lions"))
+                report = make_report(linked, missing, {}, {}, datetime.now(timezone.utc), today)
+                self.assertEqual(report["scope"]["game_dates_through"], day)
+
     def test_only_final_old_games_require_documents(self):
         games = [{"id": "one", "date": "2026-07-25", "status": "Final", "label": "A @ B"},
                  {"id": "two", "date": "2026-11-23", "status": "Scheduled", "label": "A @ B"},

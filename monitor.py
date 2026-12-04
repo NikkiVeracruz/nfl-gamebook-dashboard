@@ -278,19 +278,20 @@ def protect_current_feed_before_update(feed_path=OUT, archive_path=Path("archive
 
 
 def main():
+    from archive import load_payload, build_archive, atomic_write_json
+
     logging.basicConfig(level=logging.INFO,format="%(levelname)s %(message)s")
-    protect_current_feed_before_update()
     # Seasonal guard: keep the website live but avoid report scraping in the offseason.
     # Broad calendar boundaries allow preseason and late postseason games; the
     # schedule source itself determines which games actually appear.
     if datetime.now(ET).month not in [8,9,10,11,12,1,2]:
+        protect_current_feed_before_update()
         now = datetime.now(timezone.utc).isoformat()
-        OUT.write_text(json.dumps({"window_label": "Offseason", "updated_at": now, "offseason": True, "games": []}, indent=2) + "\n")
+        atomic_write_json(OUT, {"window_label": "Offseason", "updated_at": now, "offseason": True, "games": []})
         LOG.info("Offseason: skipping gamebook checks")
         return
 
     from nfl_pending import pending_games, read_board, event_match, refresh_game, reconcile, club_url, known as known_game
-    from archive import load_payload, build_archive, atomic_write_json
     session=requests.Session();session.headers.update(HEADERS)
     start,end=window();state=load_state()
     prior_feed=load_payload(OUT,"NFL prior current feed")
@@ -301,7 +302,8 @@ def main():
     boards={}
     # Date-specific independent scoreboards, including the exact known games
     # that rolled out of the current display window.
-    dates={(start+timedelta(days=i)).isoformat() for i in range((end-start).days)}
+    dates_in_window = {(start + timedelta(days=i)).isoformat() for i in range((end - start).days)}
+    dates = dates_in_window.copy()
     dates.update(g["date"] for g in pending.values() if g["date"]<start.isoformat())
     for day in sorted(dates):
         try:boards[day]=read_board(session,day)
@@ -314,11 +316,18 @@ def main():
     season=start.year if start.month>=3 else start.year-1
     games=discover(session,season,start.isoformat(),end.isoformat(),observed=observed)
     LOG.info("Found %d scheduled games for %s to %s",len(games),start,end)
-    previous={}
-    try:
-        prior=json.loads(OUT.read_text())
-        previous={g["slug"]:g for g in prior.get("games",[]) if g.get("slug")}
-    except (FileNotFoundError,ValueError):pass
+    previous = {g["slug"]: g for g in prior_feed["games"] if g.get("slug")}
+    reconciled = reconcile(games, observed, {**pending, **previous}, boards, start.isoformat(), end.isoformat())
+    # An empty publication requires a complete, empty independent schedule.
+    # A failed scrape, or an unresolvable matchup, cannot erase the last feed.
+    if not reconciled and (not dates_in_window.issubset(boards) or any(boards[day] for day in dates_in_window)):
+        warning = "NFL schedule is temporarily unavailable. Showing the last available listings."
+        if prior_feed.get("warning") != warning:
+            atomic_write_json(OUT, {**prior_feed, "warning": warning})
+        LOG.error(warning)
+        return
+    protect_current_feed_before_update()
+    games = reconciled
     # A temporary schedule scrape failure must not erase known games.
     missing_from_source = [slug for slug,old in previous.items() if start.isoformat() <= old.get("date","") < end.isoformat() and slug not in games]
     if missing_from_source:
@@ -326,7 +335,6 @@ def main():
     for slug,old in previous.items():
         if start.isoformat()<=old.get("date","")<end.isoformat() and slug not in games:
             games[slug]=old.copy()
-    games=reconcile(games,observed,{**pending,**previous},boards,start.isoformat(),end.isoformat())
     for slug,game in games.items():
         old=previous.get(slug,{})
         if pending.get(slug,{}).get("status")=="Final" and game.get("status") is None and pending[slug]["date"]==game["date"]:
@@ -370,11 +378,12 @@ def main():
         prior_feed=json.loads(OUT.read_text())
     except (OSError,ValueError):
         prior_feed={}
-    if any(prior_feed.get(key)!=value for key,value in payload.items()):
+    if prior_feed.get("warning") or any(prior_feed.get(key)!=value for key,value in payload.items()):
         payload["updated_at"]=datetime.now(timezone.utc).isoformat()
-        OUT.write_text(json.dumps(payload,indent=2)+"\n")
+        atomic_write_json(OUT, payload)
     else:
         LOG.info("NFL live feed unchanged; skipping timestamp-only write")
-    if not games:LOG.warning("No games discovered. Check NFL schedule markup before relying on this monitor.")
+    if not games:
+        LOG.info("Independent scoreboards confirmed an empty NFL window")
 
 if __name__=="__main__":main()

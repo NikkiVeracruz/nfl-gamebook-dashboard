@@ -1,6 +1,6 @@
-# 2026 official document verification
+# Official document verification
 
-This is a **read-only inspection of published 2026 game documents**, separate from the game-record completeness audit. It does not create, delete, replace, or repair archived game records. Results live in [2026.json](./2026.json).
+This is a **read-only inspection of official documents in the forward-only window**, separate from the game-record completeness audit. It does not create, delete, replace, or repair archived game records. Results live in [forward-only.json](./forward-only.json).
 
 ## What is checked
 
@@ -14,8 +14,8 @@ This is a **read-only inspection of published 2026 game documents**, separate fr
 
 ## Scope and cadence
 
-- Only games dated **2026**, at least **three calendar days old**, with eligible final/completed status are checked. NFL relies on the date after three days; future/in-progress games are not considered missing documents.
-- The hourly current-game monitor and weekly independent full-season game-record audit remain separate.
+- The report uses each league’s existing forward-only cutoff and includes eligible games at least **three calendar days old**. Its scope records both date bounds. The first rolling report carries over valid evidence from the preserved [2026 snapshot](./2026.json). NFL relies on the date after three days; future/in-progress games are not considered missing documents.
+- The hourly current-game audit remains separate. The full-season historical coverage job is paused and gated by the historical-backfill setting.
 - A successful GitHub Actions run means the audit executed. It is **not evidence that all reports passed**.
 - The initial bootstrap run inspected **60** documents. Subsequent code-change runs inspect up to **300** due links, while scheduled and manual runs inspect up to **800 due links per day**, allocated fairly between leagues.
 - Previously successful links are rechecked every **30 days**, and unsuccessful/inconclusive checks can retry the following day. Never invent a document link.
@@ -25,8 +25,8 @@ This is a **read-only inspection of published 2026 game documents**, separate fr
 
 ## Run manually
 
-Open [2026 official document verification workflow](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/actions/workflows/document-level-verification.yml), choose **Run workflow** on main, and inspect the run log and [2026.json](./2026.json). A workflow error or an inconclusive document must not be silently labeled verified.
+Open [official document verification workflow](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/actions/workflows/document-level-verification.yml), choose **Run workflow** on main, and inspect the run log and [forward-only.json](./forward-only.json). A workflow error or an inconclusive document must not be silently labeled verified.
 
 ## Safety
 
-The workflow only stages the report at document-verification/2026.json; it never writes original archive files or changes the Mega Board user interface. Daily checks are spread out to reduce the risk of official sites rate-limiting or rejecting large bursts of requests.
+The workflow only stages the report at document-verification/forward-only.json; it never writes original archive files or changes the Mega Board user interface. Daily checks are spread out to reduce the risk of official sites rate-limiting or rejecting large bursts of requests.

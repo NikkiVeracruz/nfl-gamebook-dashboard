@@ -31,6 +31,8 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_nfl_pending.py' -v
           python -m unittest discover -s tests -p 'test_nfl_calendar.py' -v
+          python -m unittest discover -s tests -p 'test_nfl_schedule_availability.py' -v
+          python -m unittest discover -s tests -p 'test_forward_only_cross_league_audit.py' -v
           python -m unittest discover -s tests -p 'test_nfl_archive_before_roll.py' -v
           python -m unittest discover -s tests -p 'test_nfl_older_pdf_recovery.py' -v
           python -m unittest discover -s tests -p 'test_document_level_verification.py' -v
@@ -41,14 +43,18 @@ jobs:
         run: python tests/live_rams_gamebook.py
       - name: Preserve complete-report forward-only retention
         run: python -m unittest discover -s tests -p 'test_forward_only.py' -v
+      - name: Test current-feed, pending-queue, and report replacement publication gates
+        run: python -m unittest discover -s tests -p 'test_archive_integrity_gate.py' -v
       - name: Preserve archive integrity safeguards
         run: python -m unittest discover -s tests -p 'test_archive_safety.py' -v
       - name: Search and page integration regression tests
         run: |
           node --check command-center/game-reference.js
+          node --check command-center/game-model.js
           node --check command-center/search.js
+          node --check command-center/feed-loader.js
           node --check command-center/report-status.js
-          node --test tests/test_mega_search.cjs tests/test_report_status.cjs
+          node --test tests/test_mega_search.cjs tests/test_report_status.cjs tests/test_feed_loader.cjs
           python - <<'PY'
           from pathlib import Path
           html=Path("command-center/index.html").read_text()

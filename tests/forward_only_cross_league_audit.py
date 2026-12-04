@@ -70,6 +70,19 @@ def audit(league, payload, start):
     return len(keys)
 
 
+def check_shared_producer_modules(read=get_text):
+    repos = ("nba-gamebook-dashboard", "nhl-gamebook-dashboard", "mlb-gamebook-dashboard")
+    paths = ("adaptive_monitor.py", "pending_reports.py", "three_day_window.py",
+             "tests/archive_integrity_gate.py")
+    mismatches = []
+    for path in paths:
+        reference = read(repos[0], path)
+        for repo in repos[1:]:
+            if read(repo, path) != reference:
+                mismatches.append(f"{repo}/{path} differs from {repos[0]}/{path}")
+    return mismatches
+
+
 def run():
     results = {}
     failures = []
@@ -86,6 +99,13 @@ def run():
             print(f"PASS {league}: {results[league]} complete forward-only games; historical backfill suspended")
         except (OSError, ValueError, KeyError, TypeError) as exc:
             failures.append(f"{league}: {exc}")
+    try:
+        drift = check_shared_producer_modules()
+        failures.extend(drift)
+        if not drift:
+            print("PASS NBA/WNBA, NHL and MLB shared producer modules match")
+    except (OSError, ValueError) as exc:
+        failures.append(f"Shared producer module comparison unavailable: {exc}")
     if failures:
         print("FORWARD_ONLY_AUDIT_FAILED: " + " | ".join(failures), file=sys.stderr)
         return 1
