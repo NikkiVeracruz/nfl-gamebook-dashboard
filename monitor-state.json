@@ -1,5 +1,5 @@
 {
-  "last_checked_at": "2026-12-04T04:08:20.779196+00:00",
+  "last_checked_at": "2026-12-04T04:55:32.850335+00:00",
   "notified": {},
   "pending_games": {
     "49ers-at-giants-2026-reg-13": {
@@ -33,33 +33,6 @@
       "scoreboard_id": "401873101",
       "slug": "chargers-at-buccaneers-2026-reg-13",
       "start_time": "2026-12-06T18:00Z"
-    },
-    "chiefs-at-rams-2026-reg-13": {
-      "away_name": "Kansas City Chiefs",
-      "away_score": 17,
-      "date": "2026-12-03",
-      "game_url": "https://www.nfl.com/games/chiefs-at-rams-2026-reg-13",
-      "home_name": "Los Angeles Rams",
-      "home_score": 10,
-      "label": "Watch Replay, Chiefs 17, Rams 10, Thursday, December 03",
-      "period_scores": {
-        "away": [
-          0,
-          9,
-          0,
-          8
-        ],
-        "home": [
-          0,
-          7,
-          3,
-          0
-        ]
-      },
-      "scoreboard_id": "401873096",
-      "slug": "chiefs-at-rams-2026-reg-13",
-      "start_time": "2026-12-04T01:15Z",
-      "status": "Final"
     },
     "commanders-at-titans-2026-reg-13": {
       "date": "2026-12-06",
@@ -134,8 +107,6 @@
       "start_time": "2026-12-07T01:20Z"
     }
   },
-  "pending_overdue_pdf": true,
-  "unresolved_final_games": [
-    "chiefs-at-rams-2026-reg-13"
-  ]
+  "pending_overdue_pdf": false,
+  "unresolved_final_games": []
 }
