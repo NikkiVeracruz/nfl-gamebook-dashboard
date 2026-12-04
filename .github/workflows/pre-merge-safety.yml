@@ -50,6 +50,7 @@ jobs:
       - name: Search and page integration regression tests
         run: |
           node --check command-center/game-reference.js
+          node --check command-center/game-model.js
           node --check command-center/search.js
           node --check command-center/feed-loader.js
           node --check command-center/report-status.js

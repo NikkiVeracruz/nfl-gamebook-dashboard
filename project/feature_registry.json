@@ -1871,7 +1871,7 @@
         },
         {
           "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
-          "path": "command-center/game-reference.js"
+          "path": "command-center/game-model.js"
         },
         {
           "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
