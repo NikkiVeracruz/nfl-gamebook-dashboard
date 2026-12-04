@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Read-only source archive verification: inspect actual 2026 official documents.
+"""Read-only source archive verification: inspect official documents across the retained archive.
 
-Writes ONLY document-verification/2026.json in the central Mega Board repository.
+Writes ONLY document-verification/forward-only.json in the central Mega Board repository.
 No game archive, feed, or published report link is ever rewritten by this audit.
 A successful run means the inspection completed, NOT that every document passed.
 """
@@ -30,7 +30,8 @@ REPOS = {"NFL": ("nfl-gamebook-dashboard", ""),
 FORWARD_START = {"NFL": "2026-11-19", "NBA": "2026-11-22",
                  "WNBA": "2026-11-22", "NHL": "2026-11-22",
                  "MLB": "2026-11-22"}
-REPORT = Path("document-verification/2026.json")
+REPORT = Path("document-verification/forward-only.json")
+LEGACY_REPORT = REPORT.with_name("2026.json")
 HEADERS = {"User-Agent": "GamebookArchiveDocumentVerifier/1.0",
            "Accept": "application/pdf,text/html,application/json,*/*"}
 MAX_BYTES = 12_000_000
@@ -136,7 +137,7 @@ def bounded_get(url):
 def slugs_from_label(item):
     if item["league"] == "NFL":
         slug = item["id"]
-        m = re.fullmatch(r"(.+)-at-(.+)-2026-(?:pre|reg|post)-\d+", slug)
+        m = re.fullmatch(r"(.+)-at-(.+)-20\d{2}-(?:pre|reg|post)-\d+", slug)
         return (m.group(1).split("-")[-1], m.group(2).split("-")[-1]) if m else ()
     parts = item.get("label", "").split(" @ ")
     if len(parts) != 2:
@@ -408,7 +409,7 @@ def fresh(record, item, now):
         return False
 
 
-def make_report(links, missing, previous, checked, now):
+def make_report(links, missing, previous, checked, now, today=None):
     existing = previous.get("results", {}) if isinstance(previous, dict) else {}
     # Preserve old verification evidence but count only currently linked documents.
     current = {it["key"]: it for it in links}
@@ -464,7 +465,11 @@ def make_report(links, missing, previous, checked, now):
             else "not_yet_compared" for it in pdfs).items()))
     return {
         "score_verification":score_summary,
-        "scope": "2026", "updated_at": now.isoformat(),
+        "scope": {
+            "game_dates_start": FORWARD_START,
+            "game_dates_through": ((today or now.date()) - timedelta(days=CUTOFF_DAYS)).isoformat(),
+        },
+        "updated_at": now.isoformat(),
         "meaning": "A successful workflow does not mean every document has passed.",
         "summary": {"linked": len(links), "inspected": len(links) -
                     statuses["not_yet_checked"], "no_link": len(missing),
@@ -558,14 +563,16 @@ def attach_scoreboard_finals(items):
 def run(limit=150, workers=6, today=None, output=REPORT):
     now = now_utc()
     today = today or now.date()
-    old = json.loads(output.read_text()) if output.exists() else {}
+    # Seed the first rolling report with existing evidence, while leaving its snapshot intact.
+    prior = LEGACY_REPORT if output == REPORT and not output.exists() else output
+    old = json.loads(prior.read_text()) if prior.exists() else {}
     links, missing = [], []
     for league in REPOS:
         games = gather(league)
         x, y = archive_documents(league, games, today)
         links.extend(x)
         missing.extend(y)
-        print(f"SOURCE {league}: {len(games)} 2026 games; {len(x)} linked documents, "
+        print(f"SOURCE {league}: {len(games)} forward-only games; {len(x)} linked documents, "
               f"{len(y)} eligible reports not linked", flush=True)
     # Only re-read scoreboards for the bounded set of documents due for inspection.
     old_results = old.get("results", {})
@@ -586,7 +593,7 @@ def run(limit=150, workers=6, today=None, output=REPORT):
                     "status": "inspection_error", "detail": str(exc)[:180],
                     "checked_at": now_utc().isoformat(),
                 }
-    report = make_report(links, missing, old, checked, now)
+    report = make_report(links, missing, old, checked, now, today)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print("DOCUMENT VERIFICATION RESULTS (workflow success != full document coverage)")

@@ -1,4 +1,4 @@
-name: 2026 official document verification (incremental, archive-safe)
+name: Official document verification (incremental, archive-safe)
 
 on:
   workflow_dispatch:
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: mega-board-document-verification-2026
+  group: mega-board-document-verification
   cancel-in-progress: false
 
 jobs:
@@ -56,7 +56,7 @@ jobs:
           test -z "$(git status --porcelain -- archive.json gamebooks.json)"
       - name: Publish review statuses separately from the dashboard data
         run: |
-          file="document-verification/2026.json"
+          file="document-verification/forward-only.json"
           if [[ -z "$(git status --porcelain -- "$file")" && -z "$(git ls-files --others --exclude-standard -- "$file")" ]]; then
             echo "No new verification evidence"
             exit 0
@@ -65,7 +65,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$file"
           git diff --cached --check
-          git commit -m "Record independent 2026 official document verification findings"
+          git commit -m "Record independent Official document verification findings"
           for attempt in 1 2 3 4; do
             if git push origin HEAD:main; then
               exit 0
@@ -81,7 +81,7 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          report=json.loads(Path("document-verification/2026.json").read_text())
+          report=json.loads(Path("document-verification/forward-only.json").read_text())
           conflicts=[(key, row) for key,row in report.get("results",{}).items()
                      if row.get("score_status")=="conflict"]
           for key,row in conflicts:

@@ -54,7 +54,7 @@ jobs:
         run: python archive.py
       - name: Block any loss of previously archived games or report links
         if: steps.poll.outputs.active == 'true'
-        run: python tests/archive_integrity_gate.py archive.json
+        run: python tests/archive_integrity_gate.py archive.json --live
       - name: Publish updated data
         if: steps.poll.outputs.active == 'true'
         run: |
@@ -68,14 +68,23 @@ jobs:
               echo "Remote changed; rebasing and retrying push ($attempt)"
               git pull --rebase -X theirs origin main
               # Re-check against the freshly fetched remote after conflict resolution.
-              python tests/archive_integrity_gate.py archive.json --baseline-ref FETCH_HEAD
-              # Git can merge JSON list edits cleanly while introducing duplicate games.
-              python -c 'from archive import load_payload, validate_games, LIVE; validate_games(load_payload(LIVE, "NFL current feed"), "NFL current feed")'
+              python tests/archive_integrity_gate.py archive.json --baseline-ref FETCH_HEAD --live
               sleep 2
             done
             echo "Could not publish after retries" >&2
             exit 1
           fi
+      - name: Alert if the last available NFL schedule was retained
+        if: steps.poll.outputs.active == 'true'
+        run: |
+          python - <<'PYTHON'
+          import json
+          from pathlib import Path
+
+          warning = json.loads(Path("gamebooks.json").read_text()).get("warning")
+          if warning:
+              raise SystemExit(warning)
+          PYTHON
       - name: Suspend NFL polling once overdue PDFs are recovered
         if: steps.poll.outputs.active == 'true' && github.event_name == 'schedule'
         env:

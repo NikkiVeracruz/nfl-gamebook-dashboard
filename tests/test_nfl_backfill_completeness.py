@@ -66,7 +66,9 @@ class NflBackfillCompletenessTests(unittest.TestCase):
 
     def test_complete_sundays_pass(self):
         dates = ["2025-11-02", "2025-11-09", "2025-11-16", "2025-11-23"]
-        found = {str(i): {"date": day} for i, day in enumerate(dates)}
+        found = {slug: {"slug": slug, "date": day}
+                 for i, day in enumerate(dates, start=9)
+                 for slug in [f"bears-at-lions-2025-reg-{i}"]}
         backfill.validate_discovery(
             None, date(2025, 11, 1), date(2025, 11, 29),
             found, get_expected=lambda _session, _day: 1,

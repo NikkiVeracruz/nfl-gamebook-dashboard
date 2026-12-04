@@ -82,7 +82,7 @@ class RestorationGateTests(unittest.TestCase):
                     ".github/workflows/restore-nfl-nov-2025.yml").read_text()
         self.assertIn("workflow_dispatch:", workflow)
         self.assertNotIn("  schedule:", workflow)
-        self.assertIn("if: github.ref == 'refs/heads/main'", workflow)
+        self.assertIn("if: ${{ vars.ENABLE_HISTORICAL_BACKFILL == 'true' && github.ref == 'refs/heads/main' }}", workflow)
         self.assertIn("group: update-gamebooks", workflow)
         self.assertIn("git show HEAD:archive-progress.json > archive-progress.json",
                       workflow)

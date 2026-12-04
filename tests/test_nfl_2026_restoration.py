@@ -73,7 +73,7 @@ class Nfl2026RestorationTests(unittest.TestCase):
              ".github/workflows/restore-nfl-2026-season.yml").read_text()
         self.assertIn("workflow_dispatch:",y)
         self.assertNotIn("  schedule:",y)
-        self.assertIn("if: github.ref == 'refs/heads/main'",y)
+        self.assertIn("if: ${{ vars.ENABLE_HISTORICAL_BACKFILL == 'true' && github.ref == 'refs/heads/main' }}",y)
         self.assertIn("group: update-gamebooks",y)
         self.assertIn("git add archive.json",y)
         self.assertNotIn("git add archive-progress.json",y)

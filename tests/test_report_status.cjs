@@ -73,7 +73,7 @@ test("NBA and WNBA: accept monitored PDF format; reject guessed/unverified domai
 test("Mega Board integrates the status model, counts, filters and existing clocks",()=>{
   const html=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
   for(const text of [
-    'src="./report-status.js"',"MegaReports.assess(g,l)",'id="partial"',
+    'src="./report-status.js"',"interpretGame(g,l,state.scores[l])",'id="partial"',
     'Verified report sets','Partial reports','Final, awaiting reports',
     '<option value="verified">','<option value="partial">','<option value="pending">',
     '<option value="waiting">','<option value="live">','<option value="scheduled">',
@@ -194,7 +194,7 @@ test("offseason label respects explicit feed status and never conceals active mo
 test("competition labels are based on exact game identifiers and explicit source metadata",()=>{
  const html=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
  const vm=require("node:vm");
- const label=vm.runInNewContext(html.slice(html.indexOf("function competitionLabel("),html.indexOf("function card("))+"\ncompetitionLabel");
+ const label=vm.runInNewContext(fs.readFileSync(path.join(__dirname,"../command-center/game-reference.js"),"utf8")+"\ncompetitionLabel");
  for(const [slug,want] of [["bears-at-lions-2026-reg-12","Regular season"],["bears-at-lions-2026-pre-1","Preseason"],["bears-at-lions-2026-post-1","Playoffs"],["bears-at-lions-2026-other-1",null]])
    assert.equal(label({slug},"NFL"),want);
  for(const [id,want] of [["2026010001","Preseason"],["2026020408","Regular season"],["2026030001","Playoffs"],["2026040001","All-Star"],["2026090001",null]])
@@ -211,15 +211,15 @@ test("competition labels are based on exact game identifiers and explicit source
  assert.equal(label(g,"WNBA",{...e,competitions:[],season:{type:3}}),"Playoffs");
  assert.equal(label({id:"123",competition:"toString"},"NBA"),null);
  assert.equal(label({date:"2026-11-28"},"MLB"),null);
- assert.ok(html.includes("competitionLabel(g,l,info.event)"));
- assert.ok(html.includes("competitionLabel(item.g,item.league,"));
+ assert.ok(html.includes("const competition=info.competition"));
+ assert.ok(html.includes("const competition=item.info.competition"));
  assert.ok(html.includes("found.slice(0,200)"));
 });
 
 test("game context labels omit unknown or mismatched metadata and distinguish exceptional finals",()=>{
  const html=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
  const vm=require("node:vm");
- const ctx=vm.runInNewContext(html.slice(html.indexOf("function competitionLabel("),html.indexOf("function card("))+"\ncontextLabels");
+ const ctx=vm.runInNewContext(fs.readFileSync(path.join(__dirname,"../command-center/game-reference.js"),"utf8")+"\ncontextLabels");
  const check=(g,l,e,want)=>assert.deepEqual(Array.from(ctx(g,l,e)),want);
  check({status:"Final",final_period:6},"NBA",null,["2OT"]);
  check({status:"Final",final_period:5},"NFL",null,["OT"]);
@@ -242,7 +242,7 @@ test("game context labels omit unknown or mismatched metadata and distinguish ex
  check({game_number:2},"MLB",null,[]);
  assert.ok(html.includes("appendGameContext(match,g,l,info.event)"));
  assert.ok(html.includes("appendGameContext(match,item.g,item.league,"));
- assert.ok(html.includes('st=exception&&exception!=="Rescheduled"?"exception"'));
+ assert.ok(fs.readFileSync(path.join(__dirname,"../command-center/game-reference.js"),"utf8").includes('st=exception&&exception!=="Rescheduled"?"exception"'));
 });
 
 test("agent filters, scores and score identity fail closed",()=>{
