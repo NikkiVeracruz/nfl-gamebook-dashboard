@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**70 tracked items:** 48 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 9 not started · 3 open
+**71 tracked items:** 49 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 9 not started · 3 open
 
 | State | Meaning |
 |---|---|
@@ -480,6 +480,16 @@ Preserve the last available NFL listings and successful-check timestamp when sch
 *Notes:* User approved the reviewed reliability changes on December 3, 2026. NCAA remains paused and the forward-only cutoffs and monitoring schedules are preserved. The rolling audit seeds evidence from the prior 2026 snapshot. Publication gates retain existing archive checks and add validation after a push retry. Offline regressions exercise outage recovery, malformed feeds, duplicate identities and next-season verification.
 
 *Implementation evidence:* [monitor.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/monitor.py), [command-center/feed-loader.js](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/feed-loader.js), [command-center/game-model.js](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/game-model.js), [tests/archive_integrity_gate.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/archive_integrity_gate.py), [tests/document_level_verification.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/document_level_verification.py), +6 additional in JSON
+
+### PRJ-043 — Group advanced Mega Board filters
+
+**Decision:** accepted · **Status:** implemented · **Area:** interface
+
+Keep search, league, team and status visible, with a collapsed More filters control for each of the current and archive views. Display how many advanced filters are affecting each view.
+
+*Notes:* The user approved the More filters control. The archive date range counts as one filter, and the home/away role counts only when a team is selected. Time zone remains a display preference and does not count as a filter. Collapsing the controls preserves their selections.
+
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
 
 
 ## Explicitly declined, removed, or superseded

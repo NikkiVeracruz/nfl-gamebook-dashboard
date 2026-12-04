@@ -1907,6 +1907,25 @@
         }
       ],
       "notes": "User approved the reviewed reliability changes on December 3, 2026. NCAA remains paused and the forward-only cutoffs and monitoring schedules are preserved. The rolling audit seeds evidence from the prior 2026 snapshot. Publication gates retain existing archive checks and add validation after a push retry. Offline regressions exercise outage recovery, malformed feeds, duplicate identities and next-season verification."
+    },
+    {
+      "id": "PRJ-043",
+      "title": "Group advanced Mega Board filters",
+      "area": "interface",
+      "decision": "accepted",
+      "state": "implemented",
+      "summary": "Keep search, league, team and status visible, with a collapsed More filters control for each of the current and archive views. Display how many advanced filters are affecting each view.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/index.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_report_status.cjs"
+        }
+      ],
+      "notes": "The user approved the More filters control. The archive date range counts as one filter, and the home/away role counts only when a team is selected. Time zone remains a display preference and does not count as a filter. Collapsing the controls preserves their selections."
     }
   ]
 }

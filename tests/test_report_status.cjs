@@ -291,3 +291,47 @@ test("current and archive interpretation keep unmatched scoreboards and exceptio
   assert.equal(info.st,"exception");
   assert.equal(info.text,"Postponed");
 });
+
+test("More filters counts only settings that affect matches",()=>{
+  const html = fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
+  const vm = require("node:vm");
+  const count = vm.runInNewContext(
+    html.slice(html.indexOf("function updateAdvancedFilterCount("),html.indexOf("function render(){")) +
+      "\nupdateAdvancedFilterCount"
+  );
+  const badge = {};
+  const field = (value, needsTeam = false) => ({
+    value, dataset: { filterDefault: "all" },
+    hasAttribute: name => name === "data-needs-team" && needsTeam,
+  });
+  const filters = [field("all"), field("home", true)];
+  const dates = [{ value: "" }, { value: "" }];
+  const panel = {
+    querySelector: () => badge,
+    querySelectorAll: selector => selector === "[data-filter-default]" ? filters : dates,
+  };
+
+  count(panel, false);
+  assert.equal(badge.hidden, true);
+  count(panel, true);
+  assert.equal(badge.textContent, "1 active");
+  assert.equal(badge.hidden, false);
+
+  filters[0].value = "Playoffs";
+  dates[0].value = "2026-11-22";
+  dates[1].value = "2026-12-03";
+  count(panel, true);
+  assert.equal(badge.textContent, "3 active");
+  count(panel, false);
+  assert.equal(badge.textContent, "2 active");
+  filters[0].value = "all";
+  dates[0].value = dates[1].value = "";
+  count(panel, false);
+  assert.equal(badge.textContent, "");
+  assert.equal(badge.hidden, true);
+
+  for(const id of ["current-advanced-filters","archive-advanced-filters"]){
+    assert.ok(html.includes('<details class="advanced-filters" id="' + id + '">'));
+  }
+  assert.match(html, /id="timeZone">/);
+});
