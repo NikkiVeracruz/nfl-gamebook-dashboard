@@ -1,12 +1,12 @@
 {
   "scope": "live implementation drift; no user decisions modified",
-  "checked_at": "2026-12-04T02:00:01.248037+00:00",
+  "checked_at": "2026-12-04T02:46:49.758671+00:00",
   "status": "pass",
   "checks": [
     {
       "check": "Canonical user decisions",
       "status": "pass",
-      "detail": "70 tracked decisions/requirements"
+      "detail": "71 tracked decisions/requirements"
     },
     {
       "check": "Readable register matches JSON",
