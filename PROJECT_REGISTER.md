@@ -1,6 +1,6 @@
 # Mega Board — Master Project Register
 
-**Status reviewed:** 2026-12-03 · **Canonical data:** [project/feature_registry.json](project/feature_registry.json)
+**Status reviewed:** 2026-12-04 · **Canonical data:** [project/feature_registry.json](project/feature_registry.json)
 
 > This page is generated from the canonical registry. Automatic checks must not accept, reject, or supersede user decisions.
 
@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**71 tracked items:** 49 implemented · 7 paused · 3 removed · 0 proposed · 0 deferred · 9 not started · 3 open
+**72 tracked items:** 49 implemented · 7 paused · 4 removed · 0 proposed · 0 deferred · 9 not started · 3 open
 
 | State | Meaning |
 |---|---|
@@ -599,6 +599,14 @@ Permit exploring more than the latest 200 matching archived games when historica
 Additional watchers and a broad architectural rewrite were explicitly deferred in review rather than made a new project priority.
 
 *Notes:* Deferred is not a user rejection; reconsider only with a demonstrated need. User explicitly declined this suggested change on 2026-11-23. It was previously deferred and is now declined. Do not implement or proactively suggest it again; reconsider only if the user explicitly requests a review.
+
+### PRJ-044 — Soccer pilot and Sofascore expansion
+
+**Decision:** declined · **Status:** removed · **Area:** interface
+
+The user discontinued the soccer pilot and asked to stop work on all other Sofascore additions.
+
+*Notes:* The pilot page, calendar importer, sample data, and tests were reverted on the local test branch. The pilot never reached main or the live board. Resume this work only with new user approval.
 
 
 ## Paused infrastructure

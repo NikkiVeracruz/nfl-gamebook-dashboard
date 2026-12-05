@@ -14,7 +14,7 @@
     ],
     "governance_policy": "Explicit user decisions take precedence over older suggestions. For every Mega Board decision made with the assistant and every implementation/configuration change the assistant makes, update the canonical GitHub feature registry within the same task, recording intent, decision, actual status, evidence, and any relevant risks; have the readable register regenerated and verify success before reporting completion. Suggestions remain unapproved until the user accepts them. Independent external changes are discovered through GitHub monitoring and scheduled review, not assumed to be known immediately. Automated checks may report implementation drift but may not approve/reject ideas or restore removed features.",
     "effective_policy_date": "2026-11-23",
-    "review_date": "2026-12-03",
+    "review_date": "2026-12-04",
     "status_semantics": {
       "decision": [
         "required",
@@ -1926,6 +1926,16 @@
         }
       ],
       "notes": "The user approved the More filters control. The archive date range counts as one filter, and the home/away role counts only when a team is selected. Time zone remains a display preference and does not count as a filter. Collapsing the controls preserves their selections."
+    },
+    {
+      "id": "PRJ-044",
+      "title": "Soccer pilot and Sofascore expansion",
+      "area": "interface",
+      "decision": "declined",
+      "state": "removed",
+      "summary": "The user discontinued the soccer pilot and asked to stop work on all other Sofascore additions.",
+      "evidence": [],
+      "notes": "The pilot page, calendar importer, sample data, and tests were reverted on the local test branch. The pilot never reached main or the live board. Resume this work only with new user approval."
     }
   ]
 }
