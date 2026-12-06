@@ -114,6 +114,43 @@ test("Typo search applies to long expressions, not short abbreviations", () => {
   assert.equal(search.findTeams("MLB","B").length,0);
 });
 
+test("State and province searches cover every franchise in the directory", () => {
+  for (const [league, teams] of Object.entries(search.TEAMS)) {
+    for (const team of teams) {
+      assert.ok(team.region, team.name);
+      const opponent = teams.find(other => other.region !== team.region);
+      assert.equal(search.matchesQuery(league, sample(team.name + " @ " + opponent.name),
+        team.region), true, team.name + " in " + team.region);
+    }
+  }
+});
+
+test("State searches cover multiple markets while metro searches stay local", () => {
+  const cases = [
+    ["NFL", "Jaguars @ Chiefs", "Florida", "Tampa Bay"],
+    ["NBA", "Magic @ Knicks", "Florida", "Tampa Bay"],
+    ["NHL", "Panthers @ Bruins", "Florida", "Tampa Bay"],
+    ["MLB", "Marlins @ Cubs", "Florida", "Tampa Bay"],
+    ["NFL", "Bills @ Chiefs", "New York", "NYC"],
+    ["NBA", "Nets @ Celtics", "New York", "Buffalo"],
+    ["WNBA", "Liberty @ Sun", "New York", "Buffalo"],
+    ["NHL", "Sabres @ Bruins", "New York", "NYC"],
+    ["MLB", "Yankees @ Red Sox", "New York", "Buffalo"],
+    ["NHL", "Senators @ Bruins", "Ontario", "Toronto"],
+    ["NHL", "Hurricanes @ Bruins", "North Carolina", "Charlotte"],
+  ];
+  for (const [league, label, broad, local] of cases) {
+    const game = sample(label);
+    assert.equal(search.matchesQuery(league, game, broad), true, label + " / " + broad);
+    assert.equal(search.matchesQuery(league, game, local), false, label + " / " + local);
+  }
+  assert.equal(search.matchesQuery("NFL", sample("Jets @ Chiefs"), "New York"), true);
+  assert.equal(search.matchesQuery("NFL", sample("Jets @ Chiefs"), "New Jersey"), true);
+  assert.equal(search.matchesQuery("NHL", sample("Lightning @ Bruins"), "Tampa Bay"), true);
+  assert.equal(search.matchesQuery("MLB", sample("Rays @ Cubs"), "Tampa Ba"), true);
+  assert.equal(search.matchesQuery("MLB", sample("Rays @ Yankees"), "Florida @ New York"), true);
+});
+
 test("Current search opens every league with a matching displayed game", () => {
   const fs = require("node:fs");
   const path = require("node:path");
@@ -177,4 +214,14 @@ test("Current search opens every league with a matching displayed game", () => {
   assert.deepEqual(opened("Denver"), []);
   assert.deepEqual(opened(""), ["WNBA"]);
   assert.deepEqual([...state.openLeagues], ["WNBA"]);
+
+  $("statusFilter").value = "all";
+  data.NFL.games = [sample("Dolphins @ Bills"), sample("Buccaneers @ Chiefs")];
+  data.NBA.games = [sample("Magic @ Knicks")];
+  data.WNBA.games = [sample("Liberty @ Dream")];
+  data.NHL.games = [sample("Lightning @ Sabres")];
+  data.MLB.games = [sample("Rays @ Yankees")];
+  assert.deepEqual(opened("New York"), ["NFL", "NBA", "WNBA", "NHL", "MLB"]);
+  assert.deepEqual(opened("Florida"), ["NFL", "NBA", "NHL", "MLB"]);
+  assert.deepEqual(opened("Tampa Bay"), ["NFL", "NHL", "MLB"]);
 });
