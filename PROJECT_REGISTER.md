@@ -497,7 +497,7 @@ Keep search, league, team and status visible, with a collapsed More filters cont
 
 Current-game text searches expand each league with a listed game matching the query and active filters. Denver and Colorado match the Denver-area teams across NFL, NBA, NHL and MLB.
 
-*Notes:* User requested expansion for team and regional searches. Empty feeds do not open a section, and clearing the search restores the normal section state.
+*Notes:* User requested expansion for team and regional searches, then extended it to every franchise across all five leagues. State and province searches include teams based across that region and teams using it as their named market. City and metro searches such as Tampa Bay remain local. The shared matcher also applies to archive searches. Empty feeds do not open a section, and clearing the current-game search restores the normal section state.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [command-center/search.js](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/search.js), [tests/test_mega_search.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_mega_search.cjs)
 
