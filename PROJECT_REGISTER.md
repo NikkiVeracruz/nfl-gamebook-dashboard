@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**72 tracked items:** 49 implemented · 7 paused · 4 removed · 0 proposed · 0 deferred · 9 not started · 3 open
+**73 tracked items:** 50 implemented · 7 paused · 4 removed · 0 proposed · 0 deferred · 9 not started · 3 open
 
 | State | Meaning |
 |---|---|
@@ -490,6 +490,16 @@ Keep search, league, team and status visible, with a collapsed More filters cont
 *Notes:* The user approved the More filters control. The archive date range counts as one filter, and the home/away role counts only when a team is selected. Time zone remains a display preference and does not count as a filter. Collapsing the controls preserves their selections.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [tests/test_report_status.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_report_status.cjs)
+
+### PRJ-045 — Expand matching current-game league sections
+
+**Decision:** accepted · **Status:** implemented · **Area:** interface
+
+Current-game text searches expand each league with a listed game matching the query and active filters. Denver and Colorado match the Denver-area teams across NFL, NBA, NHL and MLB.
+
+*Notes:* User requested expansion for team and regional searches. Empty feeds do not open a section, and clearing the search restores the normal section state.
+
+*Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [command-center/search.js](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/search.js), [tests/test_mega_search.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_mega_search.cjs)
 
 
 ## Explicitly declined, removed, or superseded
