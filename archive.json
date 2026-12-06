@@ -1,6 +1,62 @@
 {
-  "updated_at": "2026-12-06T20:16:46.727457+00:00",
+  "updated_at": "2026-12-06T21:12:34.175035+00:00",
   "games": [
+    {
+      "slug": "commanders-at-titans-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, Commanders 20, Titans 27, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/commanders-at-titans-2026-reg-13",
+      "scoreboard_id": "401873102",
+      "start_time": "2026-12-06T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          3,
+          7,
+          10
+        ],
+        "home": [
+          10,
+          3,
+          7,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 20,
+      "home_score": 27,
+      "away_name": "Washington Commanders",
+      "home_name": "Tennessee Titans",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796590919/gamecenter/ac016953-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "chargers-at-buccaneers-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, Chargers 12, Buccaneers 20, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/chargers-at-buccaneers-2026-reg-13",
+      "scoreboard_id": "401873101",
+      "start_time": "2026-12-06T18:00Z",
+      "period_scores": {
+        "away": [
+          3,
+          0,
+          3,
+          6
+        ],
+        "home": [
+          3,
+          10,
+          0,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 12,
+      "home_score": 20,
+      "away_name": "Los Angeles Chargers",
+      "home_name": "Tampa Bay Buccaneers",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796591040/gamecenter/ac01664b-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "chiefs-at-rams-2026-reg-13",
       "date": "2026-12-03",
