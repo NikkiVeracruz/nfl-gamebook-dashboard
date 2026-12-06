@@ -32,7 +32,7 @@
     "bengals-at-browns-2026-reg-13": {
       "date": "2026-12-06",
       "game_url": "https://www.nfl.com/games/bengals-at-browns-2026-reg-13",
-      "label": "Bengals 10, Browns 24, Q4, CBS",
+      "label": "Bengals 10, Browns 27, Q4, CBS",
       "scoreboard_id": "401873097",
       "slug": "bengals-at-browns-2026-reg-13",
       "start_time": "2026-12-06T18:00Z"
@@ -56,7 +56,7 @@
     "dolphins-at-broncos-2026-reg-13": {
       "date": "2026-12-06",
       "game_url": "https://www.nfl.com/games/dolphins-at-broncos-2026-reg-13",
-      "label": "Dolphins 0, Broncos 0, Q1, FOX",
+      "label": "Dolphins 0, Broncos 3, Q1, FOX",
       "scoreboard_id": "401873103",
       "slug": "dolphins-at-broncos-2026-reg-13",
       "start_time": "2026-12-06T21:05Z"
@@ -64,34 +64,91 @@
     "eagles-at-cardinals-2026-reg-13": {
       "date": "2026-12-06",
       "game_url": "https://www.nfl.com/games/eagles-at-cardinals-2026-reg-13",
-      "label": "Eagles 0, Cardinals 0, Q1, FOX",
+      "label": "Eagles 0, Cardinals 7, Q1, FOX",
       "scoreboard_id": "401873104",
       "slug": "eagles-at-cardinals-2026-reg-13",
       "start_time": "2026-12-06T21:05Z"
     },
     "jaguars-at-bears-2026-reg-13": {
+      "away_name": "Jacksonville Jaguars",
+      "away_score": 9,
       "date": "2026-12-06",
       "game_url": "https://www.nfl.com/games/jaguars-at-bears-2026-reg-13",
-      "label": "Jaguars 9, Bears 27, Q4, FOX",
+      "home_name": "Chicago Bears",
+      "home_score": 27,
+      "label": "Watch Replay, Jaguars 9, Bears 27, Sunday, December 06",
+      "period_scores": {
+        "away": [
+          6,
+          3,
+          0,
+          0
+        ],
+        "home": [
+          0,
+          10,
+          7,
+          10
+        ]
+      },
       "scoreboard_id": "401873100",
       "slug": "jaguars-at-bears-2026-reg-13",
-      "start_time": "2026-12-06T18:00Z"
+      "start_time": "2026-12-06T18:00Z",
+      "status": "Final"
     },
     "lions-at-falcons-2026-reg-13": {
+      "away_name": "Detroit Lions",
+      "away_score": 20,
       "date": "2026-12-06",
       "game_url": "https://www.nfl.com/games/lions-at-falcons-2026-reg-13",
-      "label": "Lions 20, Falcons 12, Q4, CBS",
+      "home_name": "Atlanta Falcons",
+      "home_score": 12,
+      "label": "Watch Replay, Lions 20, Falcons 12, Sunday, December 06",
+      "period_scores": {
+        "away": [
+          7,
+          0,
+          7,
+          6
+        ],
+        "home": [
+          2,
+          0,
+          0,
+          10
+        ]
+      },
       "scoreboard_id": "401873098",
       "slug": "lions-at-falcons-2026-reg-13",
-      "start_time": "2026-12-06T18:00Z"
+      "start_time": "2026-12-06T18:00Z",
+      "status": "Final"
     },
     "packers-at-saints-2026-reg-13": {
+      "away_name": "Green Bay Packers",
+      "away_score": 33,
       "date": "2026-12-06",
       "game_url": "https://www.nfl.com/games/packers-at-saints-2026-reg-13",
-      "label": "Packers 33, Saints 20, Q4, FOX",
+      "home_name": "New Orleans Saints",
+      "home_score": 20,
+      "label": "Watch Replay, Packers 33, Saints 20, Sunday, December 06",
+      "period_scores": {
+        "away": [
+          7,
+          3,
+          17,
+          6
+        ],
+        "home": [
+          7,
+          3,
+          3,
+          7
+        ]
+      },
       "scoreboard_id": "401873099",
       "slug": "packers-at-saints-2026-reg-13",
-      "start_time": "2026-12-06T18:00Z"
+      "start_time": "2026-12-06T18:00Z",
+      "status": "Final"
     },
     "panthers-at-vikings-2026-reg-13": {
       "date": "2026-12-06",
@@ -112,6 +169,9 @@
   },
   "pending_overdue_pdf": true,
   "unresolved_final_games": [
-    "49ers-at-giants-2026-reg-13"
+    "49ers-at-giants-2026-reg-13",
+    "jaguars-at-bears-2026-reg-13",
+    "lions-at-falcons-2026-reg-13",
+    "packers-at-saints-2026-reg-13"
   ]
 }
