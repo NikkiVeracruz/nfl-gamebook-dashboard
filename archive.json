@@ -1,6 +1,90 @@
 {
-  "updated_at": "2026-12-06T21:17:14.488749+00:00",
+  "updated_at": "2026-12-06T21:48:43.199593+00:00",
   "games": [
+    {
+      "slug": "packers-at-saints-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, Packers 33, Saints 20, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/packers-at-saints-2026-reg-13",
+      "scoreboard_id": "401873099",
+      "start_time": "2026-12-06T18:00Z",
+      "period_scores": {
+        "away": [
+          7,
+          3,
+          17,
+          6
+        ],
+        "home": [
+          7,
+          3,
+          3,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 33,
+      "home_score": 20,
+      "away_name": "Green Bay Packers",
+      "home_name": "New Orleans Saints",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796592120/gamecenter/ac01603b-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "lions-at-falcons-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, Lions 20, Falcons 12, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/lions-at-falcons-2026-reg-13",
+      "scoreboard_id": "401873098",
+      "start_time": "2026-12-06T18:00Z",
+      "period_scores": {
+        "away": [
+          7,
+          0,
+          7,
+          6
+        ],
+        "home": [
+          2,
+          0,
+          0,
+          10
+        ]
+      },
+      "status": "Final",
+      "away_score": 20,
+      "home_score": 12,
+      "away_name": "Detroit Lions",
+      "home_name": "Atlanta Falcons",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796591880/gamecenter/ac014f46-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "jaguars-at-bears-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, Jaguars 9, Bears 27, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/jaguars-at-bears-2026-reg-13",
+      "scoreboard_id": "401873100",
+      "start_time": "2026-12-06T18:00Z",
+      "period_scores": {
+        "away": [
+          6,
+          3,
+          0,
+          0
+        ],
+        "home": [
+          0,
+          10,
+          7,
+          10
+        ]
+      },
+      "status": "Final",
+      "away_score": 9,
+      "home_score": 27,
+      "away_name": "Jacksonville Jaguars",
+      "home_name": "Chicago Bears",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796591940/gamecenter/ac015881-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "commanders-at-titans-2026-reg-13",
       "date": "2026-12-06",
@@ -56,6 +140,62 @@
       "away_name": "Los Angeles Chargers",
       "home_name": "Tampa Bay Buccaneers",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1796591040/gamecenter/ac01664b-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "bengals-at-browns-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, Bengals 10, Browns 27, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/bengals-at-browns-2026-reg-13",
+      "scoreboard_id": "401873097",
+      "start_time": "2026-12-06T18:00Z",
+      "period_scores": {
+        "away": [
+          7,
+          3,
+          0,
+          0
+        ],
+        "home": [
+          14,
+          0,
+          10,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 10,
+      "home_score": 27,
+      "away_name": "Cincinnati Bengals",
+      "home_name": "Cleveland Browns",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796592360/gamecenter/ac015cdc-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "49ers-at-giants-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, 49ers 33, Giants 23, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/49ers-at-giants-2026-reg-13",
+      "scoreboard_id": "401873095",
+      "start_time": "2026-12-06T18:00Z",
+      "period_scores": {
+        "away": [
+          6,
+          14,
+          3,
+          10
+        ],
+        "home": [
+          10,
+          6,
+          0,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 33,
+      "home_score": 23,
+      "away_name": "San Francisco 49ers",
+      "home_name": "New York Giants",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796591580/gamecenter/ac016348-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "chiefs-at-rams-2026-reg-13",

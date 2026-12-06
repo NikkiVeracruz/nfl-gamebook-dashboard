@@ -30,14 +30,6 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1796357386/gamecenter/abdfe9fb-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
-      "slug": "bengals-at-browns-2026-reg-13",
-      "date": "2026-12-06",
-      "label": "Bengals 10, Browns 27, Q4, CBS",
-      "game_url": "https://www.nfl.com/games/bengals-at-browns-2026-reg-13",
-      "scoreboard_id": "401873097",
-      "start_time": "2026-12-06T18:00Z"
-    },
-    {
       "slug": "bills-at-patriots-2026-reg-13",
       "date": "2026-12-06",
       "label": "Bills at Patriots, Sunday, December 6th, 4:25 PM, CBS",
@@ -102,7 +94,36 @@
       "away_score": 33,
       "home_score": 23,
       "away_name": "San Francisco 49ers",
-      "home_name": "New York Giants"
+      "home_name": "New York Giants",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796591580/gamecenter/ac016348-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "bengals-at-browns-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, Bengals 10, Browns 27, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/bengals-at-browns-2026-reg-13",
+      "scoreboard_id": "401873097",
+      "start_time": "2026-12-06T18:00Z",
+      "period_scores": {
+        "away": [
+          7,
+          3,
+          0,
+          0
+        ],
+        "home": [
+          14,
+          0,
+          10,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 10,
+      "home_score": 27,
+      "away_name": "Cincinnati Bengals",
+      "home_name": "Cleveland Browns",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796592360/gamecenter/ac015cdc-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "chargers-at-buccaneers-2026-reg-13",
@@ -185,7 +206,8 @@
       "away_score": 9,
       "home_score": 27,
       "away_name": "Jacksonville Jaguars",
-      "home_name": "Chicago Bears"
+      "home_name": "Chicago Bears",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796591940/gamecenter/ac015881-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "lions-at-falcons-2026-reg-13",
@@ -212,7 +234,8 @@
       "away_score": 20,
       "home_score": 12,
       "away_name": "Detroit Lions",
-      "home_name": "Atlanta Falcons"
+      "home_name": "Atlanta Falcons",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796591880/gamecenter/ac014f46-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "packers-at-saints-2026-reg-13",
@@ -239,7 +262,8 @@
       "away_score": 33,
       "home_score": 20,
       "away_name": "Green Bay Packers",
-      "home_name": "New Orleans Saints"
+      "home_name": "New Orleans Saints",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796592120/gamecenter/ac01603b-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "cowboys-at-seahawks-2026-reg-13",
@@ -250,5 +274,5 @@
       "start_time": "2026-12-08T01:15Z"
     }
   ],
-  "updated_at": "2026-12-06T21:17:16.946670+00:00"
+  "updated_at": "2026-12-06T21:48:43.126974+00:00"
 }
