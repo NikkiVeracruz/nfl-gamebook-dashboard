@@ -113,3 +113,68 @@ test("Typo search applies to long expressions, not short abbreviations", () => {
   assert.equal(search.findTeams("MLB","LA").length,2);
   assert.equal(search.findTeams("MLB","B").length,0);
 });
+
+test("Current search opens every league with a matching displayed game", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const vm = require("node:vm");
+  const html = fs.readFileSync(path.join(__dirname, "../command-center/index.html"), "utf8");
+  const source = (start, end) => html.slice(html.indexOf(start), html.indexOf(end));
+  const node = () => ({
+    childNodes: [],
+    append(...children) { this.childNodes.push(...children); },
+    replaceChildren() { this.childNodes.length = 0; },
+    addEventListener() {},
+    classList: { toggle() {} },
+  });
+  const fields = new Map();
+  const $ = id => {
+    if (!fields.has(id)) fields.set(id, { ...node(), value: "all" });
+    return fields.get(id);
+  };
+  const data = {
+    NFL: { games: [sample("Broncos @ Chiefs")] },
+    NBA: { games: [sample("Nuggets @ Lakers")] },
+    NHL: { games: [sample("Avalanche @ Mammoth")] },
+    MLB: { games: [sample("Rockies @ Dodgers")] },
+    WNBA: { games: [sample("Wings @ Dream")] },
+  };
+  const state = { data, openLeagues: new Set(["WNBA"]), view: "sections" };
+  const render = vm.runInNewContext([
+    source("function currentDisplayedGames(", "function currentMonthET("),
+    source("function filteredGames(", "function gameTeams("),
+    source("function render(){", "function updateClocks("),
+    "render",
+  ].join("\n"), {
+    $, node, state, MegaSearch: search,
+    config: search.LEAGUES.map(id => ({ id })),
+    threeDayDateSetET: () => new Set(["2026-11-22"]),
+    links: {},
+    statusFor: () => ({ st: "pre", report: {} }),
+    competitionMatches: () => true,
+    matchesRole: () => true,
+    matchesDate: () => true,
+    leagueMonitoring: () => ({ active: true }),
+    updateAdvancedFilterCount() {},
+    updateClocks() {},
+    card: node,
+  });
+  function opened(query) {
+    $("search").value = query;
+    render();
+    return $("leagueSections").childNodes.flatMap((section, index) =>
+      section.open ? [search.LEAGUES[index]] : []);
+  }
+
+  assert.deepEqual(opened("Nuggets"), ["NBA"]);
+  assert.deepEqual(opened("Denver"), ["NFL", "NBA", "NHL", "MLB"]);
+  assert.deepEqual(opened("Colorado"), ["NFL", "NBA", "NHL", "MLB"]);
+  data.NFL.games = [sample("Jets @ Giants")];
+  data.NHL.games[0].date = "2026-11-18";
+  data.MLB.games = [];
+  assert.deepEqual(opened("Colorado"), ["NBA"]);
+  $("statusFilter").value = "live";
+  assert.deepEqual(opened("Denver"), []);
+  assert.deepEqual(opened(""), ["WNBA"]);
+  assert.deepEqual([...state.openLeagues], ["WNBA"]);
+});

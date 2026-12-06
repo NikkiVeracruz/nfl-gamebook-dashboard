@@ -1936,6 +1936,29 @@
       "summary": "The user discontinued the soccer pilot and asked to stop work on all other Sofascore additions.",
       "evidence": [],
       "notes": "The pilot page, calendar importer, sample data, and tests were reverted on the local test branch. The pilot never reached main or the live board. Resume this work only with new user approval."
+    },
+    {
+      "id": "PRJ-045",
+      "title": "Expand matching current-game league sections",
+      "area": "interface",
+      "decision": "accepted",
+      "state": "implemented",
+      "summary": "Current-game text searches expand each league with a listed game matching the query and active filters. Denver and Colorado match the Denver-area teams across NFL, NBA, NHL and MLB.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/index.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/search.js"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_mega_search.cjs"
+        }
+      ],
+      "notes": "User requested expansion for team and regional searches. Empty feeds do not open a section, and clearing the search restores the normal section state."
     }
   ]
 }

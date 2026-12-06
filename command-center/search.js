@@ -189,7 +189,7 @@
     "Green Bay": ["GB"],
     "Toronto": ["TOR", "TO"],
     "Atlanta": ["ATL"],
-    "Denver": ["DEN"],
+    "Denver": ["DEN", "Colorado"],
     "Chicago": ["CHI"],
     "Philadelphia": ["PHI", "PHL", "Philly"],
     "Detroit": ["DET"],
