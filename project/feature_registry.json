@@ -1958,7 +1958,7 @@
           "path": "tests/test_mega_search.cjs"
         }
       ],
-      "notes": "User requested expansion for team and regional searches. Empty feeds do not open a section, and clearing the search restores the normal section state."
+      "notes": "User requested expansion for team and regional searches, then extended it to every franchise across all five leagues. State and province searches include teams based across that region and teams using it as their named market. City and metro searches such as Tampa Bay remain local. The shared matcher also applies to archive searches. Empty feeds do not open a section, and clearing the current-game search restores the normal section state."
     }
   ]
 }

@@ -227,13 +227,59 @@
     "Colorado": ["CO", "COL", "DEN", "Denver"],
     "Connecticut": ["CT", "Uncasville"],
     "Indiana": ["IN", "IND", "Indianapolis", "Indy"],
-    "Carolina": ["CAR", "Charlotte", "Raleigh"],
+    "Carolina": ["CAR"],
     "Tennessee": ["TN", "TEN", "Nashville"],
     "Texas": ["TX", "TEX", "Arlington", "DFW"],
     "Florida": ["FL", "FLA", "Sunrise", "Miami"],
     "New England": ["NE", "Boston", "BOS"],
     "Oakland": ["OAK"],
     "West Sacramento": ["SAC", "Sacramento"]
+  };
+
+  const REGION_MARKETS = {
+    Alberta: ["Calgary", "Edmonton"],
+    Arizona: ["Arizona", "Phoenix"],
+    "British Columbia": ["Vancouver"],
+    California: ["Anaheim", "Athletics", "Golden State", "Los Angeles", "Sacramento",
+      "San Diego", "San Francisco", "San Jose"],
+    Colorado: ["Colorado", "Denver"],
+    Connecticut: ["Connecticut"],
+    "District of Columbia": ["Washington"],
+    Florida: ["Florida", "Jacksonville", "Miami", "Orlando", "Tampa Bay"],
+    Georgia: ["Atlanta"],
+    Illinois: ["Chicago"],
+    Indiana: ["Indiana", "Indianapolis"],
+    Louisiana: ["New Orleans"],
+    Manitoba: ["Winnipeg"],
+    Maryland: ["Baltimore"],
+    Massachusetts: ["Boston", "New England"],
+    Michigan: ["Detroit"],
+    Minnesota: ["Minnesota"],
+    Missouri: ["Kansas City", "St Louis"],
+    Nevada: ["Las Vegas", "Vegas"],
+    "New Jersey": ["New Jersey"],
+    "New York": ["Brooklyn", "Buffalo", "New York"],
+    "North Carolina": ["Charlotte"],
+    Ohio: ["Cincinnati", "Cleveland", "Columbus"],
+    Oklahoma: ["Oklahoma City"],
+    Ontario: ["Ottawa", "Toronto"],
+    Oregon: ["Portland"],
+    Pennsylvania: ["Philadelphia", "Pittsburgh"],
+    Quebec: ["Montreal"],
+    Tennessee: ["Memphis", "Nashville", "Tennessee"],
+    Texas: ["Dallas", "Houston", "San Antonio", "Texas"],
+    Utah: ["Utah"],
+    Washington: ["Seattle"],
+    Wisconsin: ["Green Bay", "Milwaukee"],
+  };
+
+  // These franchises use a market name that maps to a different or broader region.
+  const HOME_REGIONS = {
+    "Carolina Hurricanes": "North Carolina",
+    "Carolina Panthers": "North Carolina",
+    "New York Giants": "New Jersey",
+    "New York Jets": "New Jersey",
+    "Washington Commanders": "Maryland",
   };
 
   function norm(value) {
@@ -246,6 +292,12 @@
   function terms(value) {
     return [norm(value), compact(value)].filter(Boolean);
   }
+  const regionByMarket = new Map(Object.entries(REGION_MARKETS)
+    .flatMap(([region, markets]) => markets.map(market => [market, region])));
+  const regionByQuery = new Map(Object.keys(REGION_MARKETS)
+    .map(region => [compact(region), region]));
+  regionByQuery.set("washingtonstate", "Washington");
+
   const LEAGUES = Object.keys(RAW);
   const TEAMS = {};
   for (const league of LEAGUES) {
@@ -257,7 +309,8 @@
       // Include short canonical names in addition to explicitly listed aliases.
       const match = new Set(list.flatMap(terms));
       return Object.freeze({ id: league + ":" + index, league, name,
-        city, nickname, abbreviation, aliases: match });
+        city, nickname, abbreviation, region: HOME_REGIONS[name] || regionByMarket.get(city || nickname),
+        aliases: match });
     });
   }
 
@@ -342,6 +395,13 @@
     if (!q) return true;
     const actual = gameTeamIds(league, game);
     const matchTerm = term => {
+      const region = regionByQuery.get(compact(term));
+      if (region) {
+        const roster = TEAMS[String(league || "").toUpperCase()] || [];
+        // Keep named-market matches such as the New York Jets while adding teams
+        // based anywhere in the state or province.
+        return roster.some(t => actual.has(t.id) && (t.region === region || directMatch(t, term)));
+      }
       const teams = findTeams(league, term);
       if (teams.length) return teams.some(t => actual.has(t.id));
       // Keep existing direct matchup / date / label searching. Short aliases
