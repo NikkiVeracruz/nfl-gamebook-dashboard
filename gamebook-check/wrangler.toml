@@ -1,0 +1,11 @@
+name = "mega-board-gamebook-check"
+main = "worker.mjs"
+compatibility_date = "2026-03-10"
+
+[[durable_objects.bindings]]
+name = "SEARCH"
+class_name = "GamebookSearch"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GamebookSearch"]

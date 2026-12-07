@@ -133,6 +133,8 @@ Calendar-controlled adaptive/approximately five-minute game-time monitoring and 
 
 Mega Board refreshes displayed data periodically; manual refresh is available; clocks are separately updated.
 
+*Notes:* The user approved replacing Refresh with a public Check for New Gamebooks button. Simultaneous visitors share one manual search across the five supported leagues and the board reloads its feeds on completion. The integration requires a deployed Worker and its URL before it can go live.
+
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html)
 
 ### PRJ-013 — Right-side instructions and feedback
