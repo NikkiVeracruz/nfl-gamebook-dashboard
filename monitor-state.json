@@ -1,15 +1,7 @@
 {
-  "last_checked_at": "2026-12-07T00:27:41.170163+00:00",
+  "last_checked_at": "2026-12-07T01:56:10.447354+00:00",
   "notified": {},
   "pending_games": {
-    "bills-at-patriots-2026-reg-13": {
-      "date": "2026-12-06",
-      "game_url": "https://www.nfl.com/games/bills-at-patriots-2026-reg-13",
-      "label": "Bills 24, Patriots 26, Q4, CBS",
-      "scoreboard_id": "401873105",
-      "slug": "bills-at-patriots-2026-reg-13",
-      "start_time": "2026-12-06T21:25Z"
-    },
     "cowboys-at-seahawks-2026-reg-13": {
       "date": "2026-12-07",
       "game_url": "https://www.nfl.com/games/cowboys-at-seahawks-2026-reg-13",
@@ -17,14 +9,6 @@
       "scoreboard_id": "401873108",
       "slug": "cowboys-at-seahawks-2026-reg-13",
       "start_time": "2026-12-08T01:15Z"
-    },
-    "panthers-at-vikings-2026-reg-13": {
-      "date": "2026-12-06",
-      "game_url": "https://www.nfl.com/games/panthers-at-vikings-2026-reg-13",
-      "label": "Panthers 17, Vikings 30, Q4, CBS",
-      "scoreboard_id": "401873106",
-      "slug": "panthers-at-vikings-2026-reg-13",
-      "start_time": "2026-12-06T21:25Z"
     },
     "texans-at-steelers-2026-reg-13": {
       "date": "2026-12-06",

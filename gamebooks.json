@@ -30,22 +30,6 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1796357386/gamecenter/abdfe9fb-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
-      "slug": "bills-at-patriots-2026-reg-13",
-      "date": "2026-12-06",
-      "label": "Bills 24, Patriots 26, Q4, CBS",
-      "game_url": "https://www.nfl.com/games/bills-at-patriots-2026-reg-13",
-      "scoreboard_id": "401873105",
-      "start_time": "2026-12-06T21:25Z"
-    },
-    {
-      "slug": "panthers-at-vikings-2026-reg-13",
-      "date": "2026-12-06",
-      "label": "Panthers 17, Vikings 30, Q4, CBS",
-      "game_url": "https://www.nfl.com/games/panthers-at-vikings-2026-reg-13",
-      "scoreboard_id": "401873106",
-      "start_time": "2026-12-06T21:25Z"
-    },
-    {
       "slug": "texans-at-steelers-2026-reg-13",
       "date": "2026-12-06",
       "label": "Texans at Steelers, Sunday, December 6th, 8:20 PM, NBC",
@@ -108,6 +92,34 @@
       "away_name": "Cincinnati Bengals",
       "home_name": "Cleveland Browns",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1796592360/gamecenter/ac015cdc-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "bills-at-patriots-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, Bills 24, Patriots 26, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/bills-at-patriots-2026-reg-13",
+      "scoreboard_id": "401873105",
+      "start_time": "2026-12-06T21:25Z",
+      "period_scores": {
+        "away": [
+          7,
+          3,
+          7,
+          7
+        ],
+        "home": [
+          7,
+          13,
+          3,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 24,
+      "home_score": 26,
+      "away_name": "Buffalo Bills",
+      "home_name": "New England Patriots",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796603823/gamecenter/ac207191-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "chargers-at-buccaneers-2026-reg-13",
@@ -306,6 +318,34 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1796592120/gamecenter/ac01603b-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
+      "slug": "panthers-at-vikings-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, Panthers 17, Vikings 30, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/panthers-at-vikings-2026-reg-13",
+      "scoreboard_id": "401873106",
+      "start_time": "2026-12-06T21:25Z",
+      "period_scores": {
+        "away": [
+          0,
+          0,
+          3,
+          14
+        ],
+        "home": [
+          10,
+          10,
+          7,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 17,
+      "home_score": 30,
+      "away_name": "Carolina Panthers",
+      "home_name": "Minnesota Vikings",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796603824/gamecenter/ac017212-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
       "slug": "cowboys-at-seahawks-2026-reg-13",
       "date": "2026-12-07",
       "label": "Cowboys at Seahawks, Monday, December 7th, 8:15 PM, ESPN",
@@ -314,5 +354,5 @@
       "start_time": "2026-12-08T01:15Z"
     }
   ],
-  "updated_at": "2026-12-07T00:27:41.170595+00:00"
+  "updated_at": "2026-12-07T01:56:10.447689+00:00"
 }
