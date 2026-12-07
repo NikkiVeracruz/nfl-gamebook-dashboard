@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-07T04:08:07.674477+00:00",
+  "updated_at": "2026-12-07T05:27:28.763673+00:00",
   "games": [
+    {
+      "slug": "texans-at-steelers-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, Texans 10, Steelers 13, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/texans-at-steelers-2026-reg-13",
+      "scoreboard_id": "401873107",
+      "start_time": "2026-12-07T01:20Z",
+      "period_scores": {
+        "away": [
+          0,
+          3,
+          7,
+          0
+        ],
+        "home": [
+          0,
+          7,
+          3,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 10,
+      "home_score": 13,
+      "away_name": "Houston Texans",
+      "home_name": "Pittsburgh Steelers",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796616907/gamecenter/ac207ad3-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "panthers-at-vikings-2026-reg-13",
       "date": "2026-12-06",

@@ -30,14 +30,6 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1796357386/gamecenter/abdfe9fb-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
-      "slug": "texans-at-steelers-2026-reg-13",
-      "date": "2026-12-06",
-      "label": "Texans at Steelers, Sunday, December 6th, 8:20 PM, NBC",
-      "game_url": "https://www.nfl.com/games/texans-at-steelers-2026-reg-13",
-      "scoreboard_id": "401873107",
-      "start_time": "2026-12-07T01:20Z"
-    },
-    {
       "slug": "49ers-at-giants-2026-reg-13",
       "date": "2026-12-06",
       "label": "Watch Replay, 49ers 33, Giants 23, Sunday, December 06",
@@ -346,6 +338,34 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1796603824/gamecenter/ac017212-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
+      "slug": "texans-at-steelers-2026-reg-13",
+      "date": "2026-12-06",
+      "label": "Watch Replay, Texans 10, Steelers 13, Sunday, December 06",
+      "game_url": "https://www.nfl.com/games/texans-at-steelers-2026-reg-13",
+      "scoreboard_id": "401873107",
+      "start_time": "2026-12-07T01:20Z",
+      "period_scores": {
+        "away": [
+          0,
+          3,
+          7,
+          0
+        ],
+        "home": [
+          0,
+          7,
+          3,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 10,
+      "home_score": 13,
+      "away_name": "Houston Texans",
+      "home_name": "Pittsburgh Steelers",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1796616907/gamecenter/ac207ad3-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
       "slug": "cowboys-at-seahawks-2026-reg-13",
       "date": "2026-12-07",
       "label": "Cowboys at Seahawks, Monday, December 7th, 8:15 PM, ESPN",
@@ -354,5 +374,5 @@
       "start_time": "2026-12-08T01:15Z"
     }
   ],
-  "updated_at": "2026-12-07T01:56:10.447689+00:00"
+  "updated_at": "2026-12-07T05:27:28.687491+00:00"
 }

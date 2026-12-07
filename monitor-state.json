@@ -1,5 +1,5 @@
 {
-  "last_checked_at": "2026-12-07T04:08:08.748710+00:00",
+  "last_checked_at": "2026-12-07T05:27:28.687153+00:00",
   "notified": {},
   "pending_games": {
     "cowboys-at-seahawks-2026-reg-13": {
@@ -9,14 +9,6 @@
       "scoreboard_id": "401873108",
       "slug": "cowboys-at-seahawks-2026-reg-13",
       "start_time": "2026-12-08T01:15Z"
-    },
-    "texans-at-steelers-2026-reg-13": {
-      "date": "2026-12-06",
-      "game_url": "https://www.nfl.com/games/texans-at-steelers-2026-reg-13",
-      "label": "Texans at Steelers, Sunday, December 6th, 8:20 PM, NBC",
-      "scoreboard_id": "401873107",
-      "slug": "texans-at-steelers-2026-reg-13",
-      "start_time": "2026-12-07T01:20Z"
     }
   },
   "pending_overdue_pdf": false,
