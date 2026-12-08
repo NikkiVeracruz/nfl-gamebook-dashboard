@@ -1,16 +1,7 @@
 {
-  "last_checked_at": "2026-12-08T03:10:23.550684+00:00",
+  "last_checked_at": "2026-12-08T04:23:26.279040+00:00",
   "notified": {},
-  "pending_games": {
-    "cowboys-at-seahawks-2026-reg-13": {
-      "date": "2026-12-07",
-      "game_url": "https://www.nfl.com/games/cowboys-at-seahawks-2026-reg-13",
-      "label": "Cowboys at Seahawks, Monday, December 7th, 8:15 PM, ESPN",
-      "scoreboard_id": "401873108",
-      "slug": "cowboys-at-seahawks-2026-reg-13",
-      "start_time": "2026-12-08T01:15Z"
-    }
-  },
+  "pending_games": {},
   "pending_overdue_pdf": false,
   "unresolved_final_games": []
 }
