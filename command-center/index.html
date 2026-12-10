@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gamebook Command Center</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gamebook Command Center</title><meta name="gamebook-check-endpoint" content=""><style>
 :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#090e17;color:#f1f6ff}*{box-sizing:border-box}body{margin:0}header{padding:24px max(20px,calc((100vw - 1160px)/2));background:linear-gradient(115deg,#07172c,#122a4a);border-bottom:3px solid #147bff}h1{font-size:clamp(1.45rem,3vw,2.3rem);margin:8px 0}h2{font-size:1.25rem}h3{font-size:1rem;margin:0}.eyebrow{font-size:.75rem;color:#70b7ff;font-weight:800;letter-spacing:.15em}.sub,.muted{color:#a8bed8}main{max-width:1160px;margin:0 auto;padding:24px 18px 65px}.summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 22px}.stat{background:#15243a;border:1px solid #30435e;border-radius:12px;padding:15px}.stat strong{display:block;font-size:1.65rem}.stat span{color:#a8bed8;font-size:.85rem}.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:#122037;border:1px solid #30435e;border-radius:12px;padding:15px;margin-bottom:20px}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:170px}label{font-size:.84rem;font-weight:700;color:#d9e8fc}input,select,textarea{width:100%;background:#0b1524;border:1px solid #536b89;color:white;border-radius:8px;padding:11px;font:inherit}button,.button{background:#147bff;border:1px solid #398fff;border-radius:8px;color:white;font:inherit;font-weight:700;padding:11px 16px;cursor:pointer;text-decoration:none;display:inline-block}button.secondary{background:#20324c;border-color:#405979}button[aria-pressed=true]{background:#147bff}.views{display:flex;gap:8px;flex-wrap:wrap}.league{background:#101d30;border:1px solid #314763;border-radius:12px;margin:12px 0;overflow:hidden}.league summary{cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;list-style:none}.league summary::-webkit-details-marker{display:none}.league summary:after{content:'▾';margin-left:auto;color:#a6bddb}.league:not([open]) summary:after{content:'▸'}.league-title{font-weight:800;font-size:1.1rem;min-width:48px}.pill{display:inline-block;border-radius:999px;padding:4px 9px;font-size:.72rem;font-weight:800;background:#25364b;color:#d4e2f3}.pill.active{background:#103e36;color:#7de0b2}.pill.offseason{background:#353846;color:#d3d6e1}.pill.error{background:#542c34;color:#ffb7bf}.league-content{padding:0 16px 18px}.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}.game{background:#192a41;border:1px solid #344c6a;border-radius:7px;padding:8px 10px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.35fr);gap:8px 12px;align-items:center;font-size:.86rem}.game>div{min-width:0}.game-match,.game-status,.game-reports{display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}.game-match .muted{font-size:.76rem}.game-status .pill{align-self:flex-start}.game .report-doc{flex-wrap:wrap;gap:2px 8px}.game .clock{font-size:.75rem}.game a:focus-visible{outline:2px solid #8ec9ff;outline-offset:2px}.game .report-state{font-size:.8rem}@media(max-width:650px){.game{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px}.game-reports{grid-column:1/-1;border-top:1px solid #344c6a;padding-top:5px}}.game p{margin:0}.game-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.game a{color:#80bdff;font-weight:650;text-decoration:none}.game a:hover{text-decoration:underline}.game-links{display:flex;flex-wrap:wrap;gap:12px}.game .label{font-weight:750;line-height:1.4}.clock{color:#f5c77b;font-size:.86rem}.report-state{font-weight:750;color:#d8e8fa;font-size:.88rem}.report-state.verified{color:#7de0b2}.report-state.partial{color:#f5c77b}.report-state.pending{color:#f5c77b}.report-doc{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:#c4d4e7;font-size:.83rem}.report-doc .doc-state{white-space:nowrap;color:#a8bed8;font-size:.76rem}.report-doc .doc-state.verified{color:#7de0b2}.status{color:#c4d4e7;font-size:.85rem}.empty{padding:15px;color:#a9bfd9}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.footer{color:#9cb0c8;font-size:.82rem;border-top:1px solid #30435e;padding-top:20px;margin-top:35px}.feedback{background:#122037;border:1px solid #30435e;border-top:3px solid #147bff;border-radius:12px;padding:20px;margin-top:28px}.feedback form{display:grid;gap:10px}.feedback textarea{min-height:100px;resize:vertical}.honey{position:absolute;left:-9999px}.warning{color:#ffd193}.hide{display:none!important}@media(max-width:650px){.summary{grid-template-columns:repeat(2,1fr)}.toolbar{flex-direction:column;align-items:stretch}.field{width:100%}}
 .fanatics-brand{width:210px;height:82px;margin:-20px 0 -12px -35px}.fanatics-brand svg{width:100%;height:100%;display:block}@media(max-width:540px){.fanatics-brand{width:185px;height:72px;margin:-18px 0 -10px -30px}}
 /* Desktop help sidebar; native details remain keyboard accessible. */
@@ -51,10 +51,10 @@
     </div>
   </details>
   <div class="views"><button type="button" class="secondary" id="resetCurrent">Reset current filters</button><button id="sectionView" aria-pressed="true">League sections</button><button id="combinedView" class="secondary" aria-pressed="false">Combined games</button></div></div>
-<div class="board-layout"><div class="board-primary"><div class="section-heading"><div><h2 id="viewTitle">Leagues</h2><div class="muted" id="lastRefresh">Loading league feeds…</div></div><button class="secondary" id="refresh">Refresh</button></div>
+<div class="board-layout"><div class="board-primary"><div class="section-heading"><div><h2 id="viewTitle">Leagues</h2><div class="muted" id="lastRefresh">Loading league feeds…</div></div><button class="secondary" id="refresh" type="button" aria-describedby="gamebook-check-status">Check for New Gamebooks</button></div><p class="muted" id="gamebook-check-status" role="status"></p>
 <div id="leagueSections"></div><div id="combined" class="cards hide"></div></div><aside class="help-sidebar" aria-label="Dashboard user guide"><h2>How to Use This Dashboard</h2><p class="muted">Quick guide to the NFL, NBA, WNBA, NHL and MLB gamebook feeds.</p>
 <details open><summary>Finding a game</summary><ol><li>Select a league, or keep <strong>All leagues</strong> to search across sports.</li><li>Search by team, city, state, province, common abbreviation or matchup (for example Florida, Tampa Bay, NYC or Broncos). In League sections, search opens every league with a matching listed game.</li><li>Use the team, competition, designated home/away, date and game-status filters to narrow results. Home/away refers to the designated teams, even at neutral venues. Select a time zone for confirmed start times.</li><li>Switch between <strong>League sections</strong> and <strong>Combined games</strong> to change the layout.</li></ol><p>Select a report link on a game row to open the available document.</p></details>
-<details open><summary>Refresh frequency</summary><p class="help-highlight">This page automatically refreshes its current feeds and archive data every 5 minutes while open.</p><p>Use <strong>Refresh</strong> to check current feeds immediately. Game-clock displays update about every 15 seconds. League monitoring and publication schedules are independent; refreshing this page does not force a new report to be published.</p><p><strong>Last checked</strong> is your browser's latest feed check. <strong>Last monitor check</strong> shows the latest successful recorded check for each league. Paused leagues intentionally retain older feed updates.</p></details>
+<details open><summary>Refresh frequency</summary><p class="help-highlight">This page automatically refreshes its current feeds and archive data every 5 minutes while open.</p><p>Use <strong>Check for New Gamebooks</strong> to search for official reports from finished games. Visitors share a search if one is already running. The board reloads the results when the search finishes. Game-clock displays update about every 15 seconds.</p><p><strong>Last checked</strong> is your browser's latest feed check. <strong>Last monitor check</strong> shows the latest successful recorded check for each league. Paused leagues intentionally retain older feed updates.</p></details>
 <details><summary>Game and report statuses</summary><p>NBA, WNBA, NHL and MLB current listings show yesterday, today and tomorrow, rotating at 3 AM Eastern. Games leaving this view become searchable in the archive only after completion and verification of all required reports. Known games awaiting reports continue to be checked after rollover.</p><ul><li><strong>Scheduled:</strong> The game has not started.</li><li><strong>Live:</strong> The game is in progress; information can change.</li><li><strong>Final — awaiting reports:</strong> The game is over and no required report has been located.</li><li><strong>Partially available:</strong> Some, but not all, required verified documents are available.</li><li><strong>Verification pending:</strong> A document link was found without enough evidence to label it verified.</li><li><strong>All required reports verified:</strong> The league feed has supplied its complete required verified document set.</li></ul><p>Game status and official report status are separate. NFL, NBA and WNBA require one official gamebook PDF; NHL requires Game Summary and Event Summary; MLB requires a verified box score and play-by-play. A link alone does not establish verification.</p></details>
 <details><summary>Game archive</summary><p>Use the <strong>Game Archive</strong> below the current listings to find archived games. Search by team or matchup, and filter by league, team, season, report availability, competition, designated home/away and inclusive date range. Date shortcuts use Eastern dates. Unknown information is omitted.</p><p>The archive contains completed games with all required official reports verified, collected going forward from November 19, 2026 for NFL and November 22, 2026 for NBA, WNBA, NHL and MLB. Older games are not being backfilled. Games awaiting verified reports are not published in the archive.</p></details>
 <details><summary>Important information</summary><ul><li>Official reports may appear some time after the final whistle or buzzer; there is no guaranteed publication time.</li><li>For exact statistics, open and consult the linked source document.</li><li>Live scores, game statuses and report availability may be delayed or incomplete.</li><li>This independent resource is unofficial and is not endorsed by Fanatics or any sports league.</li></ul></details>
@@ -246,9 +246,10 @@ async function fetchScores(cfg, feed) {
   return chunks.flat();
 }
 
-async function fetchLeague(cfg) {
+async function fetchLeague(cfg, preferRaw) {
   try {
-    const feed = await MegaFeeds.load(leagueUrls(cfg, "gamebooks.json"), cfg.id);
+    const urls = leagueUrls(cfg, "gamebooks.json");
+    const feed = await MegaFeeds.load(preferRaw ? urls.reverse() : urls, cfg.id);
     const [pollInfo, scores] = await Promise.all([fetchPollInfo(cfg), fetchScores(cfg, feed)]);
     state.data[cfg.id] = { ...feed, pollInfo, error: false };
     state.scores[cfg.id] = scores;
@@ -257,8 +258,57 @@ async function fetchLeague(cfg) {
     state.scores[cfg.id] = [];
   }
 }
-async function refresh(){ $("refresh").disabled=true;$("lastRefresh").textContent="Checking all five league feeds…";await Promise.all(config.map(fetchLeague));$("lastRefresh").textContent="Last checked "+new Date().toLocaleTimeString()+" · Each league updates independently";$("refresh").disabled=false;refreshCurrentTeams();render()}
-$("search").addEventListener("input",render);$("statusFilter").addEventListener("change",render);$("leagueFilter").addEventListener("change",()=>{state.openLeagues.clear();refreshCurrentTeams();render()});$("teamFilter").addEventListener("change",render);$("refresh").addEventListener("click",refresh);for(const [id,view] of [["sectionView","sections"],["combinedView","combined"]])$(id).addEventListener("click",()=>{state.view=view;$("sectionView").setAttribute("aria-pressed",view==="sections");$("combinedView").setAttribute("aria-pressed",view==="combined");render()});setInterval(updateClocks,15000);setInterval(refresh,300000);refresh();
+let feedRefresh;
+function refresh(preferRaw = false) {
+  if (feedRefresh) return preferRaw ? feedRefresh.then(() => refresh(true)) : feedRefresh;
+  $("lastRefresh").textContent = "Checking all five league feeds…";
+  feedRefresh = Promise.all(config.map(cfg => fetchLeague(cfg, preferRaw))).then(() => {
+    $("lastRefresh").textContent = "Last checked " + new Date().toLocaleTimeString() + " · Each league updates independently";
+    refreshCurrentTeams();
+    render();
+  }).finally(() => { feedRefresh = null; });
+  return feedRefresh;
+}
+
+const searchEndpoint = document.querySelector('meta[name="gamebook-check-endpoint"]').content;
+const checkButton = $("refresh");
+const checkStatus = $("gamebook-check-status");
+
+async function searchRequest(url, method = "GET") {
+  const response = await fetch(url, { method, cache: "no-store", signal: AbortSignal.timeout(15_000) });
+  if (!response.ok) throw new Error("Gamebook check unavailable");
+  return response.json();
+}
+
+async function checkForGamebooks() {
+  checkButton.disabled = true;
+  checkButton.textContent = "Checking for gamebooks…";
+  checkStatus.textContent = "Searching for official reports from finished games.";
+  try {
+    const url = new URL(searchEndpoint);
+    let search = await searchRequest(url, "POST");
+    url.searchParams.set("id", search.id);
+    const deadline = Date.now() + 32 * 60_000;
+    while (search.status === "checking" && Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 10_000));
+      search = await searchRequest(url);
+    }
+    if (search.status !== "complete") throw new Error("Gamebook check did not finish");
+    await Promise.all([refresh(true), loadHistory()]);
+    checkStatus.textContent = search.failedLeagues.length
+      ? "Could not finish checking " + search.failedLeagues.join(", ") + ". The board reloaded available reports."
+      : "Gamebook search finished. The board reloaded available reports.";
+  } catch {
+    checkStatus.textContent = "Could not get the gamebook search result. Try again.";
+  } finally {
+    checkButton.disabled = false;
+    checkButton.textContent = "Check for New Gamebooks";
+  }
+}
+
+checkButton.disabled = !searchEndpoint;
+if (!searchEndpoint) checkStatus.textContent = "The gamebook search service is unavailable.";
+$("search").addEventListener("input",render);$("statusFilter").addEventListener("change",render);$("leagueFilter").addEventListener("change",()=>{state.openLeagues.clear();refreshCurrentTeams();render()});$("teamFilter").addEventListener("change",render);checkButton.addEventListener("click",checkForGamebooks);for(const [id,view] of [["sectionView","sections"],["combinedView","combined"]])$(id).addEventListener("click",()=>{state.view=view;$("sectionView").setAttribute("aria-pressed",view==="sections");$("combinedView").setAttribute("aria-pressed",view==="combined");render()});setInterval(updateClocks,15000);setInterval(refresh,300000);refresh();
 
 const historyFeeds={},historyErrors=new Set();
 function historySeason(g,l){const year=Number(String(g.date||"").slice(0,4)),month=Number(String(g.date||"").slice(5,7));if(!year)return "Unknown";return ["NFL","NBA","NHL"].includes(l)?(month>=7?year:year-1)+"–"+String((month>=7?year+1:year)%100).padStart(2,"0"):String(year)}
