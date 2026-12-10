@@ -1,6 +1,6 @@
 {
   "scope": "live implementation drift; no user decisions modified",
-  "checked_at": "2026-12-10T23:50:03.480176+00:00",
+  "checked_at": "2026-12-10T23:59:51.290424+00:00",
   "status": "pass",
   "checks": [
     {
@@ -46,7 +46,7 @@
     {
       "check": "Central Mega Board basic functionality",
       "status": "pass",
-      "detail": "Five league filters, archive/current separation and help are present; NCAA limited to the approved basketball and football wording"
+      "detail": "Five league filters, archive/current separation and help are present; NCAA limited to the approved basketball and football wording; the two sections cover men's and women's basketball and FBS/FCS football only"
     },
     {
       "check": "Approvals and auditing workflow modes",

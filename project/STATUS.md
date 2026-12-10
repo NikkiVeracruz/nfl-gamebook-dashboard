@@ -1,6 +1,6 @@
 # Mega Board — Project Governance Monitor
 
-**Latest observation:** 2026-12-10T23:50:03.480176+00:00
+**Latest observation:** 2026-12-10T23:59:51.290424+00:00
 
 **Outcome:** PASS
 
@@ -16,7 +16,7 @@ This monitor never changes game data, archive contents, feature approvals, or us
 | WNBA forward-only archive, current feed and backup | pass | 0 complete retained games; live feed valid; backfill gated; backup present |
 | NHL forward-only archive, current feed and backup | pass | 126 complete retained games; live feed valid; backfill gated; backup present |
 | MLB forward-only archive, current feed and backup | pass | 0 complete retained games; live feed valid; backfill gated; backup present |
-| Central Mega Board basic functionality | pass | Five league filters, archive/current separation and help are present; NCAA limited to the approved basketball and football wording |
+| Central Mega Board basic functionality | pass | Five league filters, archive/current separation and help are present; NCAA limited to the approved basketball and football wording; the two sections cover men's and women's basketball and FBS/FCS football only |
 | Approvals and auditing workflow modes | pass | Historical restoration disabled, current-game completeness and document checks present |
 | Implementation evidence files still present | pass | 134 cited files checked |
 
