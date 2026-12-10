@@ -1,12 +1,12 @@
 {
   "scope": "live implementation drift; no user decisions modified",
-  "checked_at": "2026-12-10T23:40:41.073918+00:00",
+  "checked_at": "2026-12-10T23:50:03.480176+00:00",
   "status": "pass",
   "checks": [
     {
       "check": "Canonical user decisions",
       "status": "pass",
-      "detail": "85 tracked decisions/requirements"
+      "detail": "86 tracked decisions/requirements"
     },
     {
       "check": "Readable register matches JSON",
@@ -46,7 +46,7 @@
     {
       "check": "Central Mega Board basic functionality",
       "status": "pass",
-      "detail": "Five league filters, archive/current separation and help are present; NCAA absent"
+      "detail": "Five league filters, archive/current separation and help are present; NCAA limited to the approved basketball and football wording"
     },
     {
       "check": "Approvals and auditing workflow modes",
