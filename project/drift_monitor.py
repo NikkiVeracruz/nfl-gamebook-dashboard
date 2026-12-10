@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from render_register import SOURCE, DEST, render, validate
+from ncaa_scope import assert_ncaa_scope
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_JSON = ROOT / "project" / "monitor_status.json"
@@ -203,9 +204,11 @@ def inspect(data, read=remote_text):
         absent = [x for x in required if x not in board]
         if absent:
             raise ValueError("Mega Board missing required UI features: " + ", ".join(absent))
-        if "NCAA" in board:
-            raise ValueError("NCAA was reintroduced to the Mega Board")
-        return "Five league filters, archive/current separation and help are present; NCAA absent"
+        # DEC-006 (2026-12-10) allows NCAA basketball and football only; the shared
+        # checker rejects every other NCAA mention (see project/ncaa_scope.py).
+        scope = assert_ncaa_scope(board, "Mega Board")
+        return ("Five league filters, archive/current separation and help are present; "
+                + scope)
     record("Central Mega Board basic functionality", central_check)
 
     def review_mode():

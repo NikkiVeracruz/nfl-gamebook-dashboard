@@ -6,6 +6,8 @@ on:
     paths:
       - project/drift_monitor.py
       - project/test_drift_monitor.py
+      - project/ncaa_scope.py
+      - project/test_ncaa_scope.py
       # Run after the canonical register generator has published matching Markdown.
       # Triggering directly on JSON races the generator and causes false drift alarms.
       - PROJECT_REGISTER.md
@@ -47,6 +49,7 @@ jobs:
         run: |
           python -m unittest discover -s project -p 'test_register.py' -v
           python -m unittest discover -s project -p 'test_drift_monitor.py' -v
+          python -m unittest discover -s project -p 'test_ncaa_scope.py' -v
       - name: Compare actual five-league GitHub state with approved requirements
         id: audit
         continue-on-error: true

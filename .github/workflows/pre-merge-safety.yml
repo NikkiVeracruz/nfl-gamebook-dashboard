@@ -61,7 +61,11 @@ jobs:
           for required in ('src="./search.js"', 'MegaSearch.getTeams', 'MegaSearch.matchesQuery', 'MegaSearch.matchesSelectedTeam'):
               assert required in html, f"Missing Mega Board search integration: {required}"
           assert 'ARCHIVE_TEAMS=' not in html
-          assert 'NCAA' not in html
+          # DEC-006: NCAA basketball and football only; anything else NCAA fails.
+          import sys
+          sys.path.insert(0, "project")
+          from ncaa_scope import assert_ncaa_scope
+          print(assert_ncaa_scope(html, "command-center/index.html"))
           PY
       - name: Regenerate the readable register for a coherent staging test
         run: |
@@ -71,3 +75,4 @@ jobs:
         run: |
           python -m unittest discover -s project -p 'test_register.py' -v
           python -m unittest discover -s project -p 'test_drift_monitor.py' -v
+          python -m unittest discover -s project -p 'test_ncaa_scope.py' -v

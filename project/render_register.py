@@ -157,6 +157,9 @@ def render(data):
         "search, expandable sections, help sidebar, calendar monitoring and rollovers "
         "were added; standalone data feeds were retained.",
         "- **Nov 22:** The user explicitly removed all NCAA dashboards.",
+        "- **Dec 10:** The user explicitly approved adding NCAA basketball and NCAA "
+        "football (only) to the Mega Board as an exception to the Nov 22 removal; "
+        "see DEC-006. Other NCAA sports remain excluded.",
         "- **Nov 23:** The user removed the unnecessary visible data-staleness monitor. "
         "Independent 2026 game coverage and document audits were implemented.",
         "- **Nov 23, later:** The user superseded older season-restoration decisions, "
