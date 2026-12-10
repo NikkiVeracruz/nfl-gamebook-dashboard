@@ -6,6 +6,7 @@ on:
     paths:
       - command-center/search.js
       - command-center/index.html
+      - project/ncaa_scope.py
       - tests/test_mega_search.cjs
       - .github/workflows/mega-search-safety.yml
 permissions:
@@ -36,6 +37,9 @@ jobs:
           assert "MegaSearch.matchesQuery" in html, "Both current and archive must use tested search"
           assert "MegaSearch.matchesSelectedTeam" in html, "Dropdown selection must use team identities"
           assert "ARCHIVE_TEAMS=" not in html, "Legacy partial archive directory must be retired"
-          assert "NCAA" not in html
-          print("PASS: Mega Board current + archive search integrated; NCAA still excluded")
+          import sys
+          sys.path.insert(0, "project")
+          from ncaa_scope import assert_ncaa_scope
+          assert_ncaa_scope(html, "command-center/index.html")
+          print("PASS: Mega Board current + archive search integrated; NCAA limited to approved basketball and football wording")
           PY

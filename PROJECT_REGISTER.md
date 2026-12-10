@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**85 tracked items:** 56 implemented · 5 paused · 4 removed · 3 proposed · 1 deferred · 12 not started · 4 open
+**86 tracked items:** 56 implemented · 5 paused · 4 removed · 3 proposed · 1 deferred · 13 not started · 4 open
 
 | State | Meaning |
 |---|---|
@@ -577,7 +577,7 @@ Never reintroduce these without a fresh explicit decision.
 
 User explicitly requested complete removal of NCAA dashboards and associated pipelines, while preserving the five supported leagues.
 
-*Notes:* Do not reintroduce NCAA without a new explicit user decision.
+*Notes:* Do not reintroduce NCAA without a new explicit user decision. Update 2026-12-10: the owner gave exactly that new explicit decision for two sports only. See DEC-006: NCAA basketball and NCAA football may be shown on the Mega Board. This entry still stands for the old NCAA boards and automation that were removed on 2026-11-22 (they were not restored) and for every other NCAA sport, including hockey, volleyball and baseball.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html)
 
@@ -731,6 +731,16 @@ Update 2026-12-10: the tracker restarted (NCAA-GOLIVE-011), including its option
 
 Explicitly authorized but not implemented or deployed; status and evidence remain pending.
 
+### DEC-006 — Show NCAA basketball and NCAA football on the Mega Board (exception to DEC-001)
+
+**Decision:** accepted · **Status:** not started · **Area:** scope
+
+On 2026-12-10 the owner said 'Okay, please add the basketball and football to the mega board.' This is the new explicit decision that DEC-001 required before any NCAA content could return. Scope: NCAA basketball (men's and women's) and NCAA football (FBS and FCS) only, as two new sections fed by the separate NCAA tracker (its game list with ESPN's own game, box score and play-by-play links). They are link boards: they do not claim verified official reports the way the five league boards do. Status of this entry: the decision is recorded and the three automatic safety checks (pre-merge, search safety, daily monitor) now share one rule that allows only the wording 'NCAA Basketball' and 'NCAA Football' and rejects any other NCAA mention. The sections themselves are built in the next change, after which this entry is updated.
+
+*Notes:* Still excluded, because the owner has not asked for them on the Mega Board: NCAA hockey, volleyball, baseball and every other NCAA sport (hockey and volleyball are not built even in the separate tracker). The five-league scope is unchanged: supported_leagues stays NFL, NBA, WNBA, NHL, MLB, and the five league feeds, verified-report rules, archive and monitoring are not touched. The NCAA sections are kept out of the verified/partial/waiting counts, and the NCAA archive stays on the separate NCAA tracker page. Order of work, so the safety checks never lag behind the page: (1) decision recorded and checks narrowed (this change), (2) the two sections added, (3) this entry updated with the result. The tracker data these sections read is described in NCAA-IMPL-010 and NCAA-GOLIVE-011.
+
+*Implementation evidence:* [project/ncaa_scope.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/ncaa_scope.py), [project/test_ncaa_scope.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/test_ncaa_scope.py), [.github/workflows/pre-merge-safety.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/pre-merge-safety.yml), [.github/workflows/mega-search-safety.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/mega-search-safety.yml), [project/drift_monitor.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/drift_monitor.py)
+
 ### PRJ-030 — Remaining priority improvements and validation
 
 **Decision:** accepted · **Status:** not started · **Area:** governance
@@ -883,6 +893,7 @@ Nothing on GitHub technically blocks a direct push to main or a merge with faili
 
 - **Nov 21–22, 2026:** The five-league Mega Board, separate archive/current search, expandable sections, help sidebar, calendar monitoring and rollovers were added; standalone data feeds were retained.
 - **Nov 22:** The user explicitly removed all NCAA dashboards.
+- **Dec 10:** The user explicitly approved adding NCAA basketball and NCAA football (only) to the Mega Board as an exception to the Nov 22 removal; see DEC-006. Other NCAA sports remain excluded.
 - **Nov 23:** The user removed the unnecessary visible data-staleness monitor. Independent 2026 game coverage and document audits were implemented.
 - **Nov 23, later:** The user superseded older season-restoration decisions, moved to complete-only current/new game archives, halted old backfills and removed old historical/unverified links from active data.
 

@@ -104,6 +104,21 @@ class DriftMonitorTests(unittest.TestCase):
         self.assertEqual(fail["status"], "drift_or_inconclusive")
         self.assertTrue(any("MLB" in x for x in fail["failures"]))
 
+    def test_daily_monitor_allows_only_ncaa_basketball_and_football(self):
+        base = "NFL NBA WNBA NHL MLB history-disclosure How to Use This Dashboard leagueFilter statusFilter"
+        def central(board):
+            def read(repo, path):
+                return board if path == "command-center/index.html" else "# existing implementation evidence"
+            result = inspect(self.registry, read=read)
+            return next(x for x in result["checks"]
+                        if x["check"] == "Central Mega Board basic functionality")
+        for allowed in (base, base + " NCAA Basketball NCAA Football"):
+            self.assertEqual(central(allowed)["status"], "pass", allowed)
+        for sport in ("Hockey", "Volleyball", "Baseball"):
+            row = central(base + " NCAA Football NCAA " + sport)
+            self.assertEqual(row["status"], "drift_or_inconclusive", sport)
+            self.assertIn("NCAA", row["detail"])
+
 
 if __name__ == "__main__":
     unittest.main()

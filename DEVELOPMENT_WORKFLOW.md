@@ -12,7 +12,7 @@ Catch preventable code, archive-safety and interface integration mistakes **befo
 2. **Branch from current `main`.** Use a unique task branch in each repository needing a change. Never publish incomplete work directly to `main`.
 3. **Develop and check the branch.** Run local/safe targeted tests where available; prepare the complete changeset before opening a pull request so partially wired features do not send unnecessary workflow-failure notifications.
 4. **Create a pull request to `main`.** Each repository runs its read-only **Pre-merge safety checks** workflow against the proposed merged code. Do not merge after failed, missing, queued or inconclusive required checks. Correct problems on the branch and rerun until successful.
-5. **Review what will change.** Check the PR diff against the user's approved requirements, current documented scope, and production behavior. Validate current report verification rules, no NCAA, and forward-only archiving. For a multi-repository feature, coordinate the order of merging and confirm interface/producer compatibility.
+5. **Review what will change.** Check the PR diff against the user's approved requirements, current documented scope, and production behavior. Validate current report verification rules, that NCAA appears only as the approved basketball and football sections (DEC-006; `project/ncaa_scope.py`), and forward-only archiving. For a multi-repository feature, coordinate the order of merging and confirm interface/producer compatibility.
 6. **Merge after green checks and final review, without a second approval.** Standing user authorization (November 28, 2026): approval of a defined feature or correction includes permission to merge and deploy it after all applicable pre-merge checks pass and the final diff matches the approved scope. Revalidate if new commits change the PR head; do not claim an old pass validates newer changes. Fix failures within scope; obtain new approval for material scope changes or exceptions. Changes must reach `main` through the PR process. This is authorization for the assistant to proceed when working, not a new automatic GitHub merge mechanism.
 7. **Verify production independently.** Check the resulting `main` workflows and latest GitHub Pages deployment. If production fails, report the incident and investigate; do not suppress error emails or lower monitoring frequency.
 8. **Update project history in the same task.** Record requirements, decisions, approved/rejected suggestions, implementation state, evidence, and limitations in `project/feature_registry.json`. Let `.github/workflows/project-register.yml` regenerate the human-readable register and verify it. This is a mandatory completion step.
@@ -35,7 +35,7 @@ These checks are a baseline, not proof every statistic or externally hosted link
 - Existing production schedules, league-source polling, current game monitoring, official report verification and archive writing.
 - Daily project integrity monitoring, weekly project review, and the live safeguards already in place.
 - GitHub Actions failure notifications and relevant error signals.
-- The five-league scope and forward-only storage policy; no automatic historical backfill or NCAA restoration.
+- The five-league scope and forward-only storage policy; no automatic historical backfill. NCAA is limited to the approved basketball and football sections (DEC-006); no other NCAA sport is restored without a new explicit owner decision.
 
 ## Important limits
 
