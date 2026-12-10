@@ -1,10 +1,10 @@
 {
   "score_verification": {
     "NFL": {
-      "matched": 42
+      "matched": 43
     },
     "NBA": {
-      "matched": 95
+      "matched": 99
     },
     "WNBA": {}
   },
@@ -16,36 +16,36 @@
       "NHL": "2026-11-22",
       "MLB": "2026-11-22"
     },
-    "game_dates_through": "2026-12-06"
+    "game_dates_through": "2026-12-07"
   },
-  "updated_at": "2026-12-09T12:02:07.052068+00:00",
+  "updated_at": "2026-12-10T12:02:58.823117+00:00",
   "meaning": "A successful workflow does not mean every document has passed.",
   "summary": {
-    "linked": 355,
-    "inspected": 355,
+    "linked": 368,
+    "inspected": 368,
     "no_link": 0,
     "statuses": {
-      "verified_match": 137,
-      "verified_report": 218
+      "verified_match": 142,
+      "verified_report": 226
     }
   },
   "leagues": {
     "NFL": {
-      "linked": 42,
-      "inspected": 42,
+      "linked": 43,
+      "inspected": 43,
       "uninspected": 0,
       "no_link": 0,
       "statuses": {
-        "verified_match": 42
+        "verified_match": 43
       }
     },
     "NBA": {
-      "linked": 95,
-      "inspected": 95,
+      "linked": 99,
+      "inspected": 99,
       "uninspected": 0,
       "no_link": 0,
       "statuses": {
-        "verified_match": 95
+        "verified_match": 99
       }
     },
     "WNBA": {
@@ -56,12 +56,12 @@
       "statuses": {}
     },
     "NHL": {
-      "linked": 218,
-      "inspected": 218,
+      "linked": 226,
+      "inspected": 226,
       "uninspected": 0,
       "no_link": 0,
       "statuses": {
-        "verified_report": 218
+        "verified_report": 226
       }
     },
     "MLB": {
@@ -2137,6 +2137,94 @@
       "detail": "18 pages; team names and date matched text",
       "checked_at": "2026-12-09T12:02:14.953579+00:00"
     },
+    "NBA:401937103:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        110,
+        138
+      ],
+      "official_scores": [
+        110,
+        138
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "9852879e219a6663cd00b282fa584408c0559f2a0c51e24f3c0a2bdf53cb5394",
+      "url": "https://statsdmz.nba.com/pdfs/20261207/20261207_MIAIND_book.pdf",
+      "league": "NBA",
+      "id": "401937103",
+      "kind": "PDF",
+      "date": "2026-12-07",
+      "status": "verified_match",
+      "detail": "20 pages; team names and date matched text",
+      "checked_at": "2026-12-10T12:03:01.891174+00:00"
+    },
+    "NBA:401937104:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        111,
+        117
+      ],
+      "official_scores": [
+        111,
+        117
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "350c29f3addf982fa219d1eaffc5c3be24ae678742d9b1b6b05283d200a58f1a",
+      "url": "https://statsdmz.nba.com/pdfs/20261207/20261207_CHATOR_book.pdf",
+      "league": "NBA",
+      "id": "401937104",
+      "kind": "PDF",
+      "date": "2026-12-07",
+      "status": "verified_match",
+      "detail": "20 pages; team names and date matched text",
+      "checked_at": "2026-12-10T12:03:02.131695+00:00"
+    },
+    "NBA:401937105:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        118,
+        91
+      ],
+      "official_scores": [
+        118,
+        91
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "37c541029aad84316cb92668f12f5a0966605fb8f0c8c19d9c697774946ce49a",
+      "url": "https://statsdmz.nba.com/pdfs/20261207/20261207_BKNCHI_book.pdf",
+      "league": "NBA",
+      "id": "401937105",
+      "kind": "PDF",
+      "date": "2026-12-07",
+      "status": "verified_match",
+      "detail": "19 pages; team names and date matched text",
+      "checked_at": "2026-12-10T12:03:01.834629+00:00"
+    },
+    "NBA:401937106:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        120,
+        119
+      ],
+      "official_scores": [
+        120,
+        119
+      ],
+      "score_parser_version": 2,
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "e7f289405fd55a7adbaeac9790001e0c811ab7f5ac4a4463b20baea2d3055b98",
+      "url": "https://statsdmz.nba.com/pdfs/20261207/20261207_GSWNOP_book.pdf",
+      "league": "NBA",
+      "id": "401937106",
+      "kind": "PDF",
+      "date": "2026-12-07",
+      "status": "verified_match",
+      "detail": "20 pages; team names and date matched text",
+      "checked_at": "2026-12-10T12:03:02.246250+00:00"
+    },
     "NFL:49ers-at-giants-2026-reg-13:PDF": {
       "score_status": "matched",
       "scoreboard_scores": [
@@ -2432,6 +2520,27 @@
       "status": "verified_match",
       "detail": "16 pages; team names and date matched text",
       "checked_at": "2026-12-09T12:02:12.340116+00:00"
+    },
+    "NFL:cowboys-at-seahawks-2026-reg-13:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        10,
+        36
+      ],
+      "official_scores": [
+        10,
+        36
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "79eed3fb8d7851cddc0638ba1e0255704f1418958582356572ee8944139faa23",
+      "url": "https://static.www.nfl.com/image/upload/v1796703035/gamecenter/ac207eae-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "cowboys-at-seahawks-2026-reg-13",
+      "kind": "PDF",
+      "date": "2026-12-07",
+      "status": "verified_match",
+      "detail": "16 pages; team names and date matched text",
+      "checked_at": "2026-12-10T12:03:00.718089+00:00"
     },
     "NFL:dolphins-at-bills-2026-reg-11:PDF": {
       "score_status": "matched",
@@ -5422,6 +5531,94 @@
       "status": "verified_report",
       "detail": "Official GS HTML contains expected report heading",
       "checked_at": "2026-12-09T12:02:16.416844+00:00"
+    },
+    "NHL:2026020482:ES": {
+      "content_sha256": "59abdde3c03d272aa51e5a3d80a7643f9c0f36cca75b39e14bd0aada0d30d581",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020482.HTM",
+      "league": "NHL",
+      "id": "2026020482",
+      "kind": "ES",
+      "date": "2026-12-07",
+      "status": "verified_report",
+      "detail": "Official ES HTML contains expected report heading",
+      "checked_at": "2026-12-10T12:03:00.612364+00:00"
+    },
+    "NHL:2026020482:GS": {
+      "content_sha256": "8d06813423ff518bc2466f1bece2f197281c638bb42afd921036dfd955ee5cd6",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020482.HTM",
+      "league": "NHL",
+      "id": "2026020482",
+      "kind": "GS",
+      "date": "2026-12-07",
+      "status": "verified_report",
+      "detail": "Official GS HTML contains expected report heading",
+      "checked_at": "2026-12-10T12:03:00.491930+00:00"
+    },
+    "NHL:2026020483:ES": {
+      "content_sha256": "e913f884b4de3d2dbf75b42098937f0a66167be0e4c9bad33a0240818aedc330",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020483.HTM",
+      "league": "NHL",
+      "id": "2026020483",
+      "kind": "ES",
+      "date": "2026-12-07",
+      "status": "verified_report",
+      "detail": "Official ES HTML contains expected report heading",
+      "checked_at": "2026-12-10T12:03:00.734804+00:00"
+    },
+    "NHL:2026020483:GS": {
+      "content_sha256": "66b0a55302ee8bc8cf7154956f4939f4007af8f9137d102c30a3eecf822b58a1",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020483.HTM",
+      "league": "NHL",
+      "id": "2026020483",
+      "kind": "GS",
+      "date": "2026-12-07",
+      "status": "verified_report",
+      "detail": "Official GS HTML contains expected report heading",
+      "checked_at": "2026-12-10T12:03:00.997071+00:00"
+    },
+    "NHL:2026020484:ES": {
+      "content_sha256": "8998b007b1ae327c64f67504c56765e217713f305f44c867923d0abf9dadf9d0",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020484.HTM",
+      "league": "NHL",
+      "id": "2026020484",
+      "kind": "ES",
+      "date": "2026-12-07",
+      "status": "verified_report",
+      "detail": "Official ES HTML contains expected report heading",
+      "checked_at": "2026-12-10T12:03:01.126384+00:00"
+    },
+    "NHL:2026020484:GS": {
+      "content_sha256": "aff4ad734326e9a22662ffef539dcb95e04b0b3b86a376cf7fd21422c4497b3b",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020484.HTM",
+      "league": "NHL",
+      "id": "2026020484",
+      "kind": "GS",
+      "date": "2026-12-07",
+      "status": "verified_report",
+      "detail": "Official GS HTML contains expected report heading",
+      "checked_at": "2026-12-10T12:03:01.773117+00:00"
+    },
+    "NHL:2026020485:ES": {
+      "content_sha256": "144e9c1174f3fc996e675706320c9af937d035ef11604effb46cf0bd488e6830",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020485.HTM",
+      "league": "NHL",
+      "id": "2026020485",
+      "kind": "ES",
+      "date": "2026-12-07",
+      "status": "verified_report",
+      "detail": "Official ES HTML contains expected report heading",
+      "checked_at": "2026-12-10T12:03:02.131762+00:00"
+    },
+    "NHL:2026020485:GS": {
+      "content_sha256": "97163b01799c697d02b9a8a8c1f331dee154cceef12a09d2dcab3e13dc83018b",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020485.HTM",
+      "league": "NHL",
+      "id": "2026020485",
+      "kind": "GS",
+      "date": "2026-12-07",
+      "status": "verified_report",
+      "detail": "Official GS HTML contains expected report heading",
+      "checked_at": "2026-12-10T12:03:02.173642+00:00"
     }
   }
 }
