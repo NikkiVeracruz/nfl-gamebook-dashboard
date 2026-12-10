@@ -1,0 +1,399 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const MegaNcaa = require("../command-center/ncaa-board.js");
+const { matchesDate } = require("../command-center/game-reference.js");
+
+// ---- a tiny stand-in for the browser page, so drawing can be tested without a browser ----
+class FakeNode {
+  constructor(tag) { this.tagName = tag; this.children = []; this.className = ""; this._text = null; this.listeners = {}; this.isConnected = true; this.open = false; }
+  set textContent(value) { this._text = String(value); this.children = []; }
+  get textContent() { return this._text !== null ? this._text : this.children.map(c => c.textContent).join(""); }
+  append(...items) { for (const item of items) this.children.push(typeof item === "string" ? Object.assign(new FakeNode("#text"), { _text: item }) : item); }
+  addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
+  fire(type) { for (const fn of this.listeners[type] || []) fn(); }
+  all(test, out = []) { if (test(this)) out.push(this); for (const c of this.children) c.all(test, out); return out; }
+}
+const doc = { createElement: tag => new FakeNode(tag) };
+const fresh = () => ({ sections: new FakeNode("div"), combined: new FakeNode("div") });
+const classes = node => node.className.split(/\s+/);
+const byClass = (root, name) => root.all(n => classes(n).includes(name));
+const byTag = (root, tag) => root.all(n => n.tagName === tag);
+
+// ---- sample games shaped exactly like the tracker's feed ----
+const ESPN = "https://www.espn.com/";
+function game(over = {}) {
+  const sport = over.sports ? over.sports[0] : "MBB";
+  const league = { MBB: "mens-college-basketball", WBB: "womens-college-basketball", FBS: "college-football", FCS: "college-football" }[sport];
+  const id = over.espn_game_id || "401923326";
+  return {
+    key: sport.toLowerCase() + ":" + id, espn_game_id: id, sports: [sport], date_et: "2026-12-10",
+    start_utc: "2026-12-10T23:30Z", state: "pre", status: "STATUS_SCHEDULED", status_text: "12/10 - 6:30 PM EST",
+    completed: false, home_team: "Sacred Heart Pioneers", away_team: "UMass Lowell River Hawks",
+    home_score: null, away_score: null, neutral_site: false, clock: null, period: null,
+    schools: { home: { name: "Sacred Heart University" }, away: null },
+    espn_links: { game_page: ESPN + league + "/game/_/gameId/" + id + "/umass-lowell-sacred-heart" },
+    reports: [],
+    ...over,
+  };
+}
+const finalGame = (over = {}) => {
+  const base = game(over), league = base.espn_links.game_page.split("/")[3], id = base.espn_game_id;
+  return { ...base, state: "post", status: "STATUS_FINAL", status_text: "Final", completed: true, home_score: 62, away_score: 63,
+    espn_links: { ...base.espn_links, box_score: ESPN + league + "/boxscore/_/gameId/" + id, play_by_play: ESPN + league + "/playbyplay/_/gameId/" + id }, ...over };
+};
+const liveGame = (over = {}) => ({ ...finalGame(over), state: "in", status: "STATUS_IN_PROGRESS", status_text: "9:24 - 1st", completed: false, home_score: 18, away_score: 10, ...over });
+const feedOf = (...current) => ({ updated_at: "2026-12-10T23:25:49.990011+00:00", current, archive: [], scoreboards: {} });
+const modelOf = (...current) => {
+  const feed = feedOf(...current), read = MegaNcaa.readGames(feed);
+  return { feed, games: read.games, skipped: read.skipped, error: false, loaded: true };
+};
+const ctxOf = over => ({ league: "all", query: "", status: "all", team: "all", competition: "all", date: "all", timeZone: "America/New_York", view: "sections", openSet: new Set(), matchesDate: (g, choice) => matchesDate(g, choice, "", "", new Date("2026-12-10T18:00:00Z")), ...over });
+
+// ---- the feed ----
+test("an invalid list is rejected, a real one is accepted", () => {
+  for (const bad of [null, {}, { current: {} }, { current: [] }, { current: [], updated_at: "nonsense" }, "text"]) {
+    assert.throws(() => MegaNcaa.validateFeed(bad), undefined, JSON.stringify(bad));
+  }
+  assert.doesNotThrow(() => MegaNcaa.validateFeed(feedOf(game())));
+});
+
+test("only men's and women's basketball and FBS and FCS football are ever shown", () => {
+  assert.deepEqual(MegaNcaa.SECTIONS.map(s => s.id), ["NCAA Basketball", "NCAA Football"]);
+  assert.deepEqual(MegaNcaa.SECTIONS.flatMap(s => s.groups.map(g => g.sport)), ["MBB", "WBB", "FBS", "FCS"]);
+  const others = ["HOCKEY", "MIH", "WIH", "VB", "MVB", "WVB", "BSB", "SB", "MSOC", "WSOC", "LAX", "NFL", "xyz", "__proto__", "constructor"];
+  const model = modelOf(...others.map((s, i) => game({ sports: [s], key: "x" + i, espn_game_id: String(500 + i) })), game());
+  assert.equal(model.games.length, 1);
+  assert.equal(model.skipped, 0, "out-of-scope sports are ignored, not reported as errors");
+  assert.equal(model.games[0].sport, "MBB");
+});
+
+test("malformed and duplicate records are skipped and counted", () => {
+  const good = game();
+  const bad = [null, "text", { ...good, key: "" }, { ...good, key: "a1", state: "weird" }, { ...good, key: "a2", home_team: "" },
+    { ...good, key: "a3", away_team: 5 }, { ...good, key: "a4", date_et: "12/10/2026" }, { ...good }];
+  const model = modelOf(good, ...bad);
+  assert.equal(model.games.length, 1);
+  assert.equal(model.skipped, bad.length);
+});
+
+test("scores never show for a game that has not started", () => {
+  const sneaky = game({ home_score: 5, away_score: 7 });
+  assert.equal(modelOf(sneaky).games[0].homeScore, null);
+  const live = modelOf(liveGame()).games[0];
+  assert.deepEqual([live.awayScore, live.homeScore], [10, 18]);
+  assert.equal(modelOf(liveGame({ home_score: "18" })).games[0].homeScore, null);
+});
+
+test("status wording", () => {
+  const word = g => modelOf(g).games[0].statusText;
+  assert.equal(word(game()), "Scheduled");
+  assert.equal(word(liveGame()), "Live · 9:24 - 1st");
+  assert.equal(word(finalGame()), "Final");
+  assert.equal(word(finalGame({ status_text: "" })), "Final");
+  assert.equal(word(game({ status: "STATUS_POSTPONED", status_text: "Postponed" })), "Postponed");
+});
+
+// ---- ESPN links ----
+const U = (rest) => "https://www.espn.com/" + rest;
+test("ESPN links: only ESPN's own https page for exactly this game and sport", () => {
+  const ok = (href, page, league = "mens-college-basketball", id = "401923326") => MegaNcaa.safeEspnUrl(href, league, page, id);
+  assert.ok(ok(U("mens-college-basketball/game/_/gameId/401923326/umass-lowell-sacred-heart"), "game"));
+  assert.ok(ok(U("mens-college-basketball/game/_/gameId/401923326"), "game"));
+  assert.ok(ok(U("mens-college-basketball/boxscore/_/gameId/401923326"), "boxscore"));
+  assert.ok(ok(U("mens-college-basketball/playbyplay/_/gameId/401923326"), "playbyplay"));
+  assert.ok(ok(U("mens-college-basketball/game?gameId=401923326"), "game"), "live game page");
+  assert.ok(ok("https://espn.com/mens-college-basketball/game/_/gameId/401923326/hawaiʻi-hilo-hawaii", "game"), "non-English letter in the name part");
+  const refused = [
+    ["http://www.espn.com/mens-college-basketball/game/_/gameId/401923326", "game"],
+    ["https://www.espn.com.evil.example/mens-college-basketball/game/_/gameId/401923326", "game"],
+    ["https://evil.example/www.espn.com/mens-college-basketball/game/_/gameId/401923326", "game"],
+    ["https://www.espn.com@evil.example/mens-college-basketball/game/_/gameId/401923326", "game"],
+    ["https://user:pw@www.espn.com/mens-college-basketball/game/_/gameId/401923326", "game"],
+    ["https://www.espn.com:8443/mens-college-basketball/game/_/gameId/401923326", "game"],
+    [U("womens-college-basketball/game/_/gameId/401923326"), "game"],
+    [U("college-football/game/_/gameId/401923326"), "game"],
+    [U("mens-college-basketball/game/_/gameId/401923999"), "game"],
+    [U("mens-college-basketball/boxscore/_/gameId/401923326"), "game"],
+    [U("mens-college-basketball/game/_/gameId/401923326?x=1"), "game"],
+    [U("mens-college-basketball/game/_/gameId/401923326#top"), "game"],
+    [U("mens-college-basketball/game/_/gameId/401923326/a/b"), "game"],
+    [U("mens-college-basketball/game?gameId=401923999"), "game"],
+    [U("mens-college-basketball/boxscore?gameId=401923326"), "boxscore"],
+    ["javascript:alert(1)", "game"], ["", "game"], [null, "game"], [42, "game"], ["not a url", "game"],
+  ];
+  for (const [href, page] of refused) assert.equal(ok(href, page), null, String(href));
+});
+
+test("ESPN links by game state, as on the tracker page", () => {
+  const labels = g => modelOf(g).games[0].links.map(l => l.label);
+  assert.deepEqual(labels(game()), ["ESPN game page"]);
+  assert.deepEqual(labels(finalGame()), ["ESPN box score", "ESPN play-by-play"]);
+  assert.deepEqual(labels(liveGame()), ["ESPN box score", "ESPN play-by-play", "ESPN live game page"]);
+  const noBox = finalGame(); delete noBox.espn_links.box_score; delete noBox.espn_links.play_by_play;
+  assert.deepEqual(labels(noBox), ["ESPN game page"], "a finished game with only a game page still links to it");
+  const liveOnly = liveGame(); delete liveOnly.espn_links.box_score; delete liveOnly.espn_links.play_by_play;
+  assert.deepEqual(labels(liveOnly), ["ESPN live game page"]);
+  const bad = game({ espn_links: { game_page: "https://evil.example/x" } });
+  assert.deepEqual(labels(bad), []);
+  assert.deepEqual(labels(game({ espn_game_id: "abc" })), []);
+});
+
+test("football links must be football pages and basketball links must match the sport", () => {
+  const fb = game({ sports: ["FBS"], espn_game_id: "401900001" });
+  assert.equal(modelOf(fb).games[0].links.length, 1);
+  const swapped = game({ sports: ["WBB"], espn_game_id: "401900002", espn_links: { game_page: U("mens-college-basketball/game/_/gameId/401900002") } });
+  assert.deepEqual(modelOf(swapped).games[0].links, []);
+});
+
+// ---- search and filters ----
+test("search is by school name, ignores accents and punctuation, and needs every word", () => {
+  const g = modelOf(game({ home_team: "Hawaiʻi Rainbow Warriors", away_team: "Texas A&M Aggies", schools: { home: null, away: null } })).games[0];
+  for (const q of ["", "hawaii", "HAWAI'I", "texas a&m", "texas a and m", "aggies hawaii", "Aggies vs Hawaii", "sacred", "warriors"]) {
+    if (q === "sacred") assert.equal(MegaNcaa.matchesQuery(g, q), false);
+    else assert.equal(MegaNcaa.matchesQuery(g, q), true, q);
+  }
+  assert.equal(MegaNcaa.matchesQuery(g, "duke"), false);
+  const withSchool = modelOf(game()).games[0];
+  assert.equal(MegaNcaa.matchesQuery(withSchool, "sacred heart university"), true, "school name from the tracker also counts");
+});
+
+test("filters: what applies to these sections and what hides them", () => {
+  const games = modelOf(game(), liveGame({ espn_game_id: "401900003", key: "l1" }), finalGame({ espn_game_id: "401900004", key: "f1", date_et: "2026-12-09" })).games;
+  const n = over => MegaNcaa.selectGames(games, ctxOf(over)).length;
+  assert.equal(n({}), 3);
+  assert.equal(n({ status: "live" }), 1);
+  assert.equal(n({ status: "scheduled" }), 1);
+  for (const status of ["verified", "partial", "pending", "waiting", "exception"]) assert.equal(n({ status }), 0, status);
+  assert.equal(n({ team: "Boston Celtics" }), 0, "a pro team choice hides these games");
+  assert.equal(n({ competition: "Playoffs" }), 0);
+  assert.equal(n({ date: "yesterday" }), 1);
+  assert.equal(n({ date: "today" }), 2);
+  assert.equal(n({ date: "tomorrow" }), 0);
+  assert.equal(n({ date: "today", matchesDate: undefined }), 0, "an unusable date filter hides rather than guesses");
+  assert.equal(n({ query: "umass" }), 3);
+  assert.equal(n({ query: "duke" }), 0);
+});
+
+test("live games come first, then by start time", () => {
+  const model = modelOf(
+    finalGame({ key: "a", espn_game_id: "401900010", start_utc: "2026-12-10T01:00Z", away_team: "Early Final" }),
+    game({ key: "b", espn_game_id: "401900011", start_utc: "2026-12-10T22:00Z", away_team: "Later Game" }),
+    liveGame({ key: "c", espn_game_id: "401900012", start_utc: "2026-12-10T20:00Z", away_team: "Live Game" }));
+  const names = MegaNcaa.buildView(model, ctxOf()).sections[0].groups[0].games.map(g => g.away);
+  assert.deepEqual(names, ["Live Game", "Early Final", "Later Game"]);
+});
+
+test("league choice controls which sections show; pro leagues show none", () => {
+  const model = modelOf(game(), game({ sports: ["FBS"], key: "fb1", espn_game_id: "401900020" }));
+  const vis = league => MegaNcaa.buildView(model, ctxOf({ league })).sections.map(s => s.visible);
+  assert.deepEqual(vis("all"), [true, true]);
+  assert.deepEqual(vis("NCAA Basketball"), [true, false]);
+  assert.deepEqual(vis("NCAA Football"), [false, true]);
+  for (const league of ["NFL", "NBA", "WNBA", "NHL", "MLB"]) assert.deepEqual(vis(league), [false, false], league);
+});
+
+// ---- drawing ----
+test("both sections draw, closed by default, with counts and a note that these are not verified reports", () => {
+  const model = modelOf(game(), game({ sports: ["WBB"], key: "w1", espn_game_id: "401900030" }), game({ sports: ["FCS"], key: "fc1", espn_game_id: "401900031" }));
+  const { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf(), model, doc);
+  const drawn = byClass(sections, "league");
+  assert.equal(drawn.length, 2);
+  assert.deepEqual(drawn.map(d => byClass(d, "league-title")[0].textContent), ["NCAA Basketball", "NCAA Football"]);
+  assert.deepEqual(drawn.map(d => d.open), [false, false]);
+  assert.match(drawn[0].textContent, /2 games/);
+  assert.match(drawn[0].textContent, /do not check official reports and are not counted in the totals above/);
+  assert.match(drawn[0].textContent, /Last feed update:/);
+  assert.equal(combined.children.length, 0, "the combined list stays empty in the sections view");
+});
+
+test("every link on a card is ESPN's page or the tracker page, opened safely", () => {
+  const model = modelOf(finalGame(), game({ sports: ["FBS"], key: "fb1", espn_game_id: "401900040" }));
+  const { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf({ query: "umass" }), model, doc);
+  const anchors = byTag(sections, "a");
+  assert.ok(anchors.length >= 4);
+  for (const a of anchors) {
+    assert.match(a.href, /^https:\/\/(www\.espn\.com\/|nikkiveracruz\.github\.io\/ncaa-stats-link-dashboard\/)/);
+    assert.equal(a.target, "_blank");
+    assert.equal(a.rel, "noopener noreferrer");
+  }
+});
+
+test("a search opens the sections that have matches and shows only the matching games", () => {
+  const model = modelOf(game(), game({ sports: ["FBS"], key: "fb1", espn_game_id: "401900050", home_team: "Navy Midshipmen", away_team: "Army Black Knights" }));
+  const { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf({ query: "navy" }), model, doc);
+  const drawn = byClass(sections, "league");
+  assert.deepEqual(drawn.map(d => d.open), [false, true]);
+  assert.equal(byClass(drawn[1], "game").length, 1);
+  assert.equal(byClass(drawn[0], "game").length, 0);
+  assert.match(drawn[0].textContent, /No games match the current filters/);
+});
+
+test("short groups open, long groups stay closed until opened, and the choice is remembered", () => {
+  const many = Array.from({ length: 25 }, (_, i) => game({ key: "m" + i, espn_game_id: String(401800000 + i) }));
+  const model = modelOf(...many, game({ sports: ["WBB"], key: "w1", espn_game_id: "401900060" }));
+  let { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf({ league: "NCAA Basketball" }), model, doc);
+  let groups = byClass(sections, "link-group");
+  assert.deepEqual(groups.map(g => g.open), [false, true]);
+  assert.match(byTag(groups[0], "summary")[0].textContent, /^Men's basketball \(25\)$/);
+  byTag(groups[0], "summary")[0].fire("click");          // the person opens the long group
+  ({ sections, combined } = fresh());
+  MegaNcaa.render(sections, combined, ctxOf({ league: "NCAA Basketball" }), model, doc);
+  groups = byClass(sections, "link-group");
+  assert.deepEqual(groups.map(g => g.open), [true, true]);
+  byTag(groups[0], "summary")[0].fire("click");          // and closes it again
+  ({ sections, combined } = fresh());
+  MegaNcaa.render(sections, combined, ctxOf({ league: "NCAA Basketball" }), model, doc);
+  assert.equal(byClass(sections, "link-group")[0].open, false);
+  ({ sections, combined } = fresh());
+  MegaNcaa.render(sections, combined, ctxOf({ league: "NCAA Basketball", query: "umass" }), model, doc);
+  assert.equal(byClass(sections, "link-group")[0].open, true, "a search opens it regardless");
+});
+
+test("the combined view lists the games as cards and leaves the sections empty", () => {
+  const model = modelOf(finalGame(), game({ sports: ["FBS"], key: "fb1", espn_game_id: "401900070" }));
+  const { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf({ view: "combined" }), model, doc);
+  assert.equal(sections.children.length, 0);
+  const cards = byClass(combined, "game");
+  assert.equal(cards.length, 2);
+  assert.match(cards[0].textContent, /NCAA (Basketball|Football)/, "each card says which section it is from");
+  const only = fresh();
+  MegaNcaa.render(only.sections, only.combined, ctxOf({ view: "combined", league: "NCAA Football" }), model, doc);
+  assert.equal(byClass(only.combined, "game").length, 1);
+  const none = fresh();
+  MegaNcaa.render(none.sections, none.combined, ctxOf({ view: "combined", league: "MLB" }), model, doc);
+  assert.equal(none.combined.children.length, 0);
+});
+
+test("a card shows teams, date, score only once play has started, and links", () => {
+  const model = modelOf(game({ neutral_site: true }), finalGame({ key: "f", espn_game_id: "401900080" }));
+  const { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf({ view: "combined" }), model, doc);
+  const [scheduled, final] = byClass(combined, "game");
+  const text = [scheduled, final].map(c => c.textContent);
+  const sched = text.find(t => t.includes("Scheduled")), fin = text.find(t => t.includes("Final"));
+  assert.ok(sched.includes("UMass Lowell River Hawks @ Sacred Heart Pioneers") && sched.includes("Neutral site"));
+  assert.ok(!/\d+ — /.test(sched), "no score before the game starts");
+  assert.ok(fin.includes("UMass Lowell River Hawks 63 — Sacred Heart Pioneers 62"));
+  assert.ok(sched.includes("ESPN game page") && fin.includes("ESPN box score") && fin.includes("ESPN play-by-play"));
+  assert.ok(text.every(t => t.includes("not official league reports")));
+});
+
+test("start time follows the selected time zone", () => {
+  const model = modelOf(game({ start_utc: "2026-12-10T23:30Z" }));
+  const show = zone => { const r = fresh(); MegaNcaa.render(r.sections, r.combined, ctxOf({ view: "combined", timeZone: zone }), model, doc); return r.combined.textContent; };
+  assert.match(show("America/New_York"), /6:30 PM EST/);
+  assert.match(show("America/Los_Angeles"), /3:30 PM PST/);
+});
+
+test("team names are drawn as plain text, never as page code", () => {
+  const nasty = game({ home_team: "<img src=x onerror=alert(1)>", away_team: "<script>alert(2)</script>" });
+  const model = modelOf(nasty);
+  const { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf({ view: "combined" }), model, doc);
+  assert.match(combined.textContent, /<script>alert\(2\)<\/script> @ <img src=x onerror=alert\(1\)>/);
+  assert.equal(byTag(combined, "img").length + byTag(combined, "script").length, 0);
+  const source = fs.readFileSync(path.join(__dirname, "../command-center/ncaa-board.js"), "utf8");
+  assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/.test(source));
+});
+
+test("everything the person can read says NCAA only as NCAA Basketball or NCAA Football", () => {
+  const model = modelOf(finalGame(), liveGame({ key: "l", espn_game_id: "401900090", sports: ["FBS"] }), game({ key: "p", espn_game_id: "401900091", sports: ["WBB"] }));
+  const texts = [];
+  for (const over of [{}, { view: "combined" }, { league: "NCAA Football", query: "umass" }]) {
+    const r = fresh();
+    MegaNcaa.render(r.sections, r.combined, ctxOf(over), model, doc);
+    texts.push(r.sections.textContent, r.combined.textContent);
+  }
+  const broken = { ...model, error: true, skipped: 2 }; const r = fresh();
+  MegaNcaa.render(r.sections, r.combined, ctxOf(), broken, doc); texts.push(r.sections.textContent);
+  const r2 = fresh(); MegaNcaa.render(r2.sections, r2.combined, ctxOf({ view: "combined" }), broken, doc); texts.push(r2.combined.textContent);
+  for (const text of texts) {
+    const left = text.replaceAll("NCAA Basketball", "").replaceAll("NCAA Football", "");
+    assert.ok(!/ncaa/i.test(left), left.slice(0, 200));
+  }
+});
+
+// ---- failures ----
+test("loading: second address is used when the first fails, and an invalid list never replaces a good one", async () => {
+  const model = { feed: null, games: [], skipped: 0, error: false, loaded: false };
+  const good = feedOf(game());
+  const calls = [];
+  const readJson = async url => { calls.push(url); if (url === "first") throw new Error("down"); return good; };
+  assert.equal(await MegaNcaa.fetchFeed({ urls: ["first", "second"], readJson }, model), true);
+  assert.deepEqual(calls, ["first", "second"]);
+  assert.equal(model.games.length, 1);
+  assert.equal(model.loaded, true);
+  assert.equal(await MegaNcaa.fetchFeed({ urls: ["first", "second"], readJson: async () => ({ current: "oops" }) }, model), false);
+  assert.equal(model.error, true);
+  assert.equal(model.games.length, 1, "the last good list is kept");
+  assert.equal(await MegaNcaa.fetchFeed({ urls: ["x"], readJson: async () => good }, model), true);
+  assert.equal(model.error, false);
+});
+
+test("loading never throws, even with no reader at all", async () => {
+  const model = { feed: null, games: [], skipped: 0, error: false, loaded: false };
+  assert.equal(await MegaNcaa.fetchFeed({ urls: ["x"], readJson: null }, model), false);
+  assert.equal(await MegaNcaa.fetchFeed({ urls: ["x"], readJson: async () => { throw new TypeError("net"); } }, model), false);
+  assert.equal(model.error, true);
+});
+
+test("the real addresses: tracker page first, then the saved copy of the same file", async () => {
+  const seen = [];
+  const model = { feed: null, games: [], skipped: 0, error: false, loaded: false };
+  await MegaNcaa.fetchFeed({ readJson: async url => { seen.push(url); throw new Error("down"); } }, model);
+  assert.equal(seen.length, 2);
+  assert.match(seen[0], /^https:\/\/nikkiveracruz\.github\.io\/ncaa-stats-link-dashboard\/feed\.json\?ts=\d+$/);
+  assert.match(seen[1], /^https:\/\/raw\.githubusercontent\.com\/NikkiVeracruz\/ncaa-stats-link-dashboard\/ncaa-data\/feed\.json\?ts=\d+$/);
+});
+
+test("a failed refresh shows a warning but keeps the last good games on screen", () => {
+  const model = { ...modelOf(game()), error: true };
+  const { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf(), model, doc);
+  assert.match(sections.textContent, /could not be refreshed/);
+  assert.equal(byClass(sections, "game").length, 1);
+  const first = { feed: null, games: [], skipped: 0, error: true, loaded: false };
+  const r = fresh();
+  MegaNcaa.render(r.sections, r.combined, ctxOf(), first, doc);
+  assert.match(r.sections.textContent, /could not be refreshed/);
+  assert.doesNotMatch(r.sections.textContent, /Loading/);
+  const loading = { feed: null, games: [], skipped: 0, error: false, loaded: false };
+  const l = fresh();
+  MegaNcaa.render(l.sections, l.combined, ctxOf(), loading, doc);
+  assert.match(l.sections.textContent, /Loading the game list/);
+});
+
+test("skipped records are reported on the page", () => {
+  const model = modelOf(game(), { ...game(), key: "" });
+  const { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf(), model, doc);
+  assert.match(sections.textContent, /1 game was left out because the record was incomplete/);
+});
+
+// ---- the page is wired safely ----
+test("the page loads the board defensively and leaves the five league boards alone", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../command-center/index.html"), "utf8");
+  assert.ok(html.includes('<script src="./ncaa-board.js"></script>'));
+  assert.ok(html.indexOf("./ncaa-board.js") > html.indexOf("./game-model.js"), "loads after the shared helpers");
+  assert.ok(html.includes('typeof MegaNcaa==="undefined"'), "a missing file is tolerated");
+  assert.match(html, /try\{\s*if\(!board\)throw[\s\S]*?board\.render\([\s\S]*?\}catch\{/, "drawing problems are contained");
+  assert.ok(html.includes("board.fetchFeed().catch("), "a failed download cannot break the refresh");
+  // The league feed refresh must not wait for this download.
+  assert.ok(/const college=startCollege\(\);await Promise\.all\(config\.map\(fetchLeague\)\)/.test(html));
+  assert.ok(!/await college/.test(html));
+  // The five league configuration is unchanged.
+  const config = html.match(/const config=\[([\s\S]*?)\n\];/)[1];
+  assert.deepEqual([...config.matchAll(/id:"([A-Z]+)"/g)].map(m => m[1]), ["NFL", "NBA", "WNBA", "NHL", "MLB"]);
+  // League filter offers the two sections; the archive filter does not.
+  const current = html.match(/<select id="leagueFilter">[\s\S]*?<\/select>/)[0];
+  const archive = html.match(/<select id="history-league">[\s\S]*?<\/select>/)[0];
+  assert.ok(current.includes("<option>NCAA Basketball</option><option>NCAA Football</option>"));
+  assert.ok(!/NCAA/.test(archive));
+});

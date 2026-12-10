@@ -6,6 +6,8 @@ on:
     paths:
       - command-center/search.js
       - command-center/index.html
+      - command-center/ncaa-board.js
+      - tests/test_ncaa_board.cjs
       - project/ncaa_scope.py
       - tests/test_mega_search.cjs
       - .github/workflows/mega-search-safety.yml
@@ -26,7 +28,8 @@ jobs:
       - name: Validate and test city, abbreviation and dropdown search logic
         run: |
           node --check command-center/search.js
-          node --test tests/test_mega_search.cjs
+          node --check command-center/ncaa-board.js
+          node --test tests/test_mega_search.cjs tests/test_ncaa_board.cjs
       - name: Verify Mega Board is wired to tested search helper
         run: |
           python - <<'PY'
