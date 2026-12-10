@@ -13,6 +13,8 @@ from drift_monitor import (
 )
 from render_register import SOURCE
 
+NCAA_MODULE = (ROOT / "command-center" / "ncaa-board.js").read_text(encoding="utf-8")
+
 
 def sample_record(league):
     row = {"id": "123", "slug": "bears-at-bills-2026-reg-11",
@@ -77,8 +79,9 @@ class DriftMonitorTests(unittest.TestCase):
             audit_registry(x)
 
     def test_five_league_end_to_end_drift_detection_with_fake_sources(self):
-        board = "NFL NBA WNBA NHL MLB history-disclosure How to Use This Dashboard leagueFilter statusFilter"
-        paths = {}
+        board = ("NFL NBA WNBA NHL MLB history-disclosure How to Use This Dashboard leagueFilter statusFilter "
+                 "NCAA Basketball NCAA Football ncaa-board.js")
+        paths = {("nfl-gamebook-dashboard", "command-center/ncaa-board.js"): NCAA_MODULE}
         for league, (repo, archive, live, backfill) in REPO.items():
             paths[(repo, archive)] = json.dumps({"games": [sample_record(league)]})
             paths[(repo, live)] = json.dumps({"games": []})
@@ -105,19 +108,27 @@ class DriftMonitorTests(unittest.TestCase):
         self.assertTrue(any("MLB" in x for x in fail["failures"]))
 
     def test_daily_monitor_allows_only_ncaa_basketball_and_football(self):
-        base = "NFL NBA WNBA NHL MLB history-disclosure How to Use This Dashboard leagueFilter statusFilter"
-        def central(board):
+        base = ("NFL NBA WNBA NHL MLB history-disclosure How to Use This Dashboard leagueFilter statusFilter "
+                "NCAA Basketball NCAA Football ncaa-board.js")
+        def central(board, module=None):
             def read(repo, path):
+                if path == "command-center/ncaa-board.js":
+                    return NCAA_MODULE if module is None else module
                 return board if path == "command-center/index.html" else "# existing implementation evidence"
             result = inspect(self.registry, read=read)
             return next(x for x in result["checks"]
                         if x["check"] == "Central Mega Board basic functionality")
-        for allowed in (base, base + " NCAA Basketball NCAA Football"):
-            self.assertEqual(central(allowed)["status"], "pass", allowed)
+        self.assertEqual(central(base)["status"], "pass")
         for sport in ("Hockey", "Volleyball", "Baseball"):
             row = central(base + " NCAA Football NCAA " + sport)
             self.assertEqual(row["status"], "drift_or_inconclusive", sport)
             self.assertIn("NCAA", row["detail"])
+        # Losing a section, or adding another sport to the board code, is drift too.
+        self.assertEqual(central(base.replace("NCAA Football", ""))["status"], "drift_or_inconclusive")
+        self.assertEqual(central(base, NCAA_MODULE.replace('sport: "FCS"', 'sport: "HKY"'))["status"],
+                         "drift_or_inconclusive")
+        self.assertEqual(central(base, NCAA_MODULE + '\n{ sport: "VB", label: "x" }')["status"],
+                         "drift_or_inconclusive")
 
 
 if __name__ == "__main__":

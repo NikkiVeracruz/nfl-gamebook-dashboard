@@ -6,6 +6,7 @@ historical retention, source games, PDFs, or the human decision register.
 """
 import argparse
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -200,15 +201,21 @@ def inspect(data, read=remote_text):
     def central_check():
         board = read("nfl-gamebook-dashboard", "command-center/index.html")
         required = ("NFL", "NBA", "WNBA", "NHL", "MLB", "history-disclosure",
-                    "How to Use This Dashboard", "leagueFilter", "statusFilter")
+                    "How to Use This Dashboard", "leagueFilter", "statusFilter",
+                    "NCAA Basketball", "NCAA Football", "ncaa-board.js")
         absent = [x for x in required if x not in board]
         if absent:
             raise ValueError("Mega Board missing required UI features: " + ", ".join(absent))
         # DEC-006 (2026-12-10) allows NCAA basketball and football only; the shared
         # checker rejects every other NCAA mention (see project/ncaa_scope.py).
         scope = assert_ncaa_scope(board, "Mega Board")
+        # The board code must cover exactly the four approved categories.
+        module = read("nfl-gamebook-dashboard", "command-center/ncaa-board.js")
+        sports = sorted(set(re.findall(r'sport: "([A-Z]+)"', module)))
+        if sports != ["FBS", "FCS", "MBB", "WBB"]:
+            raise ValueError("NCAA board covers unapproved categories: " + ", ".join(sports))
         return ("Five league filters, archive/current separation and help are present; "
-                + scope)
+                + scope + "; the two sections cover men's and women's basketball and FBS/FCS football only")
     record("Central Mega Board basic functionality", central_check)
 
     def review_mode():

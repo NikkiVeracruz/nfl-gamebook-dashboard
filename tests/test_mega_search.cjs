@@ -194,6 +194,7 @@ test("Current search opens every league with a matching displayed game", () => {
     leagueMonitoring: () => ({ active: true }),
     updateAdvancedFilterCount() {},
     updateClocks() {},
+    renderCollege() {},   // the two NCAA sections have their own tests (test_ncaa_board.cjs)
     card: node,
   });
   function opened(query) {

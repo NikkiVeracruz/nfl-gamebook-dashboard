@@ -2,6 +2,8 @@
 
 A unified game and official-report reference board for customer-service agents, combining **NFL, NBA, WNBA, NHL, and MLB** data.
 
+Two extra sections, **NCAA Basketball** (men's and women's) and **NCAA Football** (FBS and FCS), list games with links to ESPN's own pages for each game. They come from the separate [NCAA tracker](https://github.com/NikkiVeracruz/ncaa-stats-link-dashboard), are not official-report checks, and are not counted in the verified/partial/waiting totals (owner decision DEC-006). Code: `command-center/ncaa-board.js`. No other NCAA sport is on the board.
+
 **[Open the Mega Board](https://nikkiveracruz.github.io/nfl-gamebook-dashboard/command-center/)**
 
 ## Project source of truth
