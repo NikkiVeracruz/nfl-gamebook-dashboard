@@ -1,6 +1,6 @@
 {
   "scope": "live implementation drift; no user decisions modified",
-  "checked_at": "2026-12-09T12:50:16.247923+00:00",
+  "checked_at": "2026-12-10T12:47:54.248014+00:00",
   "status": "pass",
   "checks": [
     {
@@ -36,7 +36,7 @@
     {
       "check": "NHL forward-only archive, current feed and backup",
       "status": "pass",
-      "detail": "123 complete retained games; live feed valid; backfill gated; backup present"
+      "detail": "126 complete retained games; live feed valid; backfill gated; backup present"
     },
     {
       "check": "MLB forward-only archive, current feed and backup",
