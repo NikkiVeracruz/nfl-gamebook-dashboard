@@ -16,7 +16,7 @@ One fast, accurate place for customer service agents to find game/team/player re
 
 ## Status overview
 
-**73 tracked items:** 50 implemented · 7 paused · 4 removed · 0 proposed · 0 deferred · 9 not started · 3 open
+**83 tracked items:** 52 implemented · 7 paused · 4 removed · 3 proposed · 1 deferred · 12 not started · 4 open
 
 | State | Meaning |
 |---|---|
@@ -501,6 +501,22 @@ Current-game text searches expand each league with a listed game matching the qu
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [command-center/search.js](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/search.js), [tests/test_mega_search.cjs](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/tests/test_mega_search.cjs)
 
+### GOV-004 — Project handed to the assistant, with GitHub access and its limits
+
+**Decision:** accepted · **Status:** implemented · **Area:** governance
+
+The owner handed day-to-day maintenance of the Mega Board and its companion repositories to the assistant and gave it push access to six repositories: nfl-gamebook-dashboard, nba-gamebook-dashboard, nhl-gamebook-dashboard, mlb-gamebook-dashboard, nfl-gamebook-watcher and ncaa-stats-link-dashboard. Before taking over, the assistant verified the handover package (99 of 99 file checksums matched and all six bundles cloned) and ran the central test suites (40 JavaScript, 159 Python and 12 project tests all passed).
+
+*Notes:* Recorded 2026-12-10 for work done earlier in the same session. Some tool approvals were one-time only; no permanent-access setting was changed. Limits seen from the assistant's connection: it cannot change repository settings or rulesets, read secrets or Pages configuration, or delete branches, and its own shell cannot open ESPN, NCAA.com or Sofascore pages (a read-only GitHub Actions trial is the workaround; see NCAA-RESEARCH-006). Those steps need the owner. Everything else still follows DEVELOPMENT_WORKFLOW.md. The register was not updated during the session as GOV-002 requires; this entry and the other entries dated 2026-12-10 are the catch-up.
+
+### NCAA-RESEARCH-006 — ESPN and alternative-source coverage trial (read-only)
+
+**Decision:** accepted · **Status:** implemented · **Area:** research
+
+Owner-approved read-only trial (2026-12-10: 'I approve a read only trial') of what ESPN's public data and pages offer for upcoming and finished games in each sport. It ran twice on a temporary branch of ncaa-stats-link-dashboard using a separate workflow that only reads and prints; nothing was stored and no existing workflow was changed or unpaused. Findings for games on Dec 6-13: (1) Men's and women's basketball: every finished game sampled had Box Score and Play-by-Play links in ESPN's feed (19 of 19 men's, 27 of 27 women's) with real player lines and hundreds of plays; upcoming games offer a game page (Gamecast), preview and tickets. (2) Football: upcoming games have game pages (Army-Navy on the FBS list; the Celebration Bowl and three FCS playoff games on the FCS list); no finished football games fell in the window. (3) Hockey: ESPN lists the games (40 men's and 6 women's upcoming) but 12 of 12 finished games sampled had no player statistics or play-by-play. (4) Women's volleyball: 10 upcoming matches listed; 3 of 6 finished matches sampled had no match record at all and the rest had no player statistics or plays. (5) Baseball and men's volleyball had no games (off-season). (6) ESPN's website pages returned an empty holding response (HTTP 202) to automated requests, so page contents could not be checked this way.
+
+*Notes:* Filter numbers confirmed: basketball 50, football FBS 80 and FCS 81. ESPN's filter lists show names but not numbers, so hockey, volleyball and baseball filters were not found, and unfiltered lists can undercount (men's basketball on Dec 9: 3 games unfiltered vs 54 filtered). One-week sample only. Runs: https://github.com/NikkiVeracruz/ncaa-stats-link-dashboard/actions/runs/48659990055 and https://github.com/NikkiVeracruz/ncaa-stats-link-dashboard/actions/runs/48660399393 . Reversal: the temporary branch trial/espn-readonly-20261210 still exists because the assistant cannot delete branches; the owner or an admin should delete it. Never merge it. The ncaa-stats-link-dashboard main branch was verified unchanged (fa6a206ec955). The Nov 25 NCAA pause stands; this approval covered the read-only trial only.
+
 
 ## Explicitly declined, removed, or superseded
 
@@ -618,6 +634,14 @@ The user discontinued the soccer pilot and asked to stop work on all other Sofas
 
 *Notes:* The pilot page, calendar importer, sample data, and tests were reverted on the local test branch. The pilot never reached main or the live board. Resume this work only with new user approval.
 
+### IDEA-012 — Branch protection (safety net) on main, plus a one-time overdue-reports test run
+
+**Decision:** declined · **Status:** not started · **Area:** suggestion
+
+The assistant explained that main has no branch protection and suggested a ruleset requiring pull requests and passing checks. The owner asked the assistant to set it up and to schedule a one-time overdue-reports run to test it. The assistant's GitHub connection was refused permission to create the ruleset. The owner then chose to drop both.
+
+*Notes:* Owner decision: 'forget this' (session of 2026-12-10). No ruleset, setting or workflow run was created or changed; the reminder for the test run was deleted. The owner can revisit at any time by asking. The remaining exposure is tracked as RISK-004.
+
 
 ## Paused infrastructure
 
@@ -691,6 +715,14 @@ User approved November 28 tackling monitoring frequency, NBA Cup matchups, archi
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [.github/workflows/project-governance-monitor.yml](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/.github/workflows/project-governance-monitor.yml), [project/drift_monitor.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/drift_monitor.py), [project/test_register.py](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/project/test_register.py)
 
+### NCAA-SRC-007 — Approved link sources for a future NCAA board: ESPN and collegehockeyinc.com
+
+**Decision:** accepted · **Status:** not started · **Area:** research
+
+On 2026-12-10 the owner approved ESPN (men's and women's basketball and football) and collegehockeyinc.com (men's and women's hockey) as destinations for per-game links on a future NCAA board, and said not to implement yet. This is a source choice only, not approval to build or to resume the paused tracker.
+
+*Notes:* Supersedes the owner's earlier stance against alternative box-score destinations only for the sources named here. The Nov 25 pause (NCAA-NAV-003, NCAA-TRACK-005) stands; hockey and volleyball would also widen the approved scope, which needs explicit approval when work starts. Before building: (1) identity-guard fix (NCAA-PLAN-009); (2) hockey needs a table matching ESPN team names to the site's team codes, and women's hockey box-score pages are unverified; (3) test tournament games (March Madness) before relying on them; (4) whether automated reading of collegehockeyinc.com is allowed is unknown (its pages say 'All Rights Reserved', no terms page was found, and its media page welcomes links to the site), so building links by pattern or linking its daily scoreboard is the lighter option; (5) the site shows 'Box' links only on finished games and has no per-game page before play. Evidence: NCAA-RESEARCH-006.
+
 
 ## Suggested features / undecided requests
 
@@ -704,12 +736,50 @@ User asked about changing the GitHub Pages URL to remove their name; no deployme
 
 *Notes:* Treat as an open request for discussion, not a committed implementation.
 
+### NCAA-SRC-008 — NCAA.com match pages as the link source for women's volleyball
+
+**Decision:** not decided · **Status:** proposed · **Area:** research
+
+ESPN gives only set scores for volleyball, so NCAA.com's own match pages (addresses like ncaa.com/game/<number>) were proposed by the assistant. A finished match page and an upcoming match page both exist; on 2026-12-10 the owner opened both and said they show what she needs. The assistant could not read their contents itself because they load after the page opens.
+
+*Notes:* Not yet formally approved as a source. Open: finding each match's NCAA.com number automatically (earlier research found NCAA.com game numbers differ from stats.ncaa.org's, 58 of 58 in one football check); permission for automated reading (NCAA's bracket pages state no commercial use without written permission); timing (the women's season ends Dec 20 and resumes in August; men's volleyball is a spring sport). Sources checked and set aside: ESPN (set scores only), StatBroadcast (feeds are for working media only), school athletics sites (full detail but two copies per match with unpredictable addresses).
+
+### REQ-002 — NCAA board display: rolling three-day window with game-page links that switch to box score or play-by-play
+
+**Decision:** not decided · **Status:** not started · **Area:** request
+
+On 2026-12-10 the owner described the intended behavior for a future NCAA board: list games in a rolling three-day window like the other boards (NBA, WNBA, NHL and MLB show yesterday, today and tomorrow, rotating at 3 AM Eastern), with accurate upcoming matchups; upcoming games link to the game page; when a game starts the link changes to the play-by-play or box score.
+
+*Notes:* A described requirement, not an approval to implement. The assistant's findings: ESPN supports this for basketball and football; hockey has no per-game page before play; volleyball depends on finding NCAA.com match numbers. Neutral-site home/away flips between sources must be handled (show neutral-site games without home/away labels). A busy day is large (Dec 9: 54 men's and 45 women's basketball games). DEC-001 (no NCAA on the Mega Board) is unchanged; this concerns the separate NCAA tracker.
+
+### IDEA-013 — Sofascore match widgets (research only)
+
+**Decision:** not decided · **Status:** proposed · **Area:** suggestion
+
+After the soccer/Sofascore pilot was cancelled (PRJ-044), the owner asked how Sofascore's free widgets work. The assistant explained that a widget is a live window onto Sofascore's page; the board cannot read data back out of it. A one-page widget test was offered; the owner has not approved it.
+
+*Notes:* PRJ-044 stays in force: resume Sofascore work only with new user approval. Sofascore's terms of use could not be opened, so permission is unverified (the owner asked to assume widget use is acceptable for this project). Sofascore's own help says bookmakers should not rely on it to verify bets, and small-league data can be fan-contributed.
+
+### IDEA-014 — Ask the owners of company-licensed data feeds about an approved matchup source
+
+**Decision:** not decided · **Status:** proposed · **Area:** suggestion
+
+The owner asked whether the company's official data providers could supply matchup information for the NCAA board. The assistant's conclusion: not directly usable, because the feeds are licensed and access-controlled and this board is public. The suggested route is to ask the teams that own the feeds. The assistant offered to draft that message; it was not written or sent.
+
+*Notes:* No internal company details are recorded here because this repository is public. Proposed only; the owner has not responded.
+
 
 ## Deferred ideas
 
 Deliberately postponed without claiming that the user rejected them.
 
-No entries.
+### NCAA-PLAN-009 — NCAA restart plan, starting with the identity-guard fix
+
+**Decision:** deferred · **Status:** deferred · **Area:** research
+
+The assistant proposed a four-step plan to restart the NCAA tracker. Step 1 is to stop neutral-site home/away swaps from being fatal and to set a mismatched game aside instead of stopping the run. The tracker's logs showed repeated failures (21 consecutive runs in the logs reviewed) with 'Game identity conflict' errors caused by neutral-site reversals. The owner said she needs time to think about the NCAA plan and that March Madness is the big priority.
+
+*Notes:* On hold by the owner's choice (2026-12-10). No code was changed. The Nov 25 pause stands. Resume only on explicit approval via a reviewed pull request. Related: NCAA-SRC-007, REQ-002.
 
 
 ## Approved research and open follow-ups
@@ -750,6 +820,14 @@ Mega Board help sidebar includes pre-cleanup historical-search wording. Should b
 *Notes:* Help wording corrected in PR59; premerge safety passed and replacement Pages deployment 46183978045 succeeded. Browser rendering not independently tested.
 
 *Implementation evidence:* [command-center/index.html](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/command-center/index.html), [FORWARD_ONLY_MODE.md](https://github.com/NikkiVeracruz/nfl-gamebook-dashboard/blob/main/FORWARD_ONLY_MODE.md)
+
+### RISK-004 — main has no branch protection; safeguards are process-based
+
+**Decision:** acknowledged · **Status:** open · **Area:** known risk
+
+Nothing on GitHub technically blocks a direct push to main or a merge with failing checks. Protection relies on the documented process (DEVELOPMENT_WORKFLOW.md) and on who holds write access.
+
+*Notes:* Acknowledged by the owner when she dropped IDEA-012. Assistant suggestion, not a decision: reconsider if write access is ever shared with other people.
 
 
 ## Repository map
