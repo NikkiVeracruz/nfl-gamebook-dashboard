@@ -5,6 +5,9 @@ History
 - DEC-001 (Nov 22, 2026): the owner removed all NCAA boards from the Mega Board.
 - DEC-006 (Dec 10, 2026): the owner explicitly approved ONE exception: NCAA
   basketball (men's and women's) and NCAA football (FBS and FCS) may be shown.
+- DEC-008 (Dec 10, 2026): the owner asked for men's and women's basketball to be separate
+  sections, like NBA and WNBA, so the wording rule allows "NCAA Men's Basketball" and
+  "NCAA Women's Basketball". It is the same two sports; no new sport was approved.
   NCAA hockey, volleyball, baseball and every other NCAA sport stay excluded
   until the owner says otherwise.
 
@@ -24,7 +27,9 @@ import sys
 from pathlib import Path
 
 # Words a visitor can read on the page. Exact capitalisation.
-ALLOWED_TEXT = ("NCAA Basketball", "NCAA Football")
+# DEC-008 (2026-12-10): men's and women's basketball became separate sections. "NCAA Basketball"
+# is the earlier single-section name and is removed from this list once the page stops using it.
+ALLOWED_TEXT = ("NCAA Basketball", "NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football")
 # Names used by the code and links. These never show on the page as words.
 ALLOWED_CODE = ("ncaa-board.js", "ncaa-stats-link-dashboard", "MegaNcaa")
 
