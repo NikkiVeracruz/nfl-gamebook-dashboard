@@ -1,6 +1,6 @@
 # Mega Board — Project Governance Monitor
 
-**Latest observation:** 2026-12-11T02:03:16.578285+00:00
+**Latest observation:** 2026-12-11T05:42:17.727546+00:00
 
 **Outcome:** PASS
 
@@ -8,17 +8,17 @@ This monitor never changes game data, archive contents, feature approvals, or us
 
 | Check | Result | Detail |
 |---|---|---|
-| Canonical user decisions | pass | 93 tracked decisions/requirements |
+| Canonical user decisions | pass | 95 tracked decisions/requirements |
 | Readable register matches JSON | pass | Generated Markdown matches |
 | Exactly five supported leagues | pass | NFL NBA WNBA NHL MLB |
-| NFL forward-only archive, current feed and backup | pass | 43 complete retained games; live feed valid; backfill gated; backup present |
-| NBA forward-only archive, current feed and backup | pass | 101 complete retained games; live feed valid; backfill gated; backup present |
+| NFL forward-only archive, current feed and backup | pass | 44 complete retained games; live feed valid; backfill gated; backup present |
+| NBA forward-only archive, current feed and backup | pass | 112 complete retained games; live feed valid; backfill gated; backup present |
 | WNBA forward-only archive, current feed and backup | pass | 0 complete retained games; live feed valid; backfill gated; backup present |
-| NHL forward-only archive, current feed and backup | pass | 126 complete retained games; live feed valid; backfill gated; backup present |
+| NHL forward-only archive, current feed and backup | pass | 134 complete retained games; live feed valid; backfill gated; backup present |
 | MLB forward-only archive, current feed and backup | pass | 0 complete retained games; live feed valid; backfill gated; backup present |
 | Central Mega Board basic functionality | pass | Five league filters, archive/current separation and help are present; NCAA limited to the approved basketball, football and hockey wording; the five sections cover men's and women's basketball, FBS/FCS football and men's and women's hockey only |
 | Approvals and auditing workflow modes | pass | Historical restoration disabled, current-game completeness and document checks present |
-| Implementation evidence files still present | pass | 144 cited files checked |
+| Implementation evidence files still present | pass | 157 cited files checked |
 
 **Findings requiring attention:** 0.
 
