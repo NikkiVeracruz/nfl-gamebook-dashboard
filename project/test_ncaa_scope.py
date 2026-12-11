@@ -20,6 +20,17 @@ class NcaaScopeTests(unittest.TestCase):
                 'ncaa-stats-link-dashboard/">tracker</a><script>MegaNcaa.render()</script>')
         self.assertEqual(ncaa_scope_problems(page), [])
 
+    def test_separate_mens_and_womens_basketball_wording_passes(self):
+        page = "<h2>NCAA Men's Basketball</h2><h2>NCAA Women's Basketball</h2><h2>NCAA Football</h2>"
+        self.assertEqual(ncaa_scope_problems(page), [])
+
+    def test_other_sports_are_still_rejected_in_the_new_style(self):
+        for text in ("NCAA Men's Hockey", "NCAA Women's Volleyball", "NCAA Men's Baseball",
+                     "NCAA Women's Soccer", "ncaa men's basketball", "NCAA Mens Basketball",
+                     "NCAA Men's Basketball and NCAA Women's Hockey"):
+            with self.subTest(text=text):
+                self.assertTrue(ncaa_scope_problems(text))
+
     def test_every_other_ncaa_sport_is_rejected(self):
         for sport in ("Hockey", "Volleyball", "Baseball", "Softball", "Soccer", "Lacrosse"):
             with self.subTest(sport=sport):
@@ -62,6 +73,9 @@ class NcaaScopeTests(unittest.TestCase):
         # The Dec 10 decision is a separate, narrow exception.
         new = rows["DEC-006"]
         self.assertEqual(new["decision"], "accepted")
+        # Dec 10, later: the owner asked for men's and women's basketball as separate sections.
+        self.assertEqual(rows["DEC-008"]["decision"], "accepted")
+        self.assertRegex(rows["DEC-008"]["summary"], r"(?i)own sections")
         self.assertRegex(new["summary"], r"(?i)basketball")
         self.assertRegex(new["summary"], r"(?i)football")
         self.assertRegex(new["notes"], r"(?i)hockey")
