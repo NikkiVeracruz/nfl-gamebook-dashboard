@@ -49,7 +49,7 @@ const modelOf = (...current) => {
   const feed = feedOf(...current), read = MegaNcaa.readGames(feed);
   return { feed, games: read.games, skipped: read.skipped, error: false, loaded: true };
 };
-const ctxOf = over => ({ league: "all", query: "", status: "all", team: "all", competition: "all", date: "all", timeZone: "America/New_York", view: "sections", openSet: new Set(), matchesDate: (g, choice) => matchesDate(g, choice, "", "", new Date("2026-12-10T18:00:00Z")), ...over });
+const ctxOf = over => ({ league: "all", query: "", status: "all", team: "all", competition: "all", date: "all", timeZone: "America/New_York", view: "sections", now: Date.parse("2026-12-10T23:40:00Z"), openSet: new Set(), matchesDate: (g, choice) => matchesDate(g, choice, "", "", new Date("2026-12-10T18:00:00Z")), ...over });
 
 // ---- the feed ----
 test("an invalid list is rejected, a real one is accepted", () => {
@@ -126,24 +126,25 @@ test("ESPN links: only ESPN's own https page for exactly this game and sport", (
   for (const [href, page] of refused) assert.equal(ok(href, page), null, String(href));
 });
 
-test("one ESPN link per game: the game page, the box score only when there is no game page", () => {
+test("one link per game: the game page, the box score only when there is no game page, never named ESPN", () => {
   const labels = g => modelOf(g).games[0].links.map(l => l.label);
-  assert.deepEqual(labels(game()), ["ESPN game page"]);
-  assert.deepEqual(labels(finalGame()), ["ESPN game page"], "box score and play-by-play are not linked when there is a game page");
-  assert.deepEqual(labels(liveGame()), ["ESPN live game page"]);
+  assert.deepEqual(labels(game()), ["Game page"]);
+  assert.deepEqual(labels(finalGame()), ["Game page"], "box score and play-by-play are not linked when there is a game page");
+  assert.deepEqual(labels(liveGame()), ["Live game page"]);
   const noGame = finalGame(); delete noGame.espn_links.game_page;
-  assert.deepEqual(labels(noGame), ["ESPN box score"], "no game page: the box score, never the play-by-play");
+  assert.deepEqual(labels(noGame), ["Box score"], "no game page: the box score, never the play-by-play");
   const liveNoGame = liveGame(); delete liveNoGame.espn_links.game_page;
-  assert.deepEqual(labels(liveNoGame), ["ESPN box score"]);
+  assert.deepEqual(labels(liveNoGame), ["Box score"]);
   const onlyPlays = finalGame(); delete onlyPlays.espn_links.game_page; delete onlyPlays.espn_links.box_score;
   assert.deepEqual(labels(onlyPlays), [], "play-by-play alone is never linked");
   const notStarted = game(); notStarted.espn_links = { box_score: finalGame().espn_links.box_score };
   assert.deepEqual(labels(notStarted), [], "no box score link for a game that has not started");
   const badGamePage = finalGame({ espn_links: { ...finalGame().espn_links, game_page: "https://evil.example/x" } });
-  assert.deepEqual(labels(badGamePage), ["ESPN box score"], "an unsafe game page is dropped, the checked box score is used");
+  assert.deepEqual(labels(badGamePage), ["Box score"], "an unsafe game page is dropped, the checked box score is used");
   assert.deepEqual(labels(game({ espn_links: { game_page: "https://evil.example/x" } })), []);
   assert.deepEqual(labels(game({ espn_game_id: "abc" })), []);
   for (const g of [game(), finalGame(), liveGame()]) assert.equal(modelOf(g).games[0].links.length, 1);
+  for (const g of [game(), finalGame(), liveGame()]) assert.ok(modelOf(g).games[0].links.every(l => !/espn/i.test(l.label)), "the label does not name the source");
 });
 
 test("football links must be football pages and basketball links must match the sport", () => {
@@ -305,9 +306,135 @@ test("a card shows teams, date, score only once play has started, and links", ()
   assert.ok(sched.includes("UMass Lowell River Hawks @ Sacred Heart Pioneers") && sched.includes("Neutral site"));
   assert.ok(!/\d+ — /.test(sched), "no score before the game starts");
   assert.ok(fin.includes("UMass Lowell River Hawks 63 — Sacred Heart Pioneers 62"));
-  assert.ok(sched.includes("ESPN game page") && fin.includes("ESPN game page"));
+  assert.ok(sched.includes("Game page") && fin.includes("Game page") && !/espn/i.test(sched + fin));
   assert.ok(!fin.includes("box score") && !fin.includes("play-by-play"), "no box score or play-by-play link next to a game page");
-  assert.ok(text.every(t => t.includes("not an official league report")));
+  assert.ok(text.every(t => /not an official league report/i.test(t)));
+});
+
+// ---- no source name in the visible text ----
+test("nothing drawn in the three sections names ESPN", () => {
+  const noLink = game({ key: "n", espn_game_id: "401900090", espn_links: {} });
+  const model = modelOf(game(), finalGame({ key: "f", espn_game_id: "401900091" }), liveGame({ key: "l", espn_game_id: "401900092" }), noLink,
+    game({ sports: ["WBB"], key: "w", espn_game_id: "401900093" }), game({ sports: ["FBS"], key: "b", espn_game_id: "401900094" }), game({ sports: ["FCS"], key: "c", espn_game_id: "401900095" }));
+  for (const view of ["sections", "combined"]) {
+    const { sections, combined } = fresh();
+    MegaNcaa.render(sections, combined, ctxOf({ view, league: "all" }), model, doc);
+    const drawn = (view === "sections" ? sections : combined).textContent;
+    assert.ok(drawn.length > 100);
+    assert.ok(!/espn/i.test(drawn), view + ": " + (drawn.match(/.{0,30}espn.{0,30}/i) || [""])[0]);
+  }
+  const errored = { ...modelOf(game()), error: true };
+  const { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf(), errored, doc);
+  assert.ok(!/espn/i.test(sections.textContent));
+  const empty = fresh();
+  MegaNcaa.render(empty.sections, empty.combined, ctxOf(), { ...modelOf(), loaded: false }, doc);
+  assert.ok(!/espn/i.test(empty.sections.textContent));
+  assert.ok(modelOf(noLink).games[0].links.length === 0);
+});
+
+// ---- section status tags (same wording as the league sections) ----
+const tag = (model, now, id = "NCAA Men's Basketball") =>
+  MegaNcaa.buildView(model, ctxOf({ now: Date.parse(now) })).sections.find(s => s.id === id).status;
+const at = (iso, ...games) => ({ ...modelOf(...games), feed: { ...feedOf(...games), updated_at: iso } });
+
+test("status tag: live or scheduled games mean MONITORING, as on the league sections", () => {
+  const now = "2026-12-10T23:40:00Z";
+  const fresh10 = (...g) => at("2026-12-10T23:30:00Z", ...g);
+  assert.deepEqual(tag(fresh10(liveGame()), now), { label: "MONITORING", style: "active", note: "" });
+  assert.equal(tag(fresh10(game()), now).label, "MONITORING");
+  assert.equal(tag(fresh10(finalGame(), game({ key: "s", espn_game_id: "401900101" })), now).label, "MONITORING", "one scheduled game is enough");
+});
+
+test("status tag: only finished games during the season is PAUSED · NO GAMES, and a quiet month is OFFSEASON", () => {
+  const paused = tag(at("2026-12-10T23:30:00Z", finalGame()), "2026-12-10T23:40:00Z");
+  assert.equal(paused.label, "PAUSED · NO GAMES");
+  assert.equal(paused.style, "offseason");
+  assert.match(paused.note, /No games in this section are live or scheduled right now/);
+  assert.equal(tag(at("2026-12-10T23:30:00Z"), "2026-12-10T23:40:00Z").label, "PAUSED · NO GAMES", "an empty list during the season");
+  const off = tag(at("2026-07-15T12:00:00Z"), "2026-07-15T12:10:00Z");
+  assert.deepEqual([off.label, off.style], ["OFFSEASON", "offseason"]);
+  assert.match(off.note, /in its offseason/);
+  // a live game is never called offseason, whatever the month
+  assert.equal(tag(at("2026-07-15T12:00:00Z", liveGame()), "2026-07-15T12:10:00Z").label, "MONITORING");
+});
+
+test("status tag: each section uses its own season (basketball Nov-Apr, football Aug-Jan, Eastern time)", () => {
+  const seasons = Object.fromEntries(MegaNcaa.SECTIONS.map(s => [s.id, s.months]));
+  assert.deepEqual(seasons, { "NCAA Men's Basketball": [11, 12, 1, 2, 3, 4], "NCAA Women's Basketball": [11, 12, 1, 2, 3, 4], "NCAA Football": [8, 9, 10, 11, 12, 1] });
+  const labels = iso => {
+    const model = at(new Date(Date.parse(iso) - 600000).toISOString());
+    return MegaNcaa.SECTIONS.map(s => tag(model, iso, s.id).label);
+  };
+  assert.deepEqual(labels("2026-04-10T16:00:00Z"), ["PAUSED · NO GAMES", "PAUSED · NO GAMES", "OFFSEASON"]);
+  assert.deepEqual(labels("2026-05-10T16:00:00Z"), ["OFFSEASON", "OFFSEASON", "OFFSEASON"]);
+  assert.deepEqual(labels("2027-01-15T16:00:00Z"), ["PAUSED · NO GAMES", "PAUSED · NO GAMES", "PAUSED · NO GAMES"]);
+  assert.deepEqual(labels("2027-02-15T16:00:00Z"), ["PAUSED · NO GAMES", "PAUSED · NO GAMES", "OFFSEASON"]);
+  assert.deepEqual(labels("2026-10-15T16:00:00Z"), ["OFFSEASON", "OFFSEASON", "PAUSED · NO GAMES"]);
+  // July 31 at 10 PM Eastern is still July (football not yet in season); 1 AM Eastern on Aug 1 is August
+  assert.equal(labels("2026-08-01T02:00:00Z")[2], "OFFSEASON");
+  assert.equal(labels("2026-08-01T05:00:00Z")[2], "PAUSED · NO GAMES");
+});
+
+test("status tag: each section is judged on its own games", () => {
+  const model = at("2026-12-10T23:30:00Z", liveGame(), finalGame({ sports: ["WBB"], key: "w", espn_game_id: "401900102" }));
+  const view = MegaNcaa.buildView(model, ctxOf());
+  assert.deepEqual(view.sections.map(s => s.status.label), ["MONITORING", "PAUSED · NO GAMES", "PAUSED · NO GAMES"]);
+});
+
+test("status tag: a failed refresh is FEED UNAVAILABLE; loading or an old list is MONITORING STATUS UNKNOWN", () => {
+  const good = at("2026-12-10T23:30:00Z", liveGame());
+  assert.deepEqual(tag({ ...good, error: true }, "2026-12-10T23:40:00Z"), { label: "FEED UNAVAILABLE", style: "error", note: "" });
+  assert.equal(tag({ feed: null, games: [], skipped: 0, error: true, loaded: false }, "2026-12-10T23:40:00Z").label, "FEED UNAVAILABLE");
+  assert.deepEqual(tag({ feed: null, games: [], skipped: 0, error: false, loaded: false }, "2026-12-10T23:40:00Z"), { label: "MONITORING STATUS UNKNOWN", style: "", note: "" });
+  // two hours is the limit; the tracker normally refreshes about every five minutes
+  assert.equal(tag(good, "2026-12-11T01:29:00Z").label, "MONITORING", "1h59m old is still current");
+  const old = tag(good, "2026-12-11T01:31:00Z");
+  assert.deepEqual([old.label, old.style], ["MONITORING STATUS UNKNOWN", ""]);
+  assert.match(old.note, /may be out of date/);
+  assert.equal(tag(at("2026-07-15T12:00:00Z"), "2026-07-15T15:00:00Z").label, "MONITORING STATUS UNKNOWN", "an old list is not called offseason or paused either");
+});
+
+test("status tag: only the five league wordings are used, none of the report-based ones", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../command-center/index.html"), "utf8");
+  const leagueWords = html.match(/function leagueMonitoring[\s\S]*?\n}/)[0];
+  const used = new Set();
+  const now = "2026-12-10T23:40:00Z";
+  for (const m of [at("2026-12-10T23:30:00Z", liveGame()), at("2026-12-10T23:30:00Z", finalGame()), at("2026-07-15T12:00:00Z"),
+    { ...at("2026-12-10T23:30:00Z"), error: true }, { feed: null, games: [], skipped: 0, error: false, loaded: false }]) {
+    for (const s of MegaNcaa.buildView(m, ctxOf({ now: Date.parse(m.feed ? m.feed.updated_at : now) + 600000 })).sections) used.add(s.status.label);
+  }
+  assert.deepEqual([...used].sort(), ["FEED UNAVAILABLE", "MONITORING", "MONITORING STATUS UNKNOWN", "OFFSEASON", "PAUSED · NO GAMES"]);
+  for (const label of used) assert.ok(leagueWords.includes(label), label + " is worded the same as on the league sections");
+  assert.ok(![...used].some(l => /REPORT|RECOVERY/.test(l)));
+});
+
+test("status tag: drawn next to the section name, with its explanation, and the ESPN tag is gone", () => {
+  const draw = (model, over) => {
+    const { sections, combined } = fresh();
+    MegaNcaa.render(sections, combined, ctxOf(over), model, doc);
+    return byClass(sections, "league");
+  };
+  const live = draw(at("2026-12-10T23:30:00Z", liveGame()), {});
+  const livePill = byTag(live[0], "summary")[0].all(n => classes(n).includes("pill"))[0];
+  assert.deepEqual([livePill.className.trim(), livePill.textContent], ["pill active", "MONITORING"]);
+  assert.ok(live.every(d => !/ESPN/i.test(byTag(d, "summary")[0].textContent)));
+  const quiet = draw(at("2026-12-10T23:30:00Z", finalGame()), {});
+  assert.match(quiet[0].textContent, /PAUSED · NO GAMES/);
+  assert.match(quiet[0].textContent, /No games in this section are live or scheduled right now/);
+  const off = draw(at("2026-07-15T12:00:00Z"), { now: Date.parse("2026-07-15T12:10:00Z") });
+  assert.ok(off.every(d => /OFFSEASON/.test(d.textContent) && /in its offseason/.test(d.textContent)));
+  const failed = draw({ ...at("2026-12-10T23:30:00Z", liveGame()), error: true }, {});
+  assert.match(failed[0].textContent, /FEED UNAVAILABLE/);
+  assert.match(failed[0].textContent, /This feed could not be refreshed/);
+  assert.ok(!/in its offseason|live or scheduled right now/.test(failed[0].textContent), "only the warning explains a failed refresh");
+  const err = byTag(failed[0], "summary")[0].all(n => classes(n).includes("pill"))[0];
+  assert.equal(err.className.trim(), "pill error");
+  const loading = draw({ feed: null, games: [], skipped: 0, error: false, loaded: false }, {});
+  assert.match(loading[0].textContent, /MONITORING STATUS UNKNOWN/);
+  assert.match(loading[0].textContent, /Loading the game list/);
+  const stale = draw(at("2026-12-10T20:00:00Z", liveGame()), {});
+  assert.match(stale[0].textContent, /may be out of date/);
 });
 
 test("start time follows the selected time zone", () => {
@@ -427,4 +554,12 @@ test("the page loads the board defensively and leaves the five league boards alo
   assert.ok(current.includes("<option>NCAA Men's Basketball</option><option>NCAA Women's Basketball</option><option>NCAA Football</option>"));
   assert.ok(!current.includes("<option>NCAA Basketball</option>"), "no single basketball section any more");
   assert.ok(!/NCAA/.test(archive));
+});
+
+test("the NCAA help text does not name ESPN and explains the status tags", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../command-center/index.html"), "utf8");
+  const help = html.match(/<details><summary>NCAA Men's Basketball[\s\S]*?<\/details>/)[0];
+  assert.ok(!/espn/i.test(help));
+  for (const word of ["MONITORING", "OFFSEASON", "PAUSED", "FEED UNAVAILABLE", "MONITORING STATUS UNKNOWN"]) assert.ok(help.includes(word), word);
+  assert.ok(/not official league reports/.test(help));
 });

@@ -20,16 +20,18 @@ const MegaNcaa = (() => {
   const RAW_FEED = "https://raw.githubusercontent.com/NikkiVeracruz/ncaa-stats-link-dashboard/ncaa-data/feed.json";
   const ESPN_HOSTS = new Set(["www.espn.com", "espn.com"]);
   const AUTO_OPEN_AT_MOST = 20;
+  // The tracker refreshes about every five minutes. A list older than this is shown as out of date.
+  const STALE_AFTER_MS = 2 * 60 * 60 * 1000;
 
   // The ONLY categories this board will ever show.
   const SECTIONS = [
-    { id: "NCAA Men's Basketball", groups: [
+    { id: "NCAA Men's Basketball", months: [11, 12, 1, 2, 3, 4], groups: [
       { sport: "MBB", label: "Men's basketball", espn: "mens-college-basketball" },
     ] },
-    { id: "NCAA Women's Basketball", groups: [
+    { id: "NCAA Women's Basketball", months: [11, 12, 1, 2, 3, 4], groups: [
       { sport: "WBB", label: "Women's basketball", espn: "womens-college-basketball" },
     ] },
-    { id: "NCAA Football", groups: [
+    { id: "NCAA Football", months: [8, 9, 10, 11, 12, 1], groups: [
       { sport: "FBS", label: "FBS", espn: "college-football" },
       { sport: "FCS", label: "FCS", espn: "college-football" },
     ] },
@@ -96,9 +98,9 @@ const MegaNcaa = (() => {
     if (!/^\d{1,12}$/.test(id)) return [];
     const given = raw.espn_links && typeof raw.espn_links === "object" ? raw.espn_links : {};
     const game = safeEspnUrl(given.game_page, info.espn, "game", id);
-    if (game) return [{ label: gameState === "in" ? "ESPN live game page" : "ESPN game page", url: game }];
+    if (game) return [{ label: gameState === "in" ? "Live game page" : "Game page", url: game }];
     const box = safeEspnUrl(given.box_score, info.espn, "boxscore", id);
-    if (box && gameState !== "pre") return [{ label: "ESPN box score", url: box }];
+    if (box && gameState !== "pre") return [{ label: "Box score", url: box }];
     return [];
   }
 
@@ -189,15 +191,56 @@ const MegaNcaa = (() => {
       a.away.localeCompare(b.away));
   }
 
+  /* The tag next to each section name, in the same words the league sections use.
+     It is worked out only from what the tracker's list shows:
+       FEED UNAVAILABLE           the list could not be refreshed
+       MONITORING STATUS UNKNOWN  still loading, or the list has not been updated for a long time
+       MONITORING                 games in this section are live or scheduled
+       OFFSEASON                  nothing live or scheduled, and not in this sport's months
+       PAUSED \u00b7 NO GAMES        nothing live or scheduled, during the season
+     These sections do not check official reports, so the report-based tags
+     (WAITING FOR REPORTS, DAILY RECOVERY) never apply. */
+  function monthET(nowMs) {
+    try {
+      return Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "numeric" })
+        .format(new Date(nowMs)));
+    } catch { return new Date(nowMs).getUTCMonth() + 1; }
+  }
+  function nowOf(ctx) {
+    const given = ctx && ctx.now;
+    const ms = given instanceof Date ? given.getTime() : given;
+    return Number.isFinite(ms) ? ms : Date.now();
+  }
+  function sectionStatus(section, games, model, nowMs) {
+    if (model.error) return { label: "FEED UNAVAILABLE", style: "error", note: "" };
+    if (!model.loaded) return { label: "MONITORING STATUS UNKNOWN", style: "", note: "" };
+    const updated = Date.parse(model.feed && model.feed.updated_at);
+    if (!Number.isFinite(updated) || nowMs - updated > STALE_AFTER_MS) {
+      return { label: "MONITORING STATUS UNKNOWN", style: "",
+        note: "The game list has not been updated recently, so these games may be out of date." };
+    }
+    if (games.some(game => game.state === "in" || game.state === "pre")) {
+      return { label: "MONITORING", style: "active", note: "" };
+    }
+    if (!section.months.includes(monthET(nowMs))) {
+      return { label: "OFFSEASON", style: "offseason",
+        note: "This section is in its offseason. Games are listed again when they are scheduled." };
+    }
+    return { label: "PAUSED \u00b7 NO GAMES", style: "offseason",
+      note: "No games in this section are live or scheduled right now. The list updates when games are added." };
+  }
+
   /* Everything the page needs to draw, as plain data (no DOM). */
   function buildView(model, ctx) {
     const league = ctx.league || "all";
+    const nowMs = nowOf(ctx);
     const sections = [];
     for (const section of SECTIONS) {
       const mine = model.games.filter(game => game.sectionId === section.id);
       const shown = selectGames(mine, ctx);
       sections.push({
         id: section.id,
+        status: sectionStatus(section, mine, model, nowMs),
         visible: league === "all" || league === section.id,
         total: mine.length,
         shown: shown.length,
@@ -253,9 +296,9 @@ const MegaNcaa = (() => {
     if (game.awayScore != null && game.homeScore != null) {
       status.append(make(doc, "p", "status", game.away + " " + game.awayScore + " \u2014 " + game.home + " " + game.homeScore));
     }
-    links.append(make(doc, "p", "muted", "ESPN page, not an official league report"));
+    links.append(make(doc, "p", "muted", "Not an official league report"));
     for (const link of game.links) links.append(anchor(doc, link.label, link.url));
-    if (!game.links.length) links.append(make(doc, "p", "muted", "No ESPN link available yet"));
+    if (!game.links.length) links.append(make(doc, "p", "muted", "No game link available yet"));
     c.append(match, status, links);
     return c;
   }
@@ -275,16 +318,17 @@ const MegaNcaa = (() => {
       });
     }
     const summary = make(doc, "summary");
-    summary.append(make(doc, "span", "league-title", view.id), make(doc, "span", "pill", "ESPN LINKS"),
+    summary.append(make(doc, "span", "league-title", view.id), make(doc, "span", "pill " + view.status.style, view.status.label),
       make(doc, "span", "muted", view.total + " games"));
     details.append(summary);
     const content = make(doc, "div", "league-content");
     content.append(make(doc, "p", "muted",
-      "Game list with a link to ESPN's page for each game. These sections do not check official reports and are not counted in the totals above."));
+      "Game list with a link to each game's page. These sections do not check official reports and are not counted in the totals above."));
     if (model.feed && model.feed.updated_at) {
       content.append(make(doc, "p", "muted", "Last feed update: " + new Date(model.feed.updated_at).toLocaleString()));
     }
     if (model.error) content.append(make(doc, "p", "warning", warningText));
+    else if (view.status.note) content.append(make(doc, "p", "muted", view.status.note));
     if (model.skipped > 0) {
       content.append(make(doc, "p", "muted", model.skipped + (model.skipped === 1 ? " game was" : " games were") +
         " left out because the record was incomplete."));
@@ -357,7 +401,7 @@ const MegaNcaa = (() => {
 
   return {
     SECTIONS, TRACKER_PAGE, state, validateFeed, readGames, safeEspnUrl, espnLinks,
-    matchesQuery, selectGames, buildView, render, fetchFeed, filtersActive,
+    matchesQuery, selectGames, buildView, render, fetchFeed, filtersActive, sectionStatus,
   };
 })();
 
