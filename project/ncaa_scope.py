@@ -27,9 +27,9 @@ import sys
 from pathlib import Path
 
 # Words a visitor can read on the page. Exact capitalisation.
-# DEC-008 (2026-12-10): men's and women's basketball became separate sections. "NCAA Basketball"
-# is the earlier single-section name and is removed from this list once the page stops using it.
-ALLOWED_TEXT = ("NCAA Basketball", "NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football")
+# DEC-008 (2026-12-10): men's and women's basketball are separate sections, so the earlier single
+# name "NCAA Basketball" is no longer allowed.
+ALLOWED_TEXT = ("NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football")
 # Names used by the code and links. These never show on the page as words.
 ALLOWED_CODE = ("ncaa-board.js", "ncaa-stats-link-dashboard", "MegaNcaa")
 

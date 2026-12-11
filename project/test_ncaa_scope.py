@@ -15,10 +15,13 @@ class NcaaScopeTests(unittest.TestCase):
         self.assertEqual(ncaa_scope_problems("<h2>NFL</h2><h2>MLB</h2>"), [])
 
     def test_approved_wording_and_code_names_pass(self):
-        page = ('<script src="./ncaa-board.js"></script><h2>NCAA Basketball</h2>'
+        page = ('<script src="./ncaa-board.js"></script><h2>NCAA Men\'s Basketball</h2>'
                 '<h2>NCAA Football</h2><a href="https://nikkiveracruz.github.io/'
                 'ncaa-stats-link-dashboard/">tracker</a><script>MegaNcaa.render()</script>')
         self.assertEqual(ncaa_scope_problems(page), [])
+
+    def test_the_old_single_basketball_name_is_no_longer_allowed(self):
+        self.assertTrue(ncaa_scope_problems("<h2>NCAA Basketball</h2>"))
 
     def test_separate_mens_and_womens_basketball_wording_passes(self):
         page = "<h2>NCAA Men's Basketball</h2><h2>NCAA Women's Basketball</h2><h2>NCAA Football</h2>"
