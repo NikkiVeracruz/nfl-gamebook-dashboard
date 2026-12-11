@@ -24,7 +24,7 @@ jobs:
       - name: Install league monitor dependencies
         run: python -m pip install -r requirements.txt
       - name: Ensure production monitor code compiles
-        run: python -m py_compile archive.py forward_only.py monitor.py nfl_pending.py nfl_calendar.py
+        run: python -m py_compile archive.py forward_only.py monitor.py nfl_pending.py nfl_calendar.py fast_lane.py
       - name: Test bounded NFL watchdog retries
         run: python -m unittest discover -s tests -p 'test_nfl_watchdog_retry.py' -v
       - name: NFL discovery, pending rollover and watchdog regression
@@ -38,6 +38,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_document_level_verification.py' -v
           python -m unittest discover -s tests -p 'test_missing_game_audit.py' -v
           PYTHONPATH=tests:. python -m unittest discover -s tests -p 'test_nfl_adaptive_health.py' -v
+      - name: Game-night fast lane safety tests
+        run: python -m unittest discover -s tests -p 'test_fast_lane.py' -v
       - name: Read-only live Rams gamebook proof
         if: github.head_ref == 'fix/nfl-report-discovery-rollover'
         run: python tests/live_rams_gamebook.py
