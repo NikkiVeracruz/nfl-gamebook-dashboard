@@ -260,7 +260,7 @@ class NflAdapter:
 REGISTRY = {
     "NFL": (Plan("NFL", "gamebooks.json", "archive.json",
                  opens=timedelta(hours=2), closes=timedelta(hours=6),
-                 interval=120, budget=40 * 60, grace=60), NflAdapter()),
+                 interval=120, budget=20 * 60, grace=60), NflAdapter()),
 }
 
 if __name__ == "__main__":

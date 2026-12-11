@@ -35,7 +35,7 @@ The NFL, NBA and NHL windows come from the measurements above. **MLB and WNBA ar
 
 - **Read-only:** it never writes the feed, archive or state files.
 - **Fail-open:** any error means "stop waiting and run the normal monitor".
-- **Bounded:** one wait lasts at most 40 minutes (30 for MLB); follow-ups are only requested while a game is inside its window and only after the previous report was confirmed on the board.
+- **Bounded:** one wait lasts at most 20 minutes (15 for MLB), so during a game window the normal monitor still runs at least about every 25 minutes (the real gap before was a median of 66). Follow-ups are only requested while a game is inside its window and only after the previous report was confirmed on the board.
 - **Polite to the sources:** one light status request per check, plus a request only for a report that is actually due. Reports already found are never asked for again.
 
 ## Limits
