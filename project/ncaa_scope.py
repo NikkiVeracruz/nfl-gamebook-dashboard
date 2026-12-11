@@ -8,17 +8,19 @@ History
 - DEC-008 (Dec 10, 2026): the owner asked for men's and women's basketball to be separate
   sections, like NBA and WNBA, so the wording rule allows "NCAA Men's Basketball" and
   "NCAA Women's Basketball". It is the same two sports; no new sport was approved.
-  NCAA hockey, volleyball, baseball and every other NCAA sport stay excluded
+- DEC-010 (Dec 10, 2026): the owner asked to start implementing NCAA hockey. Men's and women's
+  hockey are separate sections, like basketball, so the wording rule also allows
+  "NCAA Men's Hockey" and "NCAA Women's Hockey". The bare words "NCAA Hockey" stay rejected.
+  NCAA volleyball, baseball and every other NCAA sport stay excluded
   until the owner says otherwise.
 
 Three automatic checks use this file (the pre-merge safety workflow, the
 search-safety workflow and the daily drift monitor), so they cannot disagree.
 
 What this check can and cannot do: it stops the page from naming any NCAA sport
-other than the two approved ones, in any capitalisation. It cannot judge
-meaning. The board code itself also only accepts the four approved feed
-categories (men's basketball, women's basketball, FBS, FCS), and that is covered
-by its own tests.
+other than the approved ones (basketball, football and hockey), in any
+capitalisation. It cannot judge meaning. The board code itself also only accepts
+the approved feed categories, and that is covered by its own tests.
 
 Usage: python project/ncaa_scope.py command-center/index.html
 """
@@ -29,7 +31,9 @@ from pathlib import Path
 # Words a visitor can read on the page. Exact capitalisation.
 # DEC-008 (2026-12-10): men's and women's basketball are separate sections, so the earlier single
 # name "NCAA Basketball" is no longer allowed.
-ALLOWED_TEXT = ("NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football")
+# DEC-010 (2026-12-10): men's and women's hockey are added, as separate sections.
+ALLOWED_TEXT = ("NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football",
+                "NCAA Men's Hockey", "NCAA Women's Hockey")
 # Names used by the code and links. These never show on the page as words.
 ALLOWED_CODE = ("ncaa-board.js", "ncaa-stats-link-dashboard", "MegaNcaa")
 
@@ -43,7 +47,7 @@ def ncaa_scope_problems(text):
     for found in re.finditer(r"ncaa", remainder, re.IGNORECASE):
         start = max(0, found.start() - 25)
         snippet = " ".join(remainder[start:found.end() + 25].split())
-        problems.append("NCAA mentioned outside the approved basketball and football "
+        problems.append("NCAA mentioned outside the approved basketball, football and hockey "
                         "wording: ..." + snippet + "...")
     return problems
 
@@ -52,7 +56,7 @@ def assert_ncaa_scope(text, name="page"):
     problems = ncaa_scope_problems(text)
     if problems:
         raise ValueError(name + ": " + "; ".join(problems[:3]))
-    return "NCAA limited to the approved basketball and football wording"
+    return "NCAA limited to the approved basketball, football and hockey wording"
 
 
 def main(argv):

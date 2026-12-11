@@ -81,13 +81,13 @@ test("Mega Board integrates the status model, counts, filters and existing clock
     "const info=statusFor(g,l);const matchesStatus",
     'setInterval(updateClocks,15000);setInterval(refresh,300000)'
   ]) assert.ok(html.includes(text),"Missing report status integration: "+text);
-  // DEC-006 and DEC-008: NCAA may appear only as "NCAA Men's Basketball", "NCAA Women's Basketball" and "NCAA Football". The allowed
+  // DEC-006, DEC-008 and DEC-010: NCAA may appear only as "NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football", "NCAA Men's Hockey" and "NCAA Women's Hockey". The allowed
   // wording is read from project/ncaa_scope.py so every automatic check uses one rule.
   const scope=fs.readFileSync(path.join(__dirname,"../project/ncaa_scope.py"),"utf8");
   const allowed=[...scope.matchAll(/^ALLOWED_(?:TEXT|CODE) = \(([^)]*)\)/gm)].flatMap(m=>[...m[1].matchAll(/"([^"]+)"/g)].map(x=>x[1]));
-  assert.ok(allowed.includes("NCAA Men's Basketball")&&allowed.includes("NCAA Women's Basketball")&&allowed.includes("NCAA Football"),"Approved NCAA wording not found");
+  assert.ok(allowed.includes("NCAA Men's Basketball")&&allowed.includes("NCAA Women's Basketball")&&allowed.includes("NCAA Football")&&allowed.includes("NCAA Men's Hockey")&&allowed.includes("NCAA Women's Hockey"),"Approved NCAA wording not found");
   let rest=html;for(const token of allowed)rest=rest.split(token).join(" ");
-  assert.ok(!/ncaa/i.test(rest),"NCAA may appear only as NCAA Men's Basketball, NCAA Women's Basketball or NCAA Football");
+  assert.ok(!/ncaa/i.test(rest),"NCAA may appear only as NCAA Men's Basketball, NCAA Women's Basketball, NCAA Football, NCAA Men's Hockey or NCAA Women's Hockey");
 });
 
 test("NFL: official extensionless Packers gamebook requires identity proof",()=>{
