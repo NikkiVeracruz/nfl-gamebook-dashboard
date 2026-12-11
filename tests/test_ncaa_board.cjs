@@ -575,20 +575,20 @@ test("hockey: the feed's hockey games are read into their own sections, and noth
   assert.ok(view.sections.slice(3).every(s => s.groups.length === 1), "no nested heading in a hockey section");
 });
 
-test("hockey: with no link from the source the card and intro say so plainly, other sections are unchanged", () => {
+test("hockey: with no link yet the card and intro say so plainly, other sections are unchanged", () => {
   const model = modelOf(hockey(), womensHockey(), game());
   const { sections, combined } = fresh();
   MegaNcaa.render(sections, combined, ctxOf(), model, doc);
   const drawn = byClass(sections, "league");
   for (const i of [3, 4]) {
-    assert.match(drawn[i].textContent, /Hockey games usually have no game link, because the source does not give one/);
-    assert.match(drawn[i].textContent, /No game link available(?! yet)/);
-    assert.ok(!/ yet/.test(byClass(drawn[i], "game")[0].textContent));
+    assert.match(drawn[i].textContent, /A finished game links to its box score on collegehockeyinc\.com once that site has posted it\. Before then there is no link\./);
+    assert.match(drawn[i].textContent, /Box score link appears after the game, if one is posted/);
+    assert.ok(!/No game link/.test(byClass(drawn[i], "game")[0].textContent));
     assert.equal(byTag(drawn[i], "a").length, 0);
     assert.ok(!/Game list with a link to each game's page/.test(drawn[i].textContent));
   }
   assert.match(drawn[0].textContent, /Game list with a link to each game's page/);
-  assert.ok(!/Hockey games usually/.test(drawn[0].textContent));
+  assert.ok(!/collegehockeyinc/.test(drawn[0].textContent));
   const noLinkBasketball = fresh();
   MegaNcaa.render(noLinkBasketball.sections, noLinkBasketball.combined, ctxOf(), modelOf(game({ espn_links: {} })), doc);
   assert.match(noLinkBasketball.sections.textContent, /No game link available yet/, "basketball may still get a link later");
@@ -603,6 +603,76 @@ test("hockey: a game page ESPN puts on a hockey game is shown, but only for the 
     assert.deepEqual(links(hockey({ espn_links: { game_page: bad } })), [[]], bad);
   }
   assert.deepEqual(links(liveGame({ sports: ["MIH"], key: "h", espn_game_id: "401923169", espn_links: { game_page: page("mens-college-hockey", "401923169") } })), [["Live game page"]]);
+});
+
+// ---- hockey box score link from the other site (DEC-011) ----
+const SITE = "https://www.collegehockeyinc.com/box/final/";
+const finishedHockey = (over = {}) => hockey({ state: "post", status: "STATUS_FINAL", status_text: "Final", completed: true, home_score: 3, away_score: 2, ...over });
+const finishedWomens = (over = {}) => womensHockey({ state: "post", status: "STATUS_FINAL", status_text: "Final", completed: true, home_score: 2, away_score: 3, ...over });
+const linksOf = g => modelOf(g).games.map(x => x.links.map(l => [l.label, l.url]));
+
+test("hockey: a finished game with a box score address from the tracker shows one plain Box score link", () => {
+  const men = SITE + "20261210/brn/bu_/m", women = SITE + "20261210/psu/prn/w";
+  assert.deepEqual(linksOf(finishedHockey({ site_box_score: men })), [[["Box score", men]]]);
+  assert.deepEqual(linksOf(finishedWomens({ site_box_score: women })), [[["Box score", women]]]);
+  const r = fresh();
+  MegaNcaa.render(r.sections, r.combined, ctxOf(), modelOf(finishedHockey({ site_box_score: men })), doc);
+  const anchors = byTag(byClass(r.sections, "league")[3], "a");
+  assert.equal(anchors.length, 1, "one link per game");
+  assert.equal(anchors[0].textContent, "Box score");
+  assert.equal(anchors[0].href, men);
+  assert.ok(!/box score link/i.test(byClass(byClass(r.sections, "league")[3], "game")[0].textContent), "no 'no link' line next to a link");
+});
+
+test("hockey: a box score address is only shown when it is exactly the site's page for this game", () => {
+  const ok = SITE + "20261210/brn/bu_/m";
+  for (const bad of [
+    "http://www.collegehockeyinc.com/box/final/20261210/brn/bu_/m",            // not https
+    "https://collegehockeyinc.com/box/final/20261210/brn/bu_/m",               // other host spelling
+    "https://www.collegehockeyinc.com.evil.example/box/final/20261210/brn/bu_/m",
+    "https://evil.example/box/final/20261210/brn/bu_/m",
+    "https://user:pw@www.collegehockeyinc.com/box/final/20261210/brn/bu_/m",
+    "https://www.collegehockeyinc.com:8443/box/final/20261210/brn/bu_/m",
+    ok + "?x=1", ok + "#top", ok + "/", ok + "/extra",
+    SITE + "20261209/brn/bu_/m",                                              // wrong date
+    SITE + "20261210/brn/bu_/w",                                              // women's page on a men's game
+    SITE + "20261210/BRN/bu_/m", SITE + "20261210/brn/bu_/M",                  // capital letters
+    SITE + "2026121/brn/bu_/m", SITE + "20261210/brn/toolongcode/m", SITE + "20261210/brn/b-u/m",
+    "https://www.collegehockeyinc.com/men/compnat27.php",                      // not a box page
+    "https://www.collegehockeyinc.com/box/final/20261210/brn/bu_/m/../x",
+    "javascript:alert(1)", "//www.collegehockeyinc.com/box/final/20261210/brn/bu_/m", "box/final/20261210/brn/bu_/m", "", "   ",
+    null, 7, {}, [ok], true,
+  ]) assert.deepEqual(linksOf(finishedHockey({ site_box_score: bad })), [[]], JSON.stringify(bad));
+  assert.deepEqual(linksOf(finishedWomens({ site_box_score: SITE + "20261210/brn/bu_/m" })), [[]], "men's page on a women's game");
+  assert.deepEqual(linksOf(finishedHockey({ site_box_score: ok })), [[["Box score", ok]]], "the good one still works");
+});
+
+test("hockey: the box score link is shown only once the game is finished", () => {
+  const url = SITE + "20261210/brn/bu_/m";
+  assert.deepEqual(linksOf(hockey({ site_box_score: url })), [[]], "scheduled");
+  assert.deepEqual(linksOf(hockey({ state: "in", status: "STATUS_IN_PROGRESS", status_text: "9:24 - 1st", home_score: 1, away_score: 0, site_box_score: url })), [[]], "live");
+  assert.deepEqual(linksOf(finishedHockey({ site_box_score: url })), [[["Box score", url]]], "finished");
+});
+
+test("hockey: a finished game with no address says the link is not there yet; ESPN's own page still wins if there is none from the site", () => {
+  const r = fresh();
+  MegaNcaa.render(r.sections, r.combined, ctxOf(), modelOf(finishedHockey()), doc);
+  const text = byClass(byClass(r.sections, "league")[3], "game")[0].textContent;
+  assert.match(text, /No box score link available yet/);
+  assert.equal(byTag(r.sections, "a").length, 0);
+  const page = ESPN + "mens-college-hockey/game/_/gameId/401923168/x";
+  assert.deepEqual(linksOf(finishedHockey({ espn_links: { game_page: page } })), [[["Game page", page]]]);
+  const url = SITE + "20261210/brn/bu_/m";
+  assert.deepEqual(linksOf(finishedHockey({ espn_links: { game_page: page }, site_box_score: url })), [[["Box score", url]]], "still one link only");
+});
+
+test("hockey: the other site's address means nothing for basketball or football", () => {
+  const url = SITE + "20261210/brn/bu_/m";
+  const none = sport => ({ ...finalGame({ sports: [sport] }), espn_links: {}, site_box_score: url });
+  assert.deepEqual(linksOf(none("MBB")), [[]]);
+  assert.deepEqual(linksOf(none("WBB")), [[]]);
+  assert.deepEqual(linksOf(none("FBS")), [[]]);
+  assert.deepEqual(linksOf({ ...finalGame(), site_box_score: url }).map(l => l.map(x => x[0])), [["Game page"]], "basketball keeps its ESPN page");
 });
 
 test("hockey: the tracker naming a sport it could not update marks only that section FEED UNAVAILABLE", () => {
@@ -648,7 +718,8 @@ test("hockey: the help text names hockey, says why links are missing, and does n
   const html = fs.readFileSync(path.join(__dirname, "../command-center/index.html"), "utf8");
   const help = html.match(/<details><summary>NCAA Men's Basketball[\s\S]*?<\/details>/)[0];
   assert.ok(help.includes("men's college hockey and women's college hockey"));
-  assert.ok(help.includes("Hockey games usually have no link at all"));
+  assert.ok(help.includes("a finished hockey game links to its box score on collegehockeyinc.com once that site has posted it"));
+  assert.ok(!help.includes("Hockey games usually have no link at all"));
   assert.ok(help.includes("Basketball and hockey show yesterday, today and tomorrow"));
   assert.ok(!/espn/i.test(help));
 });
