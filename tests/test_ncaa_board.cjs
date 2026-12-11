@@ -126,18 +126,24 @@ test("ESPN links: only ESPN's own https page for exactly this game and sport", (
   for (const [href, page] of refused) assert.equal(ok(href, page), null, String(href));
 });
 
-test("ESPN links by game state, as on the tracker page", () => {
+test("one ESPN link per game: the game page, the box score only when there is no game page", () => {
   const labels = g => modelOf(g).games[0].links.map(l => l.label);
   assert.deepEqual(labels(game()), ["ESPN game page"]);
-  assert.deepEqual(labels(finalGame()), ["ESPN box score", "ESPN play-by-play"]);
-  assert.deepEqual(labels(liveGame()), ["ESPN box score", "ESPN play-by-play", "ESPN live game page"]);
-  const noBox = finalGame(); delete noBox.espn_links.box_score; delete noBox.espn_links.play_by_play;
-  assert.deepEqual(labels(noBox), ["ESPN game page"], "a finished game with only a game page still links to it");
-  const liveOnly = liveGame(); delete liveOnly.espn_links.box_score; delete liveOnly.espn_links.play_by_play;
-  assert.deepEqual(labels(liveOnly), ["ESPN live game page"]);
-  const bad = game({ espn_links: { game_page: "https://evil.example/x" } });
-  assert.deepEqual(labels(bad), []);
+  assert.deepEqual(labels(finalGame()), ["ESPN game page"], "box score and play-by-play are not linked when there is a game page");
+  assert.deepEqual(labels(liveGame()), ["ESPN live game page"]);
+  const noGame = finalGame(); delete noGame.espn_links.game_page;
+  assert.deepEqual(labels(noGame), ["ESPN box score"], "no game page: the box score, never the play-by-play");
+  const liveNoGame = liveGame(); delete liveNoGame.espn_links.game_page;
+  assert.deepEqual(labels(liveNoGame), ["ESPN box score"]);
+  const onlyPlays = finalGame(); delete onlyPlays.espn_links.game_page; delete onlyPlays.espn_links.box_score;
+  assert.deepEqual(labels(onlyPlays), [], "play-by-play alone is never linked");
+  const notStarted = game(); notStarted.espn_links = { box_score: finalGame().espn_links.box_score };
+  assert.deepEqual(labels(notStarted), [], "no box score link for a game that has not started");
+  const badGamePage = finalGame({ espn_links: { ...finalGame().espn_links, game_page: "https://evil.example/x" } });
+  assert.deepEqual(labels(badGamePage), ["ESPN box score"], "an unsafe game page is dropped, the checked box score is used");
+  assert.deepEqual(labels(game({ espn_links: { game_page: "https://evil.example/x" } })), []);
   assert.deepEqual(labels(game({ espn_game_id: "abc" })), []);
+  for (const g of [game(), finalGame(), liveGame()]) assert.equal(modelOf(g).games[0].links.length, 1);
 });
 
 test("football links must be football pages and basketball links must match the sport", () => {
@@ -205,21 +211,27 @@ test("both sections draw, closed by default, with counts and a note that these a
   assert.deepEqual(drawn.map(d => d.open), [false, false]);
   assert.match(drawn[0].textContent, /2 games/);
   assert.match(drawn[0].textContent, /do not check official reports and are not counted in the totals above/);
+  assert.equal(byTag(drawn[0], "a").length, byClass(drawn[0], "game").length, "the only links in a section are the one-per-game ESPN links");
   assert.match(drawn[0].textContent, /Last feed update:/);
   assert.equal(combined.children.length, 0, "the combined list stays empty in the sections view");
 });
 
-test("every link on a card is ESPN's page or the tracker page, opened safely", () => {
-  const model = modelOf(finalGame(), game({ sports: ["FBS"], key: "fb1", espn_game_id: "401900040" }));
+test("the only links are one ESPN link per game, opened safely; no link to any other board", () => {
+  const model = modelOf(finalGame(), liveGame({ key: "l", espn_game_id: "401900041" }), game({ sports: ["FBS"], key: "fb1", espn_game_id: "401900040" }));
   const { sections, combined } = fresh();
-  MegaNcaa.render(sections, combined, ctxOf({ query: "umass" }), model, doc);
+  MegaNcaa.render(sections, combined, ctxOf({ query: "umass" }), model, doc);   // a search opens everything
   const anchors = byTag(sections, "a");
-  assert.ok(anchors.length >= 4);
+  assert.equal(anchors.length, byClass(sections, "game").length, "exactly one link on each game card");
+  assert.ok(anchors.length >= 2);
   for (const a of anchors) {
-    assert.match(a.href, /^https:\/\/(www\.espn\.com\/|nikkiveracruz\.github\.io\/ncaa-stats-link-dashboard\/)/);
+    assert.match(a.href, /^https:\/\/www\.espn\.com\//);
     assert.equal(a.target, "_blank");
     assert.equal(a.rel, "noopener noreferrer");
   }
+  assert.doesNotMatch(sections.textContent, /tracker|archive|play-by-play/i);
+  const closed = fresh();
+  MegaNcaa.render(closed.sections, closed.combined, ctxOf(), model, doc);
+  assert.equal(byTag(closed.sections, "a").filter(a => !a.href.startsWith("https://www.espn.com/")).length, 0);
 });
 
 test("a search opens the sections that have matches and shows only the matching games", () => {
@@ -281,8 +293,9 @@ test("a card shows teams, date, score only once play has started, and links", ()
   assert.ok(sched.includes("UMass Lowell River Hawks @ Sacred Heart Pioneers") && sched.includes("Neutral site"));
   assert.ok(!/\d+ — /.test(sched), "no score before the game starts");
   assert.ok(fin.includes("UMass Lowell River Hawks 63 — Sacred Heart Pioneers 62"));
-  assert.ok(sched.includes("ESPN game page") && fin.includes("ESPN box score") && fin.includes("ESPN play-by-play"));
-  assert.ok(text.every(t => t.includes("not official league reports")));
+  assert.ok(sched.includes("ESPN game page") && fin.includes("ESPN game page"));
+  assert.ok(!fin.includes("box score") && !fin.includes("play-by-play"), "no box score or play-by-play link next to a game page");
+  assert.ok(text.every(t => t.includes("not an official league report")));
 });
 
 test("start time follows the selected time zone", () => {
@@ -391,6 +404,11 @@ test("the page loads the board defensively and leaves the five league boards alo
   // The five league configuration is unchanged.
   const config = html.match(/const config=\[([\s\S]*?)\n\];/)[1];
   assert.deepEqual([...config.matchAll(/id:"([A-Z]+)"/g)].map(m => m[1]), ["NFL", "NBA", "WNBA", "NHL", "MLB"]);
+  // No section links to an individual board (owner request, 2026-12-10).
+  assert.ok(!html.includes("Open individual"));
+  assert.ok(!/const links=\{NFL:/.test(html) && !html.includes("links[cfg.id]"));
+  const helpBox = html.match(/<details><summary>NCAA Basketball and NCAA Football<\/summary>[\s\S]*?<\/details>/)[0];
+  assert.ok(!/<a /.test(helpBox) && !/ncaa-stats-link-dashboard/.test(html), "the help text does not link to the tracker either");
   // League filter offers the two sections; the archive filter does not.
   const current = html.match(/<select id="leagueFilter">[\s\S]*?<\/select>/)[0];
   const archive = html.match(/<select id="history-league">[\s\S]*?<\/select>/)[0];

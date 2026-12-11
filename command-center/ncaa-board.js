@@ -7,7 +7,7 @@
  * What these sections are: a game list from the separate NCAA tracker, with links
  * to ESPN's own pages for each game. They do NOT check or verify official reports
  * and are never counted in the verified/partial/waiting totals of the five league
- * boards. The game archive stays on the tracker's own page.
+ * boards. No link to the tracker's own page is shown; its archive is not part of this board.
  *
  * Safety: the five league boards never depend on this file. The page loads it
  * defensively, a failed or slow download only affects these two sections, and all
@@ -83,26 +83,18 @@ const MegaNcaa = (() => {
     return null;
   }
 
-  /* Before play: ESPN's game page. Once play starts: box score and play-by-play
-     (plus the live game page while the game is on). Same rule as the tracker page. */
+  /* One link per game (owner request, 2026-12-10): ESPN's game page, which ESPN turns into
+     its live game page while the game is on. Only when ESPN has no game page for a game that
+     has started is its box score linked instead. Play-by-play is never linked here. */
   function espnLinks(raw, info, gameState) {
     const id = String(raw.espn_game_id == null ? "" : raw.espn_game_id);
     if (!/^\d{1,12}$/.test(id)) return [];
     const given = raw.espn_links && typeof raw.espn_links === "object" ? raw.espn_links : {};
     const game = safeEspnUrl(given.game_page, info.espn, "game", id);
+    if (game) return [{ label: gameState === "in" ? "ESPN live game page" : "ESPN game page", url: game }];
     const box = safeEspnUrl(given.box_score, info.espn, "boxscore", id);
-    const plays = safeEspnUrl(given.play_by_play, info.espn, "playbyplay", id);
-    const out = [];
-    if (gameState === "pre") {
-      if (game) out.push({ label: "ESPN game page", url: game });
-      return out;
-    }
-    if (box) out.push({ label: "ESPN box score", url: box });
-    if (plays) out.push({ label: "ESPN play-by-play", url: plays });
-    if (game && (gameState === "in" || !out.length)) {
-      out.push({ label: gameState === "in" ? "ESPN live game page" : "ESPN game page", url: game });
-    }
-    return out;
+    if (box && gameState !== "pre") return [{ label: "ESPN box score", url: box }];
+    return [];
   }
 
   const textOrEmpty = value => (typeof value === "string" ? value.trim() : "");
@@ -255,7 +247,7 @@ const MegaNcaa = (() => {
     if (game.awayScore != null && game.homeScore != null) {
       status.append(make(doc, "p", "status", game.away + " " + game.awayScore + " \u2014 " + game.home + " " + game.homeScore));
     }
-    links.append(make(doc, "p", "muted", "ESPN pages, not official league reports"));
+    links.append(make(doc, "p", "muted", "ESPN page, not an official league report"));
     for (const link of game.links) links.append(anchor(doc, link.label, link.url));
     if (!game.links.length) links.append(make(doc, "p", "muted", "No ESPN link available yet"));
     c.append(match, status, links);
@@ -282,8 +274,7 @@ const MegaNcaa = (() => {
     details.append(summary);
     const content = make(doc, "div", "league-content");
     content.append(make(doc, "p", "muted",
-      "Game list with links to ESPN's own pages. These sections do not check official reports and are not counted in the totals above."));
-    content.append(anchor(doc, "Open the " + view.id + " tracker (school sites, official scoreboards, archive)", TRACKER_PAGE));
+      "Game list with a link to ESPN's page for each game. These sections do not check official reports and are not counted in the totals above."));
     if (model.feed && model.feed.updated_at) {
       content.append(make(doc, "p", "muted", "Last feed update: " + new Date(model.feed.updated_at).toLocaleString()));
     }
