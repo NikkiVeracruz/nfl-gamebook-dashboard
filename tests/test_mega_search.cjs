@@ -186,7 +186,6 @@ test("Current search opens every league with a matching displayed game", () => {
     $, node, state, MegaSearch: search,
     config: search.LEAGUES.map(id => ({ id })),
     threeDayDateSetET: () => new Set(["2026-11-22"]),
-    links: {},
     statusFor: () => ({ st: "pre", report: {} }),
     competitionMatches: () => true,
     matchesRole: () => true,
