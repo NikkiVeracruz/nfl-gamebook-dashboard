@@ -1,8 +1,8 @@
 # Mega Board — Project Governance Monitor
 
-**Latest observation:** 2026-12-11T00:20:21.481352+00:00
+**Latest observation:** 2026-12-11T00:21:40.132203+00:00
 
-**Outcome:** PASS
+**Outcome:** DRIFT OR INCONCLUSIVE — manual investigation needed
 
 This monitor never changes game data, archive contents, feature approvals, or user preferences. An unreachable source is not counted as a pass.
 
@@ -16,10 +16,10 @@ This monitor never changes game data, archive contents, feature approvals, or us
 | WNBA forward-only archive, current feed and backup | pass | 0 complete retained games; live feed valid; backfill gated; backup present |
 | NHL forward-only archive, current feed and backup | pass | 126 complete retained games; live feed valid; backfill gated; backup present |
 | MLB forward-only archive, current feed and backup | pass | 0 complete retained games; live feed valid; backfill gated; backup present |
-| Central Mega Board basic functionality | pass | Five league filters, archive/current separation and help are present; NCAA limited to the approved basketball and football wording; the two sections cover men's and women's basketball and FBS/FCS football only |
+| Central Mega Board basic functionality | drift_or_inconclusive | Mega Board missing required UI features: NCAA Men's Basketball, NCAA Women's Basketball |
 | Approvals and auditing workflow modes | pass | Historical restoration disabled, current-game completeness and document checks present |
 | Implementation evidence files still present | pass | 139 cited files checked |
 
-**Findings requiring attention:** 0.
+**Findings requiring attention:** 1.
 
 [Open the master register](../PROJECT_REGISTER.md) or [the canonical JSON](feature_registry.json).

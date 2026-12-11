@@ -1,7 +1,7 @@
 {
   "scope": "live implementation drift; no user decisions modified",
-  "checked_at": "2026-12-11T00:20:21.481352+00:00",
-  "status": "pass",
+  "checked_at": "2026-12-11T00:21:40.132203+00:00",
+  "status": "drift_or_inconclusive",
   "checks": [
     {
       "check": "Canonical user decisions",
@@ -45,8 +45,8 @@
     },
     {
       "check": "Central Mega Board basic functionality",
-      "status": "pass",
-      "detail": "Five league filters, archive/current separation and help are present; NCAA limited to the approved basketball and football wording; the two sections cover men's and women's basketball and FBS/FCS football only"
+      "status": "drift_or_inconclusive",
+      "detail": "Mega Board missing required UI features: NCAA Men's Basketball, NCAA Women's Basketball"
     },
     {
       "check": "Approvals and auditing workflow modes",
@@ -59,6 +59,8 @@
       "detail": "139 cited files checked"
     }
   ],
-  "failure_count": 0,
-  "failures": []
+  "failure_count": 1,
+  "failures": [
+    "Central Mega Board basic functionality: Mega Board missing required UI features: NCAA Men's Basketball, NCAA Women's Basketball"
+  ]
 }
