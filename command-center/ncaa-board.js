@@ -1,7 +1,7 @@
-/* NCAA Basketball and NCAA Football sections of the Mega Board.
+/* NCAA Men's Basketball, NCAA Women's Basketball and NCAA Football sections of the Mega Board.
  *
- * Owner decision DEC-006 (2026-12-10): men's and women's basketball and FBS/FCS
- * football only. Every other NCAA sport stays off: this file only accepts the four
+ * Owner decisions DEC-006 and DEC-008 (2026-12-10): men's and women's basketball (each its own
+ * section, like NBA and WNBA) and FBS/FCS football (one section) only. Every other NCAA sport stays off: this file only accepts the four
  * feed categories listed in SECTIONS and silently ignores anything else.
  *
  * What these sections are: a game list from the separate NCAA tracker, with links
@@ -23,8 +23,10 @@ const MegaNcaa = (() => {
 
   // The ONLY categories this board will ever show.
   const SECTIONS = [
-    { id: "NCAA Basketball", groups: [
+    { id: "NCAA Men's Basketball", groups: [
       { sport: "MBB", label: "Men's basketball", espn: "mens-college-basketball" },
+    ] },
+    { id: "NCAA Women's Basketball", groups: [
       { sport: "WBB", label: "Women's basketball", espn: "womens-college-basketball" },
     ] },
     { id: "NCAA Football", groups: [
@@ -34,7 +36,10 @@ const MegaNcaa = (() => {
   ];
   const SPORT_INFO = {};
   for (const section of SECTIONS) {
-    for (const group of section.groups) SPORT_INFO[group.sport] = { ...group, section: section.id };
+    // A section with a single category (men's or women's basketball) needs no sub-heading.
+    for (const group of section.groups) {
+      SPORT_INFO[group.sport] = { ...group, section: section.id, showGroup: section.groups.length > 1 };
+    }
   }
 
   const state = { feed: null, games: [], skipped: 0, error: false, loaded: false };
@@ -133,7 +138,7 @@ const MegaNcaa = (() => {
       const schools = raw.schools && typeof raw.schools === "object" ? raw.schools : {};
       const schoolNames = ["home", "away"].map(side => textOrEmpty(schools[side] && schools[side].name));
       games.push({
-        key, sport, sectionId: info.section, groupLabel: info.label,
+        key, sport, sectionId: info.section, groupLabel: info.showGroup ? info.label : "",
         state: gameState, date: day, start,
         away, home,
         awayScore: gameState === "pre" ? null : scoreOrNull(raw.away_score),
@@ -237,7 +242,8 @@ const MegaNcaa = (() => {
     const c = make(doc, "article", "game");
     const match = make(doc, "div", "game-match"), status = make(doc, "div", "game-status");
     const links = make(doc, "div", "game-reports");
-    match.append(make(doc, "span", "pill", game.sectionId), make(doc, "span", "pill competition-type", game.groupLabel));
+    match.append(make(doc, "span", "pill", game.sectionId));
+    if (game.groupLabel) match.append(make(doc, "span", "pill competition-type", game.groupLabel));
     match.append(make(doc, "p", "label", game.away + " @ " + game.home));
     match.append(make(doc, "p", "muted", game.date));
     const time = startTime(game, ctx.timeZone);
@@ -293,6 +299,12 @@ const MegaNcaa = (() => {
     const explicit = searching || filtersActive(ctx);
     for (const group of view.groups) {
       if (!group.games.length) continue;
+      if (view.groups.length === 1) {          // men's or women's basketball: the games sit directly in the section
+        const cards = make(doc, "div", "cards");
+        for (const game of group.games) cards.append(card(doc, game, ctx));
+        content.append(cards);
+        continue;
+      }
       const box = make(doc, "details", "link-group");
       const remembered = groupMemory.get(group.key);
       box.open = explicit || (remembered != null ? remembered : group.games.length <= AUTO_OPEN_AT_MOST);
@@ -315,7 +327,7 @@ const MegaNcaa = (() => {
     const view = buildView(model, ctx);
     const sectionNodes = [], combinedNodes = [];
     if (ctx.view === "combined") {
-      if (model.error) combinedNodes.push(make(doc, "p", "warning", "NCAA Basketball and NCAA Football: " + warningText));
+      if (model.error) combinedNodes.push(make(doc, "p", "warning", "NCAA Men's Basketball, NCAA Women's Basketball and NCAA Football: " + warningText));
       for (const game of view.combined) combinedNodes.push(card(doc, game, ctx));
     } else {
       for (const section of view.sections) {

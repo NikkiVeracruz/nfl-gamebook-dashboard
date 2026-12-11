@@ -202,7 +202,8 @@ def inspect(data, read=remote_text):
         board = read("nfl-gamebook-dashboard", "command-center/index.html")
         required = ("NFL", "NBA", "WNBA", "NHL", "MLB", "history-disclosure",
                     "How to Use This Dashboard", "leagueFilter", "statusFilter",
-                    "NCAA Basketball", "NCAA Football", "ncaa-board.js")
+                    "NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football",
+                    "ncaa-board.js")
         absent = [x for x in required if x not in board]
         if absent:
             raise ValueError("Mega Board missing required UI features: " + ", ".join(absent))

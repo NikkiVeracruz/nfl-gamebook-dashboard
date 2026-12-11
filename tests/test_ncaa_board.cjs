@@ -60,7 +60,7 @@ test("an invalid list is rejected, a real one is accepted", () => {
 });
 
 test("only men's and women's basketball and FBS and FCS football are ever shown", () => {
-  assert.deepEqual(MegaNcaa.SECTIONS.map(s => s.id), ["NCAA Basketball", "NCAA Football"]);
+  assert.deepEqual(MegaNcaa.SECTIONS.map(s => s.id), ["NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football"]);
   assert.deepEqual(MegaNcaa.SECTIONS.flatMap(s => s.groups.map(g => g.sport)), ["MBB", "WBB", "FBS", "FCS"]);
   const others = ["HOCKEY", "MIH", "WIH", "VB", "MVB", "WVB", "BSB", "SB", "MSOC", "WSOC", "LAX", "NFL", "xyz", "__proto__", "constructor"];
   const model = modelOf(...others.map((s, i) => game({ sports: [s], key: "x" + i, espn_game_id: String(500 + i) })), game());
@@ -194,26 +194,45 @@ test("live games come first, then by start time", () => {
 test("league choice controls which sections show; pro leagues show none", () => {
   const model = modelOf(game(), game({ sports: ["FBS"], key: "fb1", espn_game_id: "401900020" }));
   const vis = league => MegaNcaa.buildView(model, ctxOf({ league })).sections.map(s => s.visible);
-  assert.deepEqual(vis("all"), [true, true]);
-  assert.deepEqual(vis("NCAA Basketball"), [true, false]);
-  assert.deepEqual(vis("NCAA Football"), [false, true]);
-  for (const league of ["NFL", "NBA", "WNBA", "NHL", "MLB"]) assert.deepEqual(vis(league), [false, false], league);
+  assert.deepEqual(vis("all"), [true, true, true]);
+  assert.deepEqual(vis("NCAA Men's Basketball"), [true, false, false]);
+  assert.deepEqual(vis("NCAA Women's Basketball"), [false, true, false]);
+  assert.deepEqual(vis("NCAA Football"), [false, false, true]);
+  for (const league of ["NFL", "NBA", "WNBA", "NHL", "MLB", "NCAA Basketball"]) assert.deepEqual(vis(league), [false, false, false], league);
+});
+
+test("men's and women's basketball are separate sections: each game is only in its own", () => {
+  const model = modelOf(game(), game({ key: "m2", espn_game_id: "401900021" }), game({ sports: ["WBB"], key: "w1", espn_game_id: "401900022" }));
+  const view = MegaNcaa.buildView(model, ctxOf());
+  assert.deepEqual(view.sections.map(s => [s.id, s.total, s.shown]), [["NCAA Men's Basketball", 2, 2], ["NCAA Women's Basketball", 1, 1], ["NCAA Football", 0, 0]]);
+  assert.ok(view.sections[0].groups.every(g => g.games.every(x => x.sport === "MBB")));
+  assert.ok(view.sections[1].groups.every(g => g.games.every(x => x.sport === "WBB")));
+  assert.deepEqual(MegaNcaa.buildView(model, ctxOf({ league: "NCAA Women's Basketball" })).combined.map(g => g.sport), ["WBB"]);
 });
 
 // ---- drawing ----
-test("both sections draw, closed by default, with counts and a note that these are not verified reports", () => {
-  const model = modelOf(game(), game({ sports: ["WBB"], key: "w1", espn_game_id: "401900030" }), game({ sports: ["FCS"], key: "fc1", espn_game_id: "401900031" }));
+test("the three sections draw, closed by default, with counts and a note that these are not verified reports", () => {
+  const model = modelOf(game(), game({ sports: ["WBB"], key: "w1", espn_game_id: "401900030" }), game({ sports: ["FCS"], key: "fc1", espn_game_id: "401900031" }), game({ sports: ["FCS"], key: "fc2", espn_game_id: "401900032" }));
   const { sections, combined } = fresh();
   MegaNcaa.render(sections, combined, ctxOf(), model, doc);
   const drawn = byClass(sections, "league");
-  assert.equal(drawn.length, 2);
-  assert.deepEqual(drawn.map(d => byClass(d, "league-title")[0].textContent), ["NCAA Basketball", "NCAA Football"]);
-  assert.deepEqual(drawn.map(d => d.open), [false, false]);
-  assert.match(drawn[0].textContent, /2 games/);
+  assert.equal(drawn.length, 3);
+  assert.deepEqual(drawn.map(d => byClass(d, "league-title")[0].textContent), ["NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football"]);
+  assert.deepEqual(drawn.map(d => d.open), [false, false, false]);
+  assert.match(drawn[0].textContent, /1 games/);
+  assert.match(drawn[2].textContent, /2 games/);
   assert.match(drawn[0].textContent, /do not check official reports and are not counted in the totals above/);
-  assert.equal(byTag(drawn[0], "a").length, byClass(drawn[0], "game").length, "the only links in a section are the one-per-game ESPN links");
+  for (const d of drawn) assert.equal(byTag(d, "a").length, byClass(d, "game").length, "the only links in a section are the one-per-game ESPN links");
   assert.match(drawn[0].textContent, /Last feed update:/);
   assert.equal(combined.children.length, 0, "the combined list stays empty in the sections view");
+  // Basketball games sit directly in their section (like NBA / WNBA); football keeps FBS and FCS headings.
+  assert.equal(byClass(drawn[0], "link-group").length, 0);
+  assert.equal(byClass(drawn[1], "link-group").length, 0);
+  assert.equal(byClass(drawn[2], "link-group").length, 1);
+  const pills = d => byClass(byClass(d, "game")[0], "pill").map(n => n.textContent);
+  assert.deepEqual(pills(drawn[0]).slice(0, 1), ["NCAA Men's Basketball"]);
+  assert.ok(!pills(drawn[0]).includes("Men's basketball"), "no repeated sub-label on a basketball card");
+  assert.deepEqual(pills(drawn[2]).slice(0, 2), ["NCAA Football", "FCS"]);
 });
 
 test("the only links are one ESPN link per game, opened safely; no link to any other board", () => {
@@ -239,32 +258,25 @@ test("a search opens the sections that have matches and shows only the matching 
   const { sections, combined } = fresh();
   MegaNcaa.render(sections, combined, ctxOf({ query: "navy" }), model, doc);
   const drawn = byClass(sections, "league");
-  assert.deepEqual(drawn.map(d => d.open), [false, true]);
-  assert.equal(byClass(drawn[1], "game").length, 1);
-  assert.equal(byClass(drawn[0], "game").length, 0);
+  assert.deepEqual(drawn.map(d => d.open), [false, false, true]);
+  assert.equal(byClass(drawn[2], "game").length, 1);
+  assert.equal(byClass(drawn[0], "game").length + byClass(drawn[1], "game").length, 0);
   assert.match(drawn[0].textContent, /No games match the current filters/);
 });
 
-test("short groups open, long groups stay closed until opened, and the choice is remembered", () => {
-  const many = Array.from({ length: 25 }, (_, i) => game({ key: "m" + i, espn_game_id: String(401800000 + i) }));
-  const model = modelOf(...many, game({ sports: ["WBB"], key: "w1", espn_game_id: "401900060" }));
-  let { sections, combined } = fresh();
-  MegaNcaa.render(sections, combined, ctxOf({ league: "NCAA Basketball" }), model, doc);
-  let groups = byClass(sections, "link-group");
+test("football: short groups open, long groups stay closed until opened, and the choice is remembered", () => {
+  const many = Array.from({ length: 25 }, (_, i) => game({ sports: ["FBS"], key: "m" + i, espn_game_id: String(401800000 + i) }));
+  const model = modelOf(...many, game({ sports: ["FCS"], key: "w1", espn_game_id: "401900060" }));
+  const draw = over => { const r = fresh(); MegaNcaa.render(r.sections, r.combined, ctxOf({ league: "NCAA Football", ...over }), model, doc); return byClass(r.sections, "link-group"); };
+  let groups = draw();
   assert.deepEqual(groups.map(g => g.open), [false, true]);
-  assert.match(byTag(groups[0], "summary")[0].textContent, /^Men's basketball \(25\)$/);
+  assert.match(byTag(groups[0], "summary")[0].textContent, /^FBS \(25\)$/);
   byTag(groups[0], "summary")[0].fire("click");          // the person opens the long group
-  ({ sections, combined } = fresh());
-  MegaNcaa.render(sections, combined, ctxOf({ league: "NCAA Basketball" }), model, doc);
-  groups = byClass(sections, "link-group");
+  groups = draw();
   assert.deepEqual(groups.map(g => g.open), [true, true]);
   byTag(groups[0], "summary")[0].fire("click");          // and closes it again
-  ({ sections, combined } = fresh());
-  MegaNcaa.render(sections, combined, ctxOf({ league: "NCAA Basketball" }), model, doc);
-  assert.equal(byClass(sections, "link-group")[0].open, false);
-  ({ sections, combined } = fresh());
-  MegaNcaa.render(sections, combined, ctxOf({ league: "NCAA Basketball", query: "umass" }), model, doc);
-  assert.equal(byClass(sections, "link-group")[0].open, true, "a search opens it regardless");
+  assert.equal(draw()[0].open, false);
+  assert.equal(draw({ query: "umass" })[0].open, true, "a search opens it regardless");
 });
 
 test("the combined view lists the games as cards and leaves the sections empty", () => {
@@ -274,7 +286,7 @@ test("the combined view lists the games as cards and leaves the sections empty",
   assert.equal(sections.children.length, 0);
   const cards = byClass(combined, "game");
   assert.equal(cards.length, 2);
-  assert.match(cards[0].textContent, /NCAA (Basketball|Football)/, "each card says which section it is from");
+  assert.match(cards[0].textContent, /NCAA (Men's Basketball|Football)/, "each card says which section it is from");
   const only = fresh();
   MegaNcaa.render(only.sections, only.combined, ctxOf({ view: "combined", league: "NCAA Football" }), model, doc);
   assert.equal(byClass(only.combined, "game").length, 1);
@@ -316,7 +328,7 @@ test("team names are drawn as plain text, never as page code", () => {
   assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/.test(source));
 });
 
-test("everything the person can read says NCAA only as NCAA Basketball or NCAA Football", () => {
+test("everything the person can read says NCAA only as NCAA Men's Basketball, NCAA Women's Basketball or NCAA Football", () => {
   const model = modelOf(finalGame(), liveGame({ key: "l", espn_game_id: "401900090", sports: ["FBS"] }), game({ key: "p", espn_game_id: "401900091", sports: ["WBB"] }));
   const texts = [];
   for (const over of [{}, { view: "combined" }, { league: "NCAA Football", query: "umass" }]) {
@@ -328,7 +340,7 @@ test("everything the person can read says NCAA only as NCAA Basketball or NCAA F
   MegaNcaa.render(r.sections, r.combined, ctxOf(), broken, doc); texts.push(r.sections.textContent);
   const r2 = fresh(); MegaNcaa.render(r2.sections, r2.combined, ctxOf({ view: "combined" }), broken, doc); texts.push(r2.combined.textContent);
   for (const text of texts) {
-    const left = text.replaceAll("NCAA Basketball", "").replaceAll("NCAA Football", "");
+    const left = text.replaceAll("NCAA Men's Basketball", "").replaceAll("NCAA Women's Basketball", "").replaceAll("NCAA Football", "");
     assert.ok(!/ncaa/i.test(left), left.slice(0, 200));
   }
 });
@@ -407,11 +419,12 @@ test("the page loads the board defensively and leaves the five league boards alo
   // No section links to an individual board (owner request, 2026-12-10).
   assert.ok(!html.includes("Open individual"));
   assert.ok(!/const links=\{NFL:/.test(html) && !html.includes("links[cfg.id]"));
-  const helpBox = html.match(/<details><summary>NCAA Basketball and NCAA Football<\/summary>[\s\S]*?<\/details>/)[0];
+  const helpBox = html.match(/<details><summary>NCAA Men's Basketball, NCAA Women's Basketball and NCAA Football<\/summary>[\s\S]*?<\/details>/)[0];
   assert.ok(!/<a /.test(helpBox) && !/ncaa-stats-link-dashboard/.test(html), "the help text does not link to the tracker either");
-  // League filter offers the two sections; the archive filter does not.
+  // League filter offers the three sections; the archive filter does not.
   const current = html.match(/<select id="leagueFilter">[\s\S]*?<\/select>/)[0];
   const archive = html.match(/<select id="history-league">[\s\S]*?<\/select>/)[0];
-  assert.ok(current.includes("<option>NCAA Basketball</option><option>NCAA Football</option>"));
+  assert.ok(current.includes("<option>NCAA Men's Basketball</option><option>NCAA Women's Basketball</option><option>NCAA Football</option>"));
+  assert.ok(!current.includes("<option>NCAA Basketball</option>"), "no single basketball section any more");
   assert.ok(!/NCAA/.test(archive));
 });
