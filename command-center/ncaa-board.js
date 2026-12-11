@@ -19,6 +19,8 @@ const MegaNcaa = (() => {
   const TRACKER_PAGE = "https://nikkiveracruz.github.io/ncaa-stats-link-dashboard/";
   const RAW_FEED = "https://raw.githubusercontent.com/NikkiVeracruz/ncaa-stats-link-dashboard/ncaa-data/feed.json";
   const ESPN_HOSTS = new Set(["www.espn.com", "espn.com"]);
+  // DEC-011: the one other site this board ever links to, only for a finished hockey game's box score.
+  const SITE_HOST = "www.collegehockeyinc.com";
   const AUTO_OPEN_AT_MOST = 20;
   // The tracker is set to run every five minutes, but GitHub usually runs it about once an hour.
   // A list older than this is shown as out of date.
@@ -36,12 +38,13 @@ const MegaNcaa = (() => {
       { sport: "FBS", label: "FBS", espn: "college-football" },
       { sport: "FCS", label: "FCS", espn: "college-football" },
     ] },
-    // DEC-010: hockey. ESPN gives hockey games no game page, box score or play-by-play link
-    // (checked on every game on Dec 10-11), so these cards usually show no link.
-    { id: "NCAA Men's Hockey", months: [10, 11, 12, 1, 2, 3, 4], noLinks: true, groups: [
+    // DEC-010 / DEC-011: hockey. ESPN gives hockey games no game page, box score or play-by-play link
+    // (checked on every game on Dec 10-11). The game list comes from ESPN; a finished game links
+    // to its box score on collegehockeyinc.com once the tracker has found it there (siteSide).
+    { id: "NCAA Men's Hockey", months: [10, 11, 12, 1, 2, 3, 4], siteBox: true, siteSide: "m", groups: [
       { sport: "MIH", label: "Men's hockey", espn: "mens-college-hockey" },
     ] },
-    { id: "NCAA Women's Hockey", months: [10, 11, 12, 1, 2, 3, 4], noLinks: true, groups: [
+    { id: "NCAA Women's Hockey", months: [10, 11, 12, 1, 2, 3, 4], siteBox: true, siteSide: "w", groups: [
       { sport: "WIH", label: "Women's hockey", espn: "womens-college-hockey" },
     ] },
   ];
@@ -49,7 +52,7 @@ const MegaNcaa = (() => {
   for (const section of SECTIONS) {
     // A section with a single category (men's or women's basketball) needs no sub-heading.
     for (const group of section.groups) {
-      SPORT_INFO[group.sport] = { ...group, section: section.id, showGroup: section.groups.length > 1, noLinks: section.noLinks === true };
+      SPORT_INFO[group.sport] = { ...group, section: section.id, showGroup: section.groups.length > 1, siteBox: section.siteBox === true, siteSide: section.siteSide || "" };
     }
   }
 
@@ -113,6 +116,31 @@ const MegaNcaa = (() => {
     return [];
   }
 
+  /* DEC-011: the box score address the tracker found on collegehockeyinc.com for a finished
+     hockey game, or null. Checked here again before it is ever shown: https, that one host,
+     no credentials/port/query/fragment, exactly /box/final/<game date>/<team>/<team>/<m|w>
+     with the game's own date and the right men's/women's letter. Nothing is built or guessed. */
+  function safeSiteBoxUrl(href, day, side) {
+    if (typeof href !== "string" || !side || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+    let u;
+    try { u = new URL(href); } catch { return null; }
+    if (u.protocol !== "https:" || u.hostname !== SITE_HOST || u.username || u.password ||
+        u.port || u.search || u.hash) return null;
+    const m = /^\/box\/final\/(\d{8})\/[a-z0-9_]{1,8}\/[a-z0-9_]{1,8}\/([mw])$/.exec(u.pathname);
+    if (!m || m[1] !== day.replace(/-/g, "") || m[2] !== side) return null;
+    return u.href;
+  }
+
+  /* Links for a game. Hockey: a finished game's box score on the other site when the tracker
+     has one; otherwise whatever ESPN itself supplies (normally nothing). Still one link only. */
+  function gameLinks(raw, info, gameState, day) {
+    if (info.siteBox && gameState === "post") {
+      const box = safeSiteBoxUrl(raw.site_box_score, day, info.siteSide);
+      if (box) return [{ label: "Box score", url: box }];
+    }
+    return espnLinks(raw, info, gameState);
+  }
+
   const textOrEmpty = value => (typeof value === "string" ? value.trim() : "");
   const scoreOrNull = value => (typeof value === "number" && Number.isFinite(value) ? value : null);
 
@@ -156,7 +184,7 @@ const MegaNcaa = (() => {
         homeScore: gameState === "pre" ? null : scoreOrNull(raw.home_score),
         statusText: statusLabel(raw, gameState),
         neutral: raw.neutral_site === true,
-        links: espnLinks(raw, info, gameState), noLinks: info.noLinks,
+        links: gameLinks(raw, info, gameState, day), siteBox: info.siteBox,
         searchText: norm([away, home, ...schoolNames].join(" ")),
       });
     }
@@ -255,7 +283,7 @@ const MegaNcaa = (() => {
       const shown = selectGames(mine, ctx);
       sections.push({
         id: section.id,
-        noLinks: section.noLinks === true,
+        siteBox: section.siteBox === true,
         status: sectionStatus(section, mine, model, nowMs),
         visible: league === "all" || league === section.id,
         total: mine.length,
@@ -297,6 +325,12 @@ const MegaNcaa = (() => {
     } catch { return ""; }
   }
 
+  // What a card says when it has no link. Hockey: the box score comes later, from another site.
+  function noLinkText(game) {
+    if (!game.siteBox) return "No game link available yet";
+    return game.state === "post" ? "No box score link available yet" : "Box score link appears after the game, if one is posted";
+  }
+
   function card(doc, game, ctx) {
     const c = make(doc, "article", "game");
     const match = make(doc, "div", "game-match"), status = make(doc, "div", "game-status");
@@ -314,7 +348,7 @@ const MegaNcaa = (() => {
     }
     links.append(make(doc, "p", "muted", "Not an official league report"));
     for (const link of game.links) links.append(anchor(doc, link.label, link.url));
-    if (!game.links.length) links.append(make(doc, "p", "muted", (game.noLinks ? "No game link available" : "No game link available yet")));
+    if (!game.links.length) links.append(make(doc, "p", "muted", noLinkText(game)));
     c.append(match, status, links);
     return c;
   }
@@ -344,8 +378,8 @@ const MegaNcaa = (() => {
       make(doc, "span", "muted", view.total + " games"));
     details.append(summary);
     const content = make(doc, "div", "league-content");
-    content.append(make(doc, "p", "muted", (view.noLinks ?
-      "Game list. Hockey games usually have no game link, because the source does not give one. " :
+    content.append(make(doc, "p", "muted", (view.siteBox ?
+      "Game list. A finished game links to its box score on collegehockeyinc.com once that site has posted it. Before then there is no link. " :
       "Game list with a link to each game's page. ") +
       "These sections do not check official reports and are not counted in the totals above."));
     if (model.feed && model.feed.updated_at) {
