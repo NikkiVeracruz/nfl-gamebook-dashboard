@@ -35,6 +35,11 @@ if not sample:
     print(f"{league}: nothing to rehearse with (offseason, empty feed and archive)")
     sys.exit(0)
 
+import re
+def same_document(link):
+    """NFL re-uploads a gamebook under a new /v<stamp>/ path; compare the document itself."""
+    return re.sub(r"/v\d+/", "/v*/", link)
+
 expected = {g[adapter.key]: sorted(g[f] for f in LINKS) for g in sample}
 now = datetime.now(timezone.utc)
 pretend = []
@@ -48,7 +53,18 @@ for g in sample:
 hits = adapter.probe(pretend)
 got = {k: sorted(v) for k, v in hits.items()}
 print("probe hits:", json.dumps(got, indent=1))
-bad = [k for k in expected if got.get(k) != expected[k]]
+bad = [k for k in expected
+       if [same_document(x) for x in got.get(k, [])] != [same_document(x) for x in expected[k]]]
+for k in expected:
+    if got.get(k) and got[k] != expected[k] and k not in bad:
+        print(f"note: {k} is now linked as a newer upload of the same document: {got[k]} (board has {expected[k]})")
+        import requests
+        for old in expected[k]:
+            try:
+                r = requests.get(old, headers={"Range": "bytes=0-15"}, timeout=30, stream=True)
+                print(f"      board's stored link still answers HTTP {r.status_code}, starts {next(r.iter_content(8), b'')[:5]!r}")
+            except requests.RequestException as exc:
+                print(f"      board's stored link check failed: {exc}")
 if bad:
     print("MISMATCH for", bad)
     sys.exit(1)
