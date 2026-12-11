@@ -44,5 +44,5 @@ jobs:
           sys.path.insert(0, "project")
           from ncaa_scope import assert_ncaa_scope
           assert_ncaa_scope(html, "command-center/index.html")
-          print("PASS: Mega Board current + archive search integrated; NCAA limited to approved basketball and football wording")
+          print("PASS: Mega Board current + archive search integrated; NCAA limited to approved basketball, football and hockey wording")
           PY
