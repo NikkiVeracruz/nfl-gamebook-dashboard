@@ -341,3 +341,21 @@ test("More filters counts only settings that affect matches",()=>{
   }
   assert.match(html, /id="timeZone">/);
 });
+
+test("finished games still waiting for a report show the league's usual timing",()=>{
+  assert.match(reports.expectedNote("NFL","waiting","post"),/3 to 4 hours after kickoff/);
+  for(const league of ["NBA","WNBA","NHL","MLB"])assert.ok(reports.expectedNote(league,"waiting","post"),league);
+  assert.ok(reports.expectedNote("NHL","partial","post"));
+});
+
+test("no timing note unless the game is over and a report is still missing",()=>{
+  for(const state of ["pre","in","exception",undefined])assert.equal(reports.expectedNote("NFL","waiting",state),null);
+  for(const category of ["verified","pending"])assert.equal(reports.expectedNote("NFL",category,"post"),null);
+  assert.equal(reports.expectedNote("XYZ","waiting","post"),null);
+});
+
+test("the board shows the timing note and explains it in the guide",()=>{
+  const html=fs.readFileSync(path.join(__dirname,"../command-center/index.html"),"utf8");
+  assert.ok(html.includes("MegaReports.expectedNote(l,report.category,info.st)"));
+  assert.ok(html.includes("usually posts its gamebook about 3 to 4 hours after kickoff"));
+});

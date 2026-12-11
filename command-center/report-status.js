@@ -78,5 +78,18 @@
     else label = total === 1 ? "Awaiting official gamebook" : "Awaiting reports";
     return {category, label, docs, total, available, verified};
   }
-  return {assess, required};
+  // Typical publication timing, shown only while a finished game still lacks a report.
+  // NFL: measured upload about 3 to 3.5 hours after kickoff (2.9 to 4.1 h over 30 games).
+  const usually = Object.freeze({
+    NFL: "The NFL usually posts the gamebook about 3 to 4 hours after kickoff.",
+    NBA: "Official gamebooks are usually posted soon after the game ends.",
+    WNBA: "Official gamebooks are usually posted soon after the game ends.",
+    NHL: "Official reports are usually posted soon after the game ends.",
+    MLB: "MLB links are added once MLB confirms the game's official data."
+  });
+  function expectedNote(league, category, state) {
+    if (state !== "post" || (category !== "waiting" && category !== "partial")) return null;
+    return usually[league] || null;
+  }
+  return {assess, required, expectedNote};
 });

@@ -1,6 +1,11 @@
 name: Update NFL Gamebook Dashboard
 on:
   workflow_dispatch:
+    inputs:
+      fast_lane:
+        description: "Game-night fast lane: wait for gamebooks that are about to be posted (leave off for an immediate manual check)"
+        required: false
+        default: "off"
   # Five-minute checks run only while the calendar coordinator enables this workflow.
   schedule:
     - cron: "*/5 * * * *"
@@ -14,7 +19,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -40,6 +45,18 @@ jobs:
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/disable"
       - if: steps.poll.outputs.active == 'true'
         run: pip install -r requirements.txt
+      - name: Game-night fast lane - wait for a gamebook that is about to be posted
+        id: fastlane
+        if: steps.poll.outputs.active == 'true' && (github.event_name == 'schedule' || inputs.fast_lane == 'on') && vars.FAST_LANE != 'off'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python fast_lane.py wait NFL
+      - name: Game-night fast lane - bring this run up to date after waiting
+        if: steps.fastlane.outputs.waited == 'true'
+        continue-on-error: true
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard FETCH_HEAD
       - name: Check NFL gamebooks
         if: steps.poll.outputs.active == 'true'
         env:
@@ -85,6 +102,15 @@ jobs:
           if warning:
               raise SystemExit(warning)
           PYTHON
+      - name: Game-night fast lane - decide whether to keep watching
+        id: chain
+        if: steps.poll.outputs.active == 'true' && vars.FAST_LANE != 'off'
+        run: python fast_lane.py chain NFL
+      - name: Game-night fast lane - request the next watch while games are still finishing
+        if: steps.chain.outputs.chain == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update.yml --ref main -f fast_lane=on
       - name: Suspend NFL polling once overdue PDFs are recovered
         if: steps.poll.outputs.active == 'true' && github.event_name == 'schedule'
         env:
