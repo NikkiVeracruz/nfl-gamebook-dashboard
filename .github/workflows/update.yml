@@ -47,7 +47,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Game-night fast lane - wait for a gamebook that is about to be posted
         id: fastlane
-        if: steps.poll.outputs.active == 'true' && (github.event_name == 'schedule' || inputs.fast_lane == 'on')
+        if: steps.poll.outputs.active == 'true' && (github.event_name == 'schedule' || inputs.fast_lane == 'on') && vars.FAST_LANE != 'off'
         continue-on-error: true
         timeout-minutes: 45
         run: python fast_lane.py wait NFL
@@ -104,7 +104,7 @@ jobs:
           PYTHON
       - name: Game-night fast lane - decide whether to keep watching
         id: chain
-        if: steps.poll.outputs.active == 'true'
+        if: steps.poll.outputs.active == 'true' && vars.FAST_LANE != 'off'
         run: python fast_lane.py chain NFL
       - name: Game-night fast lane - request the next watch while games are still finishing
         if: steps.chain.outputs.chain == 'true'
