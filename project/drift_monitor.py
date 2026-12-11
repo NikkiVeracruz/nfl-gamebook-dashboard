@@ -203,20 +203,20 @@ def inspect(data, read=remote_text):
         required = ("NFL", "NBA", "WNBA", "NHL", "MLB", "history-disclosure",
                     "How to Use This Dashboard", "leagueFilter", "statusFilter",
                     "NCAA Men's Basketball", "NCAA Women's Basketball", "NCAA Football",
-                    "ncaa-board.js")
+                    "NCAA Men's Hockey", "NCAA Women's Hockey", "ncaa-board.js")
         absent = [x for x in required if x not in board]
         if absent:
             raise ValueError("Mega Board missing required UI features: " + ", ".join(absent))
-        # DEC-006 (2026-12-10) allows NCAA basketball and football only; the shared
+        # DEC-006 (2026-12-10) and DEC-010 (2026-12-11) allow NCAA basketball, football and hockey only; the shared
         # checker rejects every other NCAA mention (see project/ncaa_scope.py).
         scope = assert_ncaa_scope(board, "Mega Board")
-        # The board code must cover exactly the four approved categories.
+        # The board code must cover exactly the six approved categories.
         module = read("nfl-gamebook-dashboard", "command-center/ncaa-board.js")
         sports = sorted(set(re.findall(r'sport: "([A-Z]+)"', module)))
-        if sports != ["FBS", "FCS", "MBB", "WBB"]:
+        if sports != ["FBS", "FCS", "MBB", "MIH", "WBB", "WIH"]:
             raise ValueError("NCAA board covers unapproved categories: " + ", ".join(sports))
         return ("Five league filters, archive/current separation and help are present; "
-                + scope + "; the two sections cover men's and women's basketball and FBS/FCS football only")
+                + scope + "; the five sections cover men's and women's basketball, FBS/FCS football and men's and women's hockey only")
     record("Central Mega Board basic functionality", central_check)
 
     def review_mode():

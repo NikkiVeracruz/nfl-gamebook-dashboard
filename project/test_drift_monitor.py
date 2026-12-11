@@ -80,7 +80,7 @@ class DriftMonitorTests(unittest.TestCase):
 
     def test_five_league_end_to_end_drift_detection_with_fake_sources(self):
         board = ("NFL NBA WNBA NHL MLB history-disclosure How to Use This Dashboard leagueFilter statusFilter "
-                 "NCAA Men's Basketball NCAA Women's Basketball NCAA Football ncaa-board.js")
+                 "NCAA Men's Basketball NCAA Women's Basketball NCAA Football NCAA Men's Hockey NCAA Women's Hockey ncaa-board.js")
         paths = {("nfl-gamebook-dashboard", "command-center/ncaa-board.js"): NCAA_MODULE}
         for league, (repo, archive, live, backfill) in REPO.items():
             paths[(repo, archive)] = json.dumps({"games": [sample_record(league)]})
@@ -107,9 +107,9 @@ class DriftMonitorTests(unittest.TestCase):
         self.assertEqual(fail["status"], "drift_or_inconclusive")
         self.assertTrue(any("MLB" in x for x in fail["failures"]))
 
-    def test_daily_monitor_allows_only_ncaa_basketball_and_football(self):
+    def test_daily_monitor_allows_only_ncaa_basketball_football_and_hockey(self):
         base = ("NFL NBA WNBA NHL MLB history-disclosure How to Use This Dashboard leagueFilter statusFilter "
-                "NCAA Men's Basketball NCAA Women's Basketball NCAA Football ncaa-board.js")
+                "NCAA Men's Basketball NCAA Women's Basketball NCAA Football NCAA Men's Hockey NCAA Women's Hockey ncaa-board.js")
         def central(board, module=None):
             def read(repo, path):
                 if path == "command-center/ncaa-board.js":
@@ -119,12 +119,15 @@ class DriftMonitorTests(unittest.TestCase):
             return next(x for x in result["checks"]
                         if x["check"] == "Central Mega Board basic functionality")
         self.assertEqual(central(base)["status"], "pass")
-        for sport in ("Hockey", "Volleyball", "Baseball"):
+        for sport in ("Hockey", "Volleyball", "Baseball"):  # bare "NCAA Hockey" is not an approved name
             row = central(base + " NCAA Football NCAA " + sport)
             self.assertEqual(row["status"], "drift_or_inconclusive", sport)
             self.assertIn("NCAA", row["detail"])
         # Losing a section, or adding another sport to the board code, is drift too.
         self.assertEqual(central(base.replace("NCAA Football", ""))["status"], "drift_or_inconclusive")
+        self.assertEqual(central(base.replace("NCAA Men's Hockey", ""))["status"], "drift_or_inconclusive")
+        self.assertEqual(central(base.replace("NCAA Women's Hockey", ""))["status"], "drift_or_inconclusive")
+        self.assertEqual(central(base, NCAA_MODULE.replace('sport: "MIH"', 'sport: "FCS"'))["status"], "drift_or_inconclusive", "a lost hockey category is drift")
         self.assertEqual(central(base.replace("NCAA Women's Basketball", ""))["status"], "drift_or_inconclusive")
         self.assertEqual(central(base.replace("NCAA Men's Basketball", "NCAA Basketball"))["status"], "drift_or_inconclusive")
         self.assertEqual(central(base, NCAA_MODULE.replace('sport: "FCS"', 'sport: "HKY"'))["status"],

@@ -20,7 +20,8 @@ const MegaNcaa = (() => {
   const RAW_FEED = "https://raw.githubusercontent.com/NikkiVeracruz/ncaa-stats-link-dashboard/ncaa-data/feed.json";
   const ESPN_HOSTS = new Set(["www.espn.com", "espn.com"]);
   const AUTO_OPEN_AT_MOST = 20;
-  // The tracker refreshes about every five minutes. A list older than this is shown as out of date.
+  // The tracker is set to run every five minutes, but GitHub usually runs it about once an hour.
+  // A list older than this is shown as out of date.
   const STALE_AFTER_MS = 2 * 60 * 60 * 1000;
 
   // The ONLY categories this board will ever show.
@@ -35,12 +36,20 @@ const MegaNcaa = (() => {
       { sport: "FBS", label: "FBS", espn: "college-football" },
       { sport: "FCS", label: "FCS", espn: "college-football" },
     ] },
+    // DEC-010: hockey. ESPN gives hockey games no game page, box score or play-by-play link
+    // (checked on every game on Dec 10-11), so these cards usually show no link.
+    { id: "NCAA Men's Hockey", months: [10, 11, 12, 1, 2, 3, 4], noLinks: true, groups: [
+      { sport: "MIH", label: "Men's hockey", espn: "mens-college-hockey" },
+    ] },
+    { id: "NCAA Women's Hockey", months: [10, 11, 12, 1, 2, 3, 4], noLinks: true, groups: [
+      { sport: "WIH", label: "Women's hockey", espn: "womens-college-hockey" },
+    ] },
   ];
   const SPORT_INFO = {};
   for (const section of SECTIONS) {
     // A section with a single category (men's or women's basketball) needs no sub-heading.
     for (const group of section.groups) {
-      SPORT_INFO[group.sport] = { ...group, section: section.id, showGroup: section.groups.length > 1 };
+      SPORT_INFO[group.sport] = { ...group, section: section.id, showGroup: section.groups.length > 1, noLinks: section.noLinks === true };
     }
   }
 
@@ -147,7 +156,7 @@ const MegaNcaa = (() => {
         homeScore: gameState === "pre" ? null : scoreOrNull(raw.home_score),
         statusText: statusLabel(raw, gameState),
         neutral: raw.neutral_site === true,
-        links: espnLinks(raw, info, gameState),
+        links: espnLinks(raw, info, gameState), noLinks: info.noLinks,
         searchText: norm([away, home, ...schoolNames].join(" ")),
       });
     }
@@ -214,6 +223,12 @@ const MegaNcaa = (() => {
   function sectionStatus(section, games, model, nowMs) {
     if (model.error) return { label: "FEED UNAVAILABLE", style: "error", note: "" };
     if (!model.loaded) return { label: "MONITORING STATUS UNKNOWN", style: "", note: "" };
+    // The tracker names any sport it could not update this time (hockey is optional there).
+    const down = Array.isArray(model.feed && model.feed.unavailable_sports) ? model.feed.unavailable_sports : [];
+    if (section.groups.some(group => down.includes(group.sport))) {
+      return { label: "FEED UNAVAILABLE", style: "error",
+        note: "This sport could not be updated recently, so these games may be out of date." };
+    }
     const updated = Date.parse(model.feed && model.feed.updated_at);
     if (!Number.isFinite(updated) || nowMs - updated > STALE_AFTER_MS) {
       return { label: "MONITORING STATUS UNKNOWN", style: "",
@@ -240,6 +255,7 @@ const MegaNcaa = (() => {
       const shown = selectGames(mine, ctx);
       sections.push({
         id: section.id,
+        noLinks: section.noLinks === true,
         status: sectionStatus(section, mine, model, nowMs),
         visible: league === "all" || league === section.id,
         total: mine.length,
@@ -298,9 +314,15 @@ const MegaNcaa = (() => {
     }
     links.append(make(doc, "p", "muted", "Not an official league report"));
     for (const link of game.links) links.append(anchor(doc, link.label, link.url));
-    if (!game.links.length) links.append(make(doc, "p", "muted", "No game link available yet"));
+    if (!game.links.length) links.append(make(doc, "p", "muted", (game.noLinks ? "No game link available" : "No game link available yet")));
     c.append(match, status, links);
     return c;
+  }
+
+  // "A, B, C, D and E" for the warning that names every section.
+  function sectionNames() {
+    const names = SECTIONS.map(section => section.id);
+    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
   }
 
   const warningText = "This feed could not be refreshed. Previously loaded information, if any, is retained. " +
@@ -322,8 +344,10 @@ const MegaNcaa = (() => {
       make(doc, "span", "muted", view.total + " games"));
     details.append(summary);
     const content = make(doc, "div", "league-content");
-    content.append(make(doc, "p", "muted",
-      "Game list with a link to each game's page. These sections do not check official reports and are not counted in the totals above."));
+    content.append(make(doc, "p", "muted", (view.noLinks ?
+      "Game list. Hockey games usually have no game link, because the source does not give one. " :
+      "Game list with a link to each game's page. ") +
+      "These sections do not check official reports and are not counted in the totals above."));
     if (model.feed && model.feed.updated_at) {
       content.append(make(doc, "p", "muted", "Last feed update: " + new Date(model.feed.updated_at).toLocaleString()));
     }
@@ -371,7 +395,7 @@ const MegaNcaa = (() => {
     const view = buildView(model, ctx);
     const sectionNodes = [], combinedNodes = [];
     if (ctx.view === "combined") {
-      if (model.error) combinedNodes.push(make(doc, "p", "warning", "NCAA Men's Basketball, NCAA Women's Basketball and NCAA Football: " + warningText));
+      if (model.error) combinedNodes.push(make(doc, "p", "warning", sectionNames() + ": " + warningText));
       for (const game of view.combined) combinedNodes.push(card(doc, game, ctx));
     } else {
       for (const section of view.sections) {
@@ -401,7 +425,7 @@ const MegaNcaa = (() => {
 
   return {
     SECTIONS, TRACKER_PAGE, state, validateFeed, readGames, safeEspnUrl, espnLinks,
-    matchesQuery, selectGames, buildView, render, fetchFeed, filtersActive, sectionStatus,
+    matchesQuery, selectGames, buildView, render, fetchFeed, filtersActive, sectionStatus, sectionNames,
   };
 })();
 
