@@ -1,0 +1,19 @@
+# THROWAWAY READ-ONLY TRIAL. Never merge. Reads public UFC pages only; writes nothing.
+name: UFC read-only check
+on:
+  push:
+    branches: ["trial/ufc-readonly-20261212"]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Look at the UFC pages
+        run: python trial_ufc.py
