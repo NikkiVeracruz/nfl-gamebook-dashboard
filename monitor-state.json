@@ -3,12 +3,31 @@
   "notified": {},
   "pending_games": {
     "bears-at-dolphins-2026-reg-14": {
+      "away_name": "Chicago Bears",
+      "away_score": 29,
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/bears-at-dolphins-2026-reg-14",
-      "label": "Bears 29, Dolphins 23, Q4, CBS",
+      "home_name": "Miami Dolphins",
+      "home_score": 23,
+      "label": "Watch Replay, Bears 29, Dolphins 23, Sunday, December 13",
+      "period_scores": {
+        "away": [
+          10,
+          9,
+          7,
+          3
+        ],
+        "home": [
+          3,
+          10,
+          7,
+          3
+        ]
+      },
       "scoreboard_id": "401873111",
       "slug": "bears-at-dolphins-2026-reg-14",
-      "start_time": "2026-12-13T18:00Z"
+      "start_time": "2026-12-13T18:00Z",
+      "status": "Final"
     },
     "bills-at-packers-2026-reg-14": {
       "date": "2026-12-13",
@@ -21,7 +40,7 @@
     "broncos-at-jets-2026-reg-14": {
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/broncos-at-jets-2026-reg-14",
-      "label": "Broncos 21, Jets 15, Q4, CBS",
+      "label": "Broncos 21, Jets 22, Q4, CBS",
       "scoreboard_id": "401873112",
       "slug": "broncos-at-jets-2026-reg-14",
       "start_time": "2026-12-13T18:00Z"
@@ -37,37 +56,10 @@
     "chargers-at-raiders-2026-reg-14": {
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/chargers-at-raiders-2026-reg-14",
-      "label": "Chargers 0, Raiders 0, Q1, CBS",
+      "label": "Chargers 7, Raiders 0, Q1, CBS",
       "scoreboard_id": "401873118",
       "slug": "chargers-at-raiders-2026-reg-14",
       "start_time": "2026-12-13T21:05Z"
-    },
-    "chiefs-at-bengals-2026-reg-14": {
-      "away_name": "Kansas City Chiefs",
-      "away_score": 20,
-      "date": "2026-12-13",
-      "game_url": "https://www.nfl.com/games/chiefs-at-bengals-2026-reg-14",
-      "home_name": "Cincinnati Bengals",
-      "home_score": 30,
-      "label": "Watch Replay, Chiefs 20, Bengals 30, Sunday, December 13",
-      "period_scores": {
-        "away": [
-          3,
-          3,
-          14,
-          0
-        ],
-        "home": [
-          3,
-          10,
-          7,
-          10
-        ]
-      },
-      "scoreboard_id": "401873119",
-      "slug": "chiefs-at-bengals-2026-reg-14",
-      "start_time": "2026-12-13T18:00Z",
-      "status": "Final"
     },
     "giants-at-seahawks-2026-reg-14": {
       "date": "2026-12-13",
@@ -86,12 +78,31 @@
       "start_time": "2026-12-13T21:25Z"
     },
     "saints-at-panthers-2026-reg-14": {
+      "away_name": "New Orleans Saints",
+      "away_score": 35,
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/saints-at-panthers-2026-reg-14",
-      "label": "Saints 35, Panthers 52, Q4, CBS",
+      "home_name": "Carolina Panthers",
+      "home_score": 52,
+      "label": "Watch Replay, Saints 35, Panthers 52, Sunday, December 13",
+      "period_scores": {
+        "away": [
+          7,
+          14,
+          7,
+          7
+        ],
+        "home": [
+          14,
+          14,
+          14,
+          10
+        ]
+      },
       "scoreboard_id": "401873115",
       "slug": "saints-at-panthers-2026-reg-14",
-      "start_time": "2026-12-13T18:00Z"
+      "start_time": "2026-12-13T18:00Z",
+      "status": "Final"
     },
     "steelers-at-jaguars-2026-reg-14": {
       "date": "2026-12-14",
@@ -100,41 +111,11 @@
       "scoreboard_id": "401873123",
       "slug": "steelers-at-jaguars-2026-reg-14",
       "start_time": "2026-12-15T01:15Z"
-    },
-    "texans-at-commanders-2026-reg-14": {
-      "away_name": "Houston Texans",
-      "away_score": 19,
-      "date": "2026-12-13",
-      "final_period": 5,
-      "game_url": "https://www.nfl.com/games/texans-at-commanders-2026-reg-14",
-      "home_name": "Washington Commanders",
-      "home_score": 22,
-      "label": "Watch Replay, Texans 19, Commanders 22, Sunday, December 13",
-      "period_scores": {
-        "away": [
-          7,
-          6,
-          3,
-          3,
-          0
-        ],
-        "home": [
-          3,
-          3,
-          7,
-          6,
-          3
-        ]
-      },
-      "scoreboard_id": "401873113",
-      "slug": "texans-at-commanders-2026-reg-14",
-      "start_time": "2026-12-13T18:00Z",
-      "status": "Final"
     }
   },
   "pending_overdue_pdf": true,
   "unresolved_final_games": [
-    "chiefs-at-bengals-2026-reg-14",
-    "texans-at-commanders-2026-reg-14"
+    "bears-at-dolphins-2026-reg-14",
+    "saints-at-panthers-2026-reg-14"
   ]
 }
