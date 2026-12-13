@@ -5,7 +5,7 @@
     "bears-at-dolphins-2026-reg-14": {
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/bears-at-dolphins-2026-reg-14",
-      "label": "Bears at Dolphins, Sunday, December 13th, 1:00 PM, CBS",
+      "label": "Bears 29, Dolphins 20, Q4, CBS",
       "scoreboard_id": "401873111",
       "slug": "bears-at-dolphins-2026-reg-14",
       "start_time": "2026-12-13T18:00Z"
@@ -21,7 +21,7 @@
     "broncos-at-jets-2026-reg-14": {
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/broncos-at-jets-2026-reg-14",
-      "label": "Broncos at Jets, Sunday, December 13th, 1:00 PM, CBS",
+      "label": "Broncos 13, Jets 15, Q4, CBS",
       "scoreboard_id": "401873112",
       "slug": "broncos-at-jets-2026-reg-14",
       "start_time": "2026-12-13T18:00Z"
@@ -29,7 +29,7 @@
     "buccaneers-at-ravens-2026-reg-14": {
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/buccaneers-at-ravens-2026-reg-14",
-      "label": "Buccaneers at Ravens, Sunday, December 13th, 1:00 PM, FOX",
+      "label": "Buccaneers 27, Ravens 32, Q4, FOX",
       "scoreboard_id": "401873116",
       "slug": "buccaneers-at-ravens-2026-reg-14",
       "start_time": "2026-12-13T18:00Z"
@@ -45,26 +45,37 @@
     "chiefs-at-bengals-2026-reg-14": {
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/chiefs-at-bengals-2026-reg-14",
-      "label": "Chiefs at Bengals, Sunday, December 13th, 1:00 PM, FOX",
+      "label": "Chiefs 20, Bengals 23, Q4, FOX",
       "scoreboard_id": "401873119",
       "slug": "chiefs-at-bengals-2026-reg-14",
       "start_time": "2026-12-13T18:00Z"
     },
-    "colts-at-eagles-2026-reg-14": {
-      "date": "2026-12-13",
-      "game_url": "https://www.nfl.com/games/colts-at-eagles-2026-reg-14",
-      "label": "Colts at Eagles, Sunday, December 13th, 1:00 PM, FOX",
-      "scoreboard_id": "401873114",
-      "slug": "colts-at-eagles-2026-reg-14",
-      "start_time": "2026-12-13T18:00Z"
-    },
     "falcons-at-browns-2026-reg-14": {
+      "away_name": "Atlanta Falcons",
+      "away_score": 13,
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/falcons-at-browns-2026-reg-14",
-      "label": "Falcons at Browns, Sunday, December 13th, 1:00 PM, CBS",
+      "home_name": "Cleveland Browns",
+      "home_score": 27,
+      "label": "Watch Replay, Falcons 13, Browns 27, Sunday, December 13",
+      "period_scores": {
+        "away": [
+          0,
+          6,
+          0,
+          7
+        ],
+        "home": [
+          7,
+          10,
+          7,
+          3
+        ]
+      },
       "scoreboard_id": "401873110",
       "slug": "falcons-at-browns-2026-reg-14",
-      "start_time": "2026-12-13T18:00Z"
+      "start_time": "2026-12-13T18:00Z",
+      "status": "Final"
     },
     "giants-at-seahawks-2026-reg-14": {
       "date": "2026-12-13",
@@ -85,7 +96,7 @@
     "saints-at-panthers-2026-reg-14": {
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/saints-at-panthers-2026-reg-14",
-      "label": "Saints at Panthers, Sunday, December 13th, 1:00 PM, CBS",
+      "label": "Saints 35, Panthers 52, Q4, CBS",
       "scoreboard_id": "401873115",
       "slug": "saints-at-panthers-2026-reg-14",
       "start_time": "2026-12-13T18:00Z"
@@ -101,20 +112,42 @@
     "texans-at-commanders-2026-reg-14": {
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/texans-at-commanders-2026-reg-14",
-      "label": "Texans at Commanders, Sunday, December 13th, 1:00 PM, CBS",
+      "label": "Texans 19, Commanders 19, OT, CBS",
       "scoreboard_id": "401873113",
       "slug": "texans-at-commanders-2026-reg-14",
       "start_time": "2026-12-13T18:00Z"
     },
     "titans-at-lions-2026-reg-14": {
+      "away_name": "Tennessee Titans",
+      "away_score": 24,
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/titans-at-lions-2026-reg-14",
-      "label": "Titans at Lions, Sunday, December 13th, 1:00 PM, FOX",
+      "home_name": "Detroit Lions",
+      "home_score": 31,
+      "label": "Watch Replay, Titans 24, Lions 31, Sunday, December 13",
+      "period_scores": {
+        "away": [
+          0,
+          10,
+          0,
+          14
+        ],
+        "home": [
+          7,
+          10,
+          14,
+          0
+        ]
+      },
       "scoreboard_id": "401873117",
       "slug": "titans-at-lions-2026-reg-14",
-      "start_time": "2026-12-13T18:00Z"
+      "start_time": "2026-12-13T18:00Z",
+      "status": "Final"
     }
   },
-  "pending_overdue_pdf": false,
-  "unresolved_final_games": []
+  "pending_overdue_pdf": true,
+  "unresolved_final_games": [
+    "falcons-at-browns-2026-reg-14",
+    "titans-at-lions-2026-reg-14"
+  ]
 }

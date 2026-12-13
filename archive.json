@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-13T20:44:24.140816+00:00",
+  "updated_at": "2026-12-13T21:04:18.204495+00:00",
   "games": [
+    {
+      "slug": "colts-at-eagles-2026-reg-14",
+      "date": "2026-12-13",
+      "label": "Watch Replay, Colts 27, Eagles 0, Sunday, December 13",
+      "game_url": "https://www.nfl.com/games/colts-at-eagles-2026-reg-14",
+      "scoreboard_id": "401873114",
+      "start_time": "2026-12-13T18:00Z",
+      "period_scores": {
+        "away": [
+          3,
+          14,
+          7,
+          3
+        ],
+        "home": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 27,
+      "home_score": 0,
+      "away_name": "Indianapolis Colts",
+      "home_name": "Philadelphia Eagles",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797195525/gamecenter/ac411814-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "vikings-at-patriots-2026-reg-14",
       "date": "2026-12-10",
