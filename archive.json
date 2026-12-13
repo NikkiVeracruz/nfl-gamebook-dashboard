@@ -1,6 +1,62 @@
 {
-  "updated_at": "2026-12-13T21:04:18.204495+00:00",
+  "updated_at": "2026-12-13T21:14:05.041115+00:00",
   "games": [
+    {
+      "slug": "titans-at-lions-2026-reg-14",
+      "date": "2026-12-13",
+      "label": "Watch Replay, Titans 24, Lions 31, Sunday, December 13",
+      "game_url": "https://www.nfl.com/games/titans-at-lions-2026-reg-14",
+      "scoreboard_id": "401873117",
+      "start_time": "2026-12-13T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          10,
+          0,
+          14
+        ],
+        "home": [
+          7,
+          10,
+          14,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 24,
+      "home_score": 31,
+      "away_name": "Tennessee Titans",
+      "home_name": "Detroit Lions",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797196246/gamecenter/ac208ebc-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "falcons-at-browns-2026-reg-14",
+      "date": "2026-12-13",
+      "label": "Watch Replay, Falcons 13, Browns 27, Sunday, December 13",
+      "game_url": "https://www.nfl.com/games/falcons-at-browns-2026-reg-14",
+      "scoreboard_id": "401873110",
+      "start_time": "2026-12-13T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          6,
+          0,
+          7
+        ],
+        "home": [
+          7,
+          10,
+          7,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 13,
+      "home_score": 27,
+      "away_name": "Atlanta Falcons",
+      "home_name": "Cleveland Browns",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797196125/gamecenter/ac208bad-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "colts-at-eagles-2026-reg-14",
       "date": "2026-12-13",
