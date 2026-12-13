@@ -2,33 +2,6 @@
   "last_checked_at": "2026-12-13T20:44:30.506335+00:00",
   "notified": {},
   "pending_games": {
-    "bears-at-dolphins-2026-reg-14": {
-      "away_name": "Chicago Bears",
-      "away_score": 29,
-      "date": "2026-12-13",
-      "game_url": "https://www.nfl.com/games/bears-at-dolphins-2026-reg-14",
-      "home_name": "Miami Dolphins",
-      "home_score": 23,
-      "label": "Watch Replay, Bears 29, Dolphins 23, Sunday, December 13",
-      "period_scores": {
-        "away": [
-          10,
-          9,
-          7,
-          3
-        ],
-        "home": [
-          3,
-          10,
-          7,
-          3
-        ]
-      },
-      "scoreboard_id": "401873111",
-      "slug": "bears-at-dolphins-2026-reg-14",
-      "start_time": "2026-12-13T18:00Z",
-      "status": "Final"
-    },
     "bills-at-packers-2026-reg-14": {
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/bills-at-packers-2026-reg-14",
@@ -115,7 +88,6 @@
   },
   "pending_overdue_pdf": true,
   "unresolved_final_games": [
-    "bears-at-dolphins-2026-reg-14",
     "saints-at-panthers-2026-reg-14"
   ]
 }

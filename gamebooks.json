@@ -102,7 +102,8 @@
       "away_score": 29,
       "home_score": 23,
       "away_name": "Chicago Bears",
-      "home_name": "Miami Dolphins"
+      "home_name": "Miami Dolphins",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797196726/gamecenter/ac2091af-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "chiefs-at-bengals-2026-reg-14",
@@ -283,5 +284,5 @@
       "start_time": "2026-12-15T01:15Z"
     }
   ],
-  "updated_at": "2026-12-13T21:19:35.704024+00:00"
+  "updated_at": "2026-12-13T21:20:57.172827+00:00"
 }
