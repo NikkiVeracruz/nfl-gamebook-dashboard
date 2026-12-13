@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T21:20:57.305033+00:00",
+  "updated_at": "2026-12-13T21:22:17.610849+00:00",
   "games": [
     {
       "slug": "titans-at-lions-2026-reg-14",
@@ -59,6 +59,34 @@
       "away_name": "Houston Texans",
       "home_name": "Washington Commanders",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797196485/gamecenter/ac4122e2-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "saints-at-panthers-2026-reg-14",
+      "date": "2026-12-13",
+      "label": "Watch Replay, Saints 35, Panthers 52, Sunday, December 13",
+      "game_url": "https://www.nfl.com/games/saints-at-panthers-2026-reg-14",
+      "scoreboard_id": "401873115",
+      "start_time": "2026-12-13T18:00Z",
+      "period_scores": {
+        "away": [
+          7,
+          14,
+          7,
+          7
+        ],
+        "home": [
+          14,
+          14,
+          14,
+          10
+        ]
+      },
+      "status": "Final",
+      "away_score": 35,
+      "home_score": 52,
+      "away_name": "New Orleans Saints",
+      "home_name": "Carolina Panthers",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797196785/gamecenter/ac208883-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "falcons-at-browns-2026-reg-14",

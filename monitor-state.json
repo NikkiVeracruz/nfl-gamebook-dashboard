@@ -50,33 +50,6 @@
       "slug": "rams-at-49ers-2026-reg-14",
       "start_time": "2026-12-13T21:25Z"
     },
-    "saints-at-panthers-2026-reg-14": {
-      "away_name": "New Orleans Saints",
-      "away_score": 35,
-      "date": "2026-12-13",
-      "game_url": "https://www.nfl.com/games/saints-at-panthers-2026-reg-14",
-      "home_name": "Carolina Panthers",
-      "home_score": 52,
-      "label": "Watch Replay, Saints 35, Panthers 52, Sunday, December 13",
-      "period_scores": {
-        "away": [
-          7,
-          14,
-          7,
-          7
-        ],
-        "home": [
-          14,
-          14,
-          14,
-          10
-        ]
-      },
-      "scoreboard_id": "401873115",
-      "slug": "saints-at-panthers-2026-reg-14",
-      "start_time": "2026-12-13T18:00Z",
-      "status": "Final"
-    },
     "steelers-at-jaguars-2026-reg-14": {
       "date": "2026-12-14",
       "game_url": "https://www.nfl.com/games/steelers-at-jaguars-2026-reg-14",
@@ -86,8 +59,6 @@
       "start_time": "2026-12-15T01:15Z"
     }
   },
-  "pending_overdue_pdf": true,
-  "unresolved_final_games": [
-    "saints-at-panthers-2026-reg-14"
-  ]
+  "pending_overdue_pdf": false,
+  "unresolved_final_games": []
 }
