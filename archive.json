@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T21:22:17.610849+00:00",
+  "updated_at": "2026-12-13T21:32:46.802248+00:00",
   "games": [
     {
       "slug": "titans-at-lions-2026-reg-14",
@@ -171,6 +171,62 @@
       "away_name": "Kansas City Chiefs",
       "home_name": "Cincinnati Bengals",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797196606/gamecenter/ac412c64-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "buccaneers-at-ravens-2026-reg-14",
+      "date": "2026-12-13",
+      "label": "Watch Replay, Buccaneers 33, Ravens 32, Sunday, December 13",
+      "game_url": "https://www.nfl.com/games/buccaneers-at-ravens-2026-reg-14",
+      "scoreboard_id": "401873116",
+      "start_time": "2026-12-13T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          14,
+          7,
+          12
+        ],
+        "home": [
+          9,
+          7,
+          0,
+          16
+        ]
+      },
+      "status": "Final",
+      "away_score": 33,
+      "home_score": 32,
+      "away_name": "Tampa Bay Buccaneers",
+      "home_name": "Baltimore Ravens",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797197385/gamecenter/ac208548-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "broncos-at-jets-2026-reg-14",
+      "date": "2026-12-13",
+      "label": "Watch Replay, Broncos 24, Jets 22, Sunday, December 13",
+      "game_url": "https://www.nfl.com/games/broncos-at-jets-2026-reg-14",
+      "scoreboard_id": "401873112",
+      "start_time": "2026-12-13T18:00Z",
+      "period_scores": {
+        "away": [
+          7,
+          3,
+          0,
+          14
+        ],
+        "home": [
+          3,
+          6,
+          6,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 24,
+      "home_score": 22,
+      "away_name": "Denver Broncos",
+      "home_name": "New York Jets",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797197386/gamecenter/ac2094c8-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "bears-at-dolphins-2026-reg-14",

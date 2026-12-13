@@ -1,5 +1,5 @@
 {
-  "last_checked_at": "2026-12-13T20:44:30.506335+00:00",
+  "last_checked_at": "2026-12-13T21:32:46.742191+00:00",
   "notified": {},
   "pending_games": {
     "bills-at-packers-2026-reg-14": {
@@ -9,22 +9,6 @@
       "scoreboard_id": "401873122",
       "slug": "bills-at-packers-2026-reg-14",
       "start_time": "2026-12-14T01:20Z"
-    },
-    "broncos-at-jets-2026-reg-14": {
-      "date": "2026-12-13",
-      "game_url": "https://www.nfl.com/games/broncos-at-jets-2026-reg-14",
-      "label": "Broncos 21, Jets 22, Q4, CBS",
-      "scoreboard_id": "401873112",
-      "slug": "broncos-at-jets-2026-reg-14",
-      "start_time": "2026-12-13T18:00Z"
-    },
-    "buccaneers-at-ravens-2026-reg-14": {
-      "date": "2026-12-13",
-      "game_url": "https://www.nfl.com/games/buccaneers-at-ravens-2026-reg-14",
-      "label": "Buccaneers 27, Ravens 32, Q4, FOX",
-      "scoreboard_id": "401873116",
-      "slug": "buccaneers-at-ravens-2026-reg-14",
-      "start_time": "2026-12-13T18:00Z"
     },
     "chargers-at-raiders-2026-reg-14": {
       "date": "2026-12-13",
