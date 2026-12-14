@@ -38,27 +38,11 @@
       "start_time": "2026-12-14T01:20Z"
     },
     {
-      "slug": "chargers-at-raiders-2026-reg-14",
-      "date": "2026-12-13",
-      "label": "Chargers 7, Raiders 0, Q1, CBS",
-      "game_url": "https://www.nfl.com/games/chargers-at-raiders-2026-reg-14",
-      "scoreboard_id": "401873118",
-      "start_time": "2026-12-13T21:05Z"
-    },
-    {
       "slug": "giants-at-seahawks-2026-reg-14",
       "date": "2026-12-13",
-      "label": "Giants at Seahawks, Sunday, December 13th, 4:25 PM, FOX",
+      "label": "Giants 10, Seahawks 38, Q4, FOX",
       "game_url": "https://www.nfl.com/games/giants-at-seahawks-2026-reg-14",
       "scoreboard_id": "401873121",
-      "start_time": "2026-12-13T21:25Z"
-    },
-    {
-      "slug": "rams-at-49ers-2026-reg-14",
-      "date": "2026-12-13",
-      "label": "Rams at 49ers, Sunday, December 13th, 4:25 PM, FOX",
-      "game_url": "https://www.nfl.com/games/rams-at-49ers-2026-reg-14",
-      "scoreboard_id": "401873120",
       "start_time": "2026-12-13T21:25Z"
     },
     {
@@ -146,6 +130,34 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797197385/gamecenter/ac208548-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
+      "slug": "chargers-at-raiders-2026-reg-14",
+      "date": "2026-12-13",
+      "label": "Watch Replay, Chargers 41, Raiders 18, Sunday, December 13",
+      "game_url": "https://www.nfl.com/games/chargers-at-raiders-2026-reg-14",
+      "scoreboard_id": "401873118",
+      "start_time": "2026-12-13T21:05Z",
+      "period_scores": {
+        "away": [
+          14,
+          7,
+          0,
+          20
+        ],
+        "home": [
+          3,
+          3,
+          6,
+          6
+        ]
+      },
+      "status": "Final",
+      "away_score": 41,
+      "home_score": 18,
+      "away_name": "Los Angeles Chargers",
+      "home_name": "Las Vegas Raiders",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797207358/gamecenter/ac4128a9-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
       "slug": "chiefs-at-bengals-2026-reg-14",
       "date": "2026-12-13",
       "label": "Watch Replay, Chiefs 20, Bengals 30, Sunday, December 13",
@@ -228,6 +240,33 @@
       "away_name": "Atlanta Falcons",
       "home_name": "Cleveland Browns",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797196125/gamecenter/ac208bad-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "rams-at-49ers-2026-reg-14",
+      "date": "2026-12-13",
+      "label": "Watch Replay, Rams 12, 49ers 27, Sunday, December 13",
+      "game_url": "https://www.nfl.com/games/rams-at-49ers-2026-reg-14",
+      "scoreboard_id": "401873120",
+      "start_time": "2026-12-13T21:25Z",
+      "period_scores": {
+        "away": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "home": [
+          7,
+          10,
+          7,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 12,
+      "home_score": 27,
+      "away_name": "Los Angeles Rams",
+      "home_name": "San Francisco 49ers"
     },
     {
       "slug": "saints-at-panthers-2026-reg-14",
@@ -325,5 +364,5 @@
       "start_time": "2026-12-15T01:15Z"
     }
   ],
-  "updated_at": "2026-12-13T21:33:08.389080+00:00"
+  "updated_at": "2026-12-14T00:21:54.365523+00:00"
 }

@@ -10,29 +10,40 @@
       "slug": "bills-at-packers-2026-reg-14",
       "start_time": "2026-12-14T01:20Z"
     },
-    "chargers-at-raiders-2026-reg-14": {
-      "date": "2026-12-13",
-      "game_url": "https://www.nfl.com/games/chargers-at-raiders-2026-reg-14",
-      "label": "Chargers 7, Raiders 0, Q1, CBS",
-      "scoreboard_id": "401873118",
-      "slug": "chargers-at-raiders-2026-reg-14",
-      "start_time": "2026-12-13T21:05Z"
-    },
     "giants-at-seahawks-2026-reg-14": {
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/giants-at-seahawks-2026-reg-14",
-      "label": "Giants at Seahawks, Sunday, December 13th, 4:25 PM, FOX",
+      "label": "Giants 10, Seahawks 38, Q4, FOX",
       "scoreboard_id": "401873121",
       "slug": "giants-at-seahawks-2026-reg-14",
       "start_time": "2026-12-13T21:25Z"
     },
     "rams-at-49ers-2026-reg-14": {
+      "away_name": "Los Angeles Rams",
+      "away_score": 12,
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/rams-at-49ers-2026-reg-14",
-      "label": "Rams at 49ers, Sunday, December 13th, 4:25 PM, FOX",
+      "home_name": "San Francisco 49ers",
+      "home_score": 27,
+      "label": "Watch Replay, Rams 12, 49ers 27, Sunday, December 13",
+      "period_scores": {
+        "away": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "home": [
+          7,
+          10,
+          7,
+          3
+        ]
+      },
       "scoreboard_id": "401873120",
       "slug": "rams-at-49ers-2026-reg-14",
-      "start_time": "2026-12-13T21:25Z"
+      "start_time": "2026-12-13T21:25Z",
+      "status": "Final"
     },
     "steelers-at-jaguars-2026-reg-14": {
       "date": "2026-12-14",
@@ -43,6 +54,8 @@
       "start_time": "2026-12-15T01:15Z"
     }
   },
-  "pending_overdue_pdf": false,
-  "unresolved_final_games": []
+  "pending_overdue_pdf": true,
+  "unresolved_final_games": [
+    "rams-at-49ers-2026-reg-14"
+  ]
 }

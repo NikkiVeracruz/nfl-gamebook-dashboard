@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T00:02:01.396591+00:00",
+  "updated_at": "2026-12-14T00:21:54.427308+00:00",
   "games": [
     {
       "slug": "titans-at-lions-2026-reg-14",
@@ -171,6 +171,34 @@
       "away_name": "Kansas City Chiefs",
       "home_name": "Cincinnati Bengals",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797196606/gamecenter/ac412c64-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "chargers-at-raiders-2026-reg-14",
+      "date": "2026-12-13",
+      "label": "Watch Replay, Chargers 41, Raiders 18, Sunday, December 13",
+      "game_url": "https://www.nfl.com/games/chargers-at-raiders-2026-reg-14",
+      "scoreboard_id": "401873118",
+      "start_time": "2026-12-13T21:05Z",
+      "period_scores": {
+        "away": [
+          14,
+          7,
+          0,
+          20
+        ],
+        "home": [
+          3,
+          3,
+          6,
+          6
+        ]
+      },
+      "status": "Final",
+      "away_score": 41,
+      "home_score": 18,
+      "away_name": "Los Angeles Chargers",
+      "home_name": "Las Vegas Raiders",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797207358/gamecenter/ac4128a9-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "buccaneers-at-ravens-2026-reg-14",
