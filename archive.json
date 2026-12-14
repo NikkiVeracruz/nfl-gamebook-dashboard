@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T00:31:38.420266+00:00",
+  "updated_at": "2026-12-14T00:38:17.517141+00:00",
   "games": [
     {
       "slug": "titans-at-lions-2026-reg-14",
@@ -115,6 +115,34 @@
       "away_name": "Los Angeles Rams",
       "home_name": "San Francisco 49ers",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797208018/gamecenter/ac4134f5-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "giants-at-seahawks-2026-reg-14",
+      "date": "2026-12-13",
+      "label": "Watch Replay, Giants 10, Seahawks 38, Sunday, December 13",
+      "game_url": "https://www.nfl.com/games/giants-at-seahawks-2026-reg-14",
+      "scoreboard_id": "401873121",
+      "start_time": "2026-12-13T21:25Z",
+      "period_scores": {
+        "away": [
+          7,
+          3,
+          0,
+          0
+        ],
+        "home": [
+          7,
+          10,
+          14,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 10,
+      "home_score": 38,
+      "away_name": "New York Giants",
+      "home_name": "Seattle Seahawks",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797208498/gamecenter/ac413167-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "falcons-at-browns-2026-reg-14",

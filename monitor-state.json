@@ -5,49 +5,20 @@
     "bills-at-packers-2026-reg-14": {
       "date": "2026-12-13",
       "game_url": "https://www.nfl.com/games/bills-at-packers-2026-reg-14",
-      "label": "Bills at Packers, Sunday, December 13th, 8:20 PM, NBC",
+      "label": "Bills at Packers, Sunday, December 13th, 8:20 PM, GamePass",
       "scoreboard_id": "401873122",
       "slug": "bills-at-packers-2026-reg-14",
       "start_time": "2026-12-14T01:20Z"
     },
-    "giants-at-seahawks-2026-reg-14": {
-      "away_name": "New York Giants",
-      "away_score": 10,
-      "date": "2026-12-13",
-      "game_url": "https://www.nfl.com/games/giants-at-seahawks-2026-reg-14",
-      "home_name": "Seattle Seahawks",
-      "home_score": 38,
-      "label": "Watch Replay, Giants 10, Seahawks 38, Sunday, December 13",
-      "period_scores": {
-        "away": [
-          7,
-          3,
-          0,
-          0
-        ],
-        "home": [
-          7,
-          10,
-          14,
-          7
-        ]
-      },
-      "scoreboard_id": "401873121",
-      "slug": "giants-at-seahawks-2026-reg-14",
-      "start_time": "2026-12-13T21:25Z",
-      "status": "Final"
-    },
     "steelers-at-jaguars-2026-reg-14": {
       "date": "2026-12-14",
       "game_url": "https://www.nfl.com/games/steelers-at-jaguars-2026-reg-14",
-      "label": "Steelers at Jaguars, Monday, December 14th, 8:15 PM, ESPN",
+      "label": "Steelers at Jaguars, Monday, December 14th, 8:15 PM, GamePass",
       "scoreboard_id": "401873123",
       "slug": "steelers-at-jaguars-2026-reg-14",
       "start_time": "2026-12-15T01:15Z"
     }
   },
-  "pending_overdue_pdf": true,
-  "unresolved_final_games": [
-    "giants-at-seahawks-2026-reg-14"
-  ]
+  "pending_overdue_pdf": false,
+  "unresolved_final_games": []
 }

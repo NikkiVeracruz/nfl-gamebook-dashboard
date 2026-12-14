@@ -32,7 +32,7 @@
     {
       "slug": "bills-at-packers-2026-reg-14",
       "date": "2026-12-13",
-      "label": "Bills at Packers, Sunday, December 13th, 8:20 PM, NBC",
+      "label": "Bills at Packers, Sunday, December 13th, 8:20 PM, GamePass",
       "game_url": "https://www.nfl.com/games/bills-at-packers-2026-reg-14",
       "scoreboard_id": "401873122",
       "start_time": "2026-12-14T01:20Z"
@@ -258,7 +258,8 @@
       "away_score": 10,
       "home_score": 38,
       "away_name": "New York Giants",
-      "home_name": "Seattle Seahawks"
+      "home_name": "Seattle Seahawks",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797208498/gamecenter/ac413167-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "rams-at-49ers-2026-reg-14",
@@ -378,11 +379,11 @@
     {
       "slug": "steelers-at-jaguars-2026-reg-14",
       "date": "2026-12-14",
-      "label": "Steelers at Jaguars, Monday, December 14th, 8:15 PM, ESPN",
+      "label": "Steelers at Jaguars, Monday, December 14th, 8:15 PM, GamePass",
       "game_url": "https://www.nfl.com/games/steelers-at-jaguars-2026-reg-14",
       "scoreboard_id": "401873123",
       "start_time": "2026-12-15T01:15Z"
     }
   ],
-  "updated_at": "2026-12-14T00:31:38.334633+00:00"
+  "updated_at": "2026-12-14T00:38:17.433639+00:00"
 }
