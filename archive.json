@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T04:41:18.083620+00:00",
+  "updated_at": "2026-12-14T04:51:56.123860+00:00",
   "games": [
     {
       "slug": "titans-at-lions-2026-reg-14",
@@ -311,6 +311,34 @@
       "away_name": "Denver Broncos",
       "home_name": "New York Jets",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797197386/gamecenter/ac2094c8-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "bills-at-packers-2026-reg-14",
+      "date": "2026-12-13",
+      "label": "Watch Replay, Bills 40, Packers 37, Sunday, December 13",
+      "game_url": "https://www.nfl.com/games/bills-at-packers-2026-reg-14",
+      "scoreboard_id": "401873122",
+      "start_time": "2026-12-14T01:20Z",
+      "period_scores": {
+        "away": [
+          7,
+          6,
+          14,
+          13
+        ],
+        "home": [
+          3,
+          20,
+          7,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 40,
+      "home_score": 37,
+      "away_name": "Buffalo Bills",
+      "home_name": "Green Bay Packers",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797223744/gamecenter/ac41381d-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "bears-at-dolphins-2026-reg-14",

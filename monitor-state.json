@@ -2,14 +2,6 @@
   "last_checked_at": "2026-12-14T04:41:19.025862+00:00",
   "notified": {},
   "pending_games": {
-    "bills-at-packers-2026-reg-14": {
-      "date": "2026-12-13",
-      "game_url": "https://www.nfl.com/games/bills-at-packers-2026-reg-14",
-      "label": "Bills at Packers, Sunday, December 13th, 8:20 PM, NBC",
-      "scoreboard_id": "401873122",
-      "slug": "bills-at-packers-2026-reg-14",
-      "start_time": "2026-12-14T01:20Z"
-    },
     "steelers-at-jaguars-2026-reg-14": {
       "date": "2026-12-14",
       "game_url": "https://www.nfl.com/games/steelers-at-jaguars-2026-reg-14",
