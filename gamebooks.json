@@ -399,11 +399,30 @@
     {
       "slug": "steelers-at-jaguars-2026-reg-14",
       "date": "2026-12-14",
-      "label": "Steelers at Jaguars, Monday, December 14th, 8:15 PM, ESPN",
+      "label": "Watch Replay, Steelers 9, Jaguars 27, Monday, December 14",
       "game_url": "https://www.nfl.com/games/steelers-at-jaguars-2026-reg-14",
       "scoreboard_id": "401873123",
-      "start_time": "2026-12-15T01:15Z"
+      "start_time": "2026-12-15T01:15Z",
+      "period_scores": {
+        "away": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "home": [
+          3,
+          14,
+          3,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 9,
+      "home_score": 27,
+      "away_name": "Pittsburgh Steelers",
+      "home_name": "Jacksonville Jaguars"
     }
   ],
-  "updated_at": "2026-12-14T04:51:56.046655+00:00"
+  "updated_at": "2026-12-15T04:16:49.336999+00:00"
 }
