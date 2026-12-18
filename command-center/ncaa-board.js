@@ -175,11 +175,14 @@ const MegaNcaa = (() => {
       const start = typeof raw.start_utc === "string" && Number.isFinite(Date.parse(raw.start_utc))
         ? raw.start_utc : "";
       const schools = raw.schools && typeof raw.schools === "object" ? raw.schools : {};
+      // ESPN's team numbers, used only to show small team logos. Anything unusual is simply ignored.
+      const ids = raw.team_ids && typeof raw.team_ids === "object" ? raw.team_ids : {};
+      const teamNumber = value => (typeof value === "string" || typeof value === "number") && /^\d{1,7}$/.test(String(value)) ? String(value) : "";
       const schoolNames = ["home", "away"].map(side => textOrEmpty(schools[side] && schools[side].name));
       games.push({
         key, sport, sectionId: info.section, groupLabel: info.showGroup ? info.label : "",
         state: gameState, date: day, start,
-        away, home,
+        away, home, awayId: teamNumber(ids.away), homeId: teamNumber(ids.home),
         awayScore: gameState === "pre" ? null : scoreOrNull(raw.away_score),
         homeScore: gameState === "pre" ? null : scoreOrNull(raw.home_score),
         statusText: statusLabel(raw, gameState),
@@ -337,6 +340,12 @@ const MegaNcaa = (() => {
     const links = make(doc, "div", "game-reports");
     match.append(make(doc, "span", "pill", game.sectionId));
     if (game.groupLabel) match.append(make(doc, "span", "pill competition-type", game.groupLabel));
+    // Small team logos, when the page provides them. A missing logo or any problem here changes nothing else.
+    try {
+      const logoRow = ctx.logos && typeof ctx.logos.collegeRow === "function"
+        ? ctx.logos.collegeRow(doc, game.awayId, game.away, game.homeId, game.home) : null;
+      if (logoRow) match.append(logoRow);
+    } catch (error) { /* the card is drawn without logos */ }
     match.append(make(doc, "p", "label", game.away + " @ " + game.home));
     match.append(make(doc, "p", "muted", game.date));
     const time = startTime(game, ctx.timeZone);
