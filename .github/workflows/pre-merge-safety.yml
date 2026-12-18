@@ -40,6 +40,8 @@ jobs:
           PYTHONPATH=tests:. python -m unittest discover -s tests -p 'test_nfl_adaptive_health.py' -v
       - name: Game-night fast lane safety tests
         run: python -m unittest discover -s tests -p 'test_fast_lane.py' -v
+      - name: Team logo list builder tests
+        run: python -m unittest discover -s tests -p 'test_build_team_logos.py' -v
       - name: Read-only live Rams gamebook proof
         if: github.head_ref == 'fix/nfl-report-discovery-rollover'
         run: python tests/live_rams_gamebook.py
@@ -57,7 +59,9 @@ jobs:
           node --check command-center/feed-loader.js
           node --check command-center/report-status.js
           node --check command-center/ncaa-board.js
-          node --test tests/test_mega_search.cjs tests/test_report_status.cjs tests/test_feed_loader.cjs tests/test_ncaa_board.cjs
+          node --check command-center/team-logos.js
+          node --check command-center/team-logos-data.js
+          node --test tests/test_mega_search.cjs tests/test_report_status.cjs tests/test_feed_loader.cjs tests/test_ncaa_board.cjs tests/test_team_logos.cjs
           python - <<'PY'
           from pathlib import Path
           html=Path("command-center/index.html").read_text()
