@@ -16,4 +16,4 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - name: Check ESPN team logos
-        run: python trial_logos.py
+        run: python trial_logos_build.py
