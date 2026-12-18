@@ -1,0 +1,19 @@
+# THROWAWAY READ-ONLY TRIAL. Never merge. Reads public pages only; writes nothing.
+name: Team logo read-only check
+on:
+  push:
+    branches: ["trial/logos-readonly-20261218"]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Check ESPN team logos
+        run: python trial_logos.py
