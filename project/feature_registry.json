@@ -1061,6 +1061,45 @@
       "notes": "Scope: Mega Board only, as the owner asked. The five league pages and the NCAA tracker page are unchanged and have no logos; adding them would need a new request. Tests: 16 board tests (every team on the board's list, name styles, bad input, address safety, drawing, failure behaviour, college cards, page wiring) and 9 builder tests, both run by the pre-merge safety workflow; the test for the logo list names the one expected gap (Connecticut Sun) so any other team losing its logo fails the check. Keeping it current: when a franchise is added, renamed or moves, update the team list in command-center/search.js and rebuild the logo list where ESPN can be reached (for example a GitHub Actions run): python tools/build_team_logos.py --out command-center/team-logos-data.js --college-feed <address of the tracker's feed.json>. New colleges that appear in the tracker later are covered by the usual picture address automatically; the 21 different-picture colleges are a snapshot taken on 2026-12-18. Limits: logos come from ESPN's image server, so if ESPN moves them or a network blocks that server the logos disappear and nothing else changes. Team logos belong to the leagues, teams and schools; they are shown for reference and are not copied into the repository. Evidence: read-only checks on the throwaway branch trial/logos-readonly-20261218 of the NFL repository (never merge; runs 50385875056, 50387194218, 50387542848, 50388162964, 50389457131), using an honest User-Agent and short pauses (roughly 1,700 requests to ESPN in total, almost all small picture checks spread over five runs). Branch the assistant could not delete (the owner can): trial/logos-readonly-20261218, and feat/mega-board-team-logos-20261218 in the NFL repository. Related: DEC-006 to DEC-011 (college sections), REQ-004."
     },
     {
+      "id": "DEC-014",
+      "title": "Mega Board color-codes report statuses and game status tags, each with a symbol",
+      "area": "interface",
+      "decision": "accepted",
+      "state": "implemented",
+      "summary": "On 2026-12-18 the owner asked what statuses can appear in the report section of a game card (answered in the conversation; no change), then asked 'Can you suggest some color coding for each status?'. The assistant suggested colors and drew a mockup; the owner replied 'I like the entire mockup you made. Go ahead and make all changes.' Done on 2026-12-18 (pull request #111, merged; pages deployed; the live files were checked afterwards). Display only: no status, count, label, filter, search or verification rule changed. Report line (right-hand column): All required reports verified = green with a check mark (unchanged color); Partial reports = yellow with a half circle; Verification pending = orange with an exclamation mark; Awaiting official gamebook / Awaiting reports (game over) = sky blue with an hourglass; Reports not yet available (game not over) = grey with a clock. Before this, Partial and Verification pending were the same amber, and Awaiting and Reports not yet available looked the same. Per-report tags (Verified / Verification pending / Awaiting) use the same colors; 'Awaiting' is grey before the game ends so it does not conflict with the grey line. Game status tags: Live = teal-blue with a dot (it used to share the 'verified' green), Scheduled = muted blue-grey, Final = bright pale, Postponed / Cancelled / Suspended / Delayed = violet with a triangle; 'Status unknown' keeps the plain tag. The NCAA college cards use the same Live / Scheduled / Final tag colors. The help panel's 'Game and report statuses' list shows each status in its color and symbol and gains 'Reports not yet available'.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/report-status.js"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/index.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/ncaa-board.js"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_status_colors.cjs"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_ncaa_board.cjs"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": ".github/workflows/pre-merge-safety.yml"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": ".github/workflows/mega-search-safety.yml"
+        }
+      ],
+      "notes": "How it works: four small helpers in command-center/report-status.js (reportClass, docClass, gamePillClass, notYetAvailable) only choose a CSS class; the page's card drawing uses them; the symbols are drawn with CSS so the words on a card are exactly what they were. Red is still reserved for real problems (FEED UNAVAILABLE). Every new text color has at least 4.5 to 1 contrast on its background (checked by a test), and each color has its own symbol so color is never the only clue (yellow, orange and green can look alike to some color-blind readers). Tests: tests/test_status_colors.cjs (12 tests: every real status combination for NFL, NBA/WNBA, NHL and MLB, grey before the game ends, bad input, the color rules, the symbols, the unchanged tags, contrast) and one college-card test; both are run by the pre-merge safety workflow and the search safety workflow. All 121 Node tests, the Python project tests, the register check and the NCAA wording check pass. The real page was loaded in a test browser with the saved league feeds (306 cards) plus seven sample cards, one per state; colors read back from the browser matched. After merge: the search safety check and the pages build succeeded for the merge commit; the live site's index.html, report-status.js and ncaa-board.js have exactly the merged file sizes and the new code is present (a first byte-for-byte compare reported a mismatch only because the throwaway check was cut from an out-of-date local copy; the sizes matched the merged files exactly). Not verified: the assistant has not seen the live site in a browser, so the owner should look; the saved league feeds were from the off-season, so the real pages had only 'verified' and 'not yet available' lines (the other states were checked with sample cards). In a Windows high-contrast mode the symbols may not show; the words and tags still do. Possible later idea, not requested and not built: a red or coral 'overdue' color once the league's usual posting time has passed (needs new logic). Branch the assistant could not delete (the owner can): feat/mega-board-status-colors-20261218 and trial/livecheck-colors-20261218 in the NFL repository (never merge the trial one). Related: DEC-013 (logos), DEC-012 (fast lane)."
+    },
+    {
       "id": "IDEA-001",
       "title": "Dedicated player-level statistics search",
       "area": "suggestion",
