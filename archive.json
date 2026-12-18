@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-18T04:22:19.028744+00:00",
+  "updated_at": "2026-12-18T04:33:09.357288+00:00",
   "games": [
+    {
+      "slug": "49ers-at-chargers-2026-reg-15",
+      "date": "2026-12-17",
+      "label": "Watch Replay, 49ers 31, Chargers 21, Thursday, December 17",
+      "game_url": "https://www.nfl.com/games/49ers-at-chargers-2026-reg-15",
+      "scoreboard_id": "401873124",
+      "start_time": "2026-12-18T01:15Z",
+      "period_scores": {
+        "away": [
+          14,
+          7,
+          7,
+          3
+        ],
+        "home": [
+          7,
+          0,
+          0,
+          14
+        ]
+      },
+      "status": "Final",
+      "away_score": 31,
+      "home_score": 21,
+      "away_name": "San Francisco 49ers",
+      "home_name": "Los Angeles Chargers",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797568233/gamecenter/ac413e34-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "steelers-at-jaguars-2026-reg-14",
       "date": "2026-12-14",
