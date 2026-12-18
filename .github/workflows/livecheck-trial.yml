@@ -1,0 +1,17 @@
+# THROWAWAY READ-ONLY CHECK. Never merge. Reads our own public pages only; writes nothing.
+name: Live site read-only check
+on:
+  push:
+    branches: ["trial/livecheck-colors-20261218"]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python trial_live.py
