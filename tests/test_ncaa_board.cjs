@@ -731,3 +731,18 @@ test("the NCAA help text does not name ESPN and explains the status tags", () =>
   for (const word of ["MONITORING", "OFFSEASON", "PAUSED", "FEED UNAVAILABLE", "MONITORING STATUS UNKNOWN"]) assert.ok(help.includes(word), word);
   assert.ok(/not official league reports/.test(help));
 });
+
+// ---- status tag colours (DEC-014): the college cards use the same classes as the league cards ----
+test("college cards: live, scheduled and final tags get the same colour classes as the league cards", () => {
+  const model = modelOf(game(), liveGame({ key: "l", espn_game_id: "401900041" }), finalGame({ key: "f", espn_game_id: "401900042" }));
+  const { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf({ query: "umass" }), model, doc);
+  const tags = byClass(sections, "game").map(g => {
+    const pill = byClass(byClass(g, "game-status")[0], "pill")[0];
+    return [pill.textContent, pill.className];
+  });
+  const byText = Object.fromEntries(tags.map(([text, cls]) => [text, cls]));
+  assert.equal(Object.values(byText).length, 3, JSON.stringify(tags));
+  assert.deepEqual(Object.values(byText).sort(), ["pill game-final", "pill game-live", "pill game-scheduled"]);
+  assert.ok(!Object.values(byText).some(cls => classes({ className: cls }).includes("active")), "the green monitoring colour is no longer used on game tags");
+});

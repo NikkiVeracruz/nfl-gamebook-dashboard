@@ -328,6 +328,12 @@ const MegaNcaa = (() => {
     } catch { return ""; }
   }
 
+  // Colour class for a game's status tag (DEC-014); same colours as the league cards. Display only.
+  const GAME_PILL_CLASSES = Object.freeze({ in: "game-live", pre: "game-scheduled", post: "game-final" });
+  function gamePillClass(state) {
+    return Object.prototype.hasOwnProperty.call(GAME_PILL_CLASSES, state) ? GAME_PILL_CLASSES[state] : "";
+  }
+
   // What a card says when it has no link. Hockey: the box score comes later, from another site.
   function noLinkText(game) {
     if (!game.siteBox) return "No game link available yet";
@@ -351,7 +357,7 @@ const MegaNcaa = (() => {
     const time = startTime(game, ctx.timeZone);
     if (time) match.append(make(doc, "p", "muted", time));
     if (game.neutral) match.append(make(doc, "p", "muted", "Neutral site"));
-    status.append(make(doc, "span", "pill " + (game.state === "in" ? "active" : ""), game.statusText));
+    status.append(make(doc, "span", ("pill " + gamePillClass(game.state)).trim(), game.statusText));
     if (game.awayScore != null && game.homeScore != null) {
       status.append(make(doc, "p", "status", game.away + " " + game.awayScore + " \u2014 " + game.home + " " + game.homeScore));
     }

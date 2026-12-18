@@ -91,5 +91,25 @@
     if (state !== "post" || (category !== "waiting" && category !== "partial")) return null;
     return usually[league] || null;
   }
-  return {assess, required, expectedNote};
+  // Colour classes (DEC-014). Presentation only: they never change a status, a count or a label.
+  // "notyet" is the grey used while a game has not ended and no report is expected yet.
+  function notYetAvailable(report, state) {
+    return !!report && report.available === 0 && state !== "post";
+  }
+  function reportClass(report, state) {
+    if (!report) return "";
+    return notYetAvailable(report, state) ? "notyet" : String(report.category || "");
+  }
+  function docClass(doc, report, state) {
+    if (!doc) return "";
+    const kind = doc.verified ? "verified" : doc.url ? "pending" : "awaiting";
+    return kind === "awaiting" && notYetAvailable(report, state) ? "notyet" : kind;
+  }
+  const pillClasses = Object.freeze({
+    in: "game-live", pre: "game-scheduled", post: "game-final", exception: "game-exception"
+  });
+  function gamePillClass(state) {
+    return Object.prototype.hasOwnProperty.call(pillClasses, state) ? pillClasses[state] : "";
+  }
+  return {assess, required, expectedNote, notYetAvailable, reportClass, docClass, gamePillClass};
 });
