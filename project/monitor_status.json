@@ -1,12 +1,12 @@
 {
   "scope": "live implementation drift; no user decisions modified",
-  "checked_at": "2026-12-18T21:44:27.762716+00:00",
+  "checked_at": "2026-12-19T04:36:56.419415+00:00",
   "status": "pass",
   "checks": [
     {
       "check": "Canonical user decisions",
       "status": "pass",
-      "detail": "98 tracked decisions/requirements"
+      "detail": "99 tracked decisions/requirements"
     },
     {
       "check": "Readable register matches JSON",
@@ -26,7 +26,7 @@
     {
       "check": "NBA forward-only archive, current feed and backup",
       "status": "pass",
-      "detail": "158 complete retained games; live feed valid; backfill gated; backup present"
+      "detail": "170 complete retained games; live feed valid; backfill gated; backup present"
     },
     {
       "check": "WNBA forward-only archive, current feed and backup",
@@ -36,7 +36,7 @@
     {
       "check": "NHL forward-only archive, current feed and backup",
       "status": "pass",
-      "detail": "187 complete retained games; live feed valid; backfill gated; backup present"
+      "detail": "192 complete retained games; live feed valid; backfill gated; backup present"
     },
     {
       "check": "MLB forward-only archive, current feed and backup",
@@ -56,7 +56,7 @@
     {
       "check": "Implementation evidence files still present",
       "status": "pass",
-      "detail": "163 cited files checked"
+      "detail": "164 cited files checked"
     }
   ],
   "failure_count": 0,
