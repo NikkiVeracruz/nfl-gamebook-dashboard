@@ -1100,6 +1100,41 @@
       "notes": "How it works: four small helpers in command-center/report-status.js (reportClass, docClass, gamePillClass, notYetAvailable) only choose a CSS class; the page's card drawing uses them; the symbols are drawn with CSS so the words on a card are exactly what they were. Red is still reserved for real problems (FEED UNAVAILABLE). Every new text color has at least 4.5 to 1 contrast on its background (checked by a test), and each color has its own symbol so color is never the only clue (yellow, orange and green can look alike to some color-blind readers). Tests: tests/test_status_colors.cjs (12 tests: every real status combination for NFL, NBA/WNBA, NHL and MLB, grey before the game ends, bad input, the color rules, the symbols, the unchanged tags, contrast) and one college-card test; both are run by the pre-merge safety workflow and the search safety workflow. All 121 Node tests, the Python project tests, the register check and the NCAA wording check pass. The real page was loaded in a test browser with the saved league feeds (306 cards) plus seven sample cards, one per state; colors read back from the browser matched. After merge: the search safety check and the pages build succeeded for the merge commit; the live site's index.html, report-status.js and ncaa-board.js have exactly the merged file sizes and the new code is present (a first byte-for-byte compare reported a mismatch only because the throwaway check was cut from an out-of-date local copy; the sizes matched the merged files exactly). Not verified: the assistant has not seen the live site in a browser, so the owner should look; the saved league feeds were from the off-season, so the real pages had only 'verified' and 'not yet available' lines (the other states were checked with sample cards). In a Windows high-contrast mode the symbols may not show; the words and tags still do. Possible later idea, not requested and not built: a red or coral 'overdue' color once the league's usual posting time has passed (needs new logic). Branch the assistant could not delete (the owner can): feat/mega-board-status-colors-20261218 and trial/livecheck-colors-20261218 in the NFL repository (never merge the trial one). Related: DEC-013 (logos), DEC-012 (fast lane)."
     },
     {
+      "id": "DEC-015",
+      "title": "Playoff tag on College Football Playoff and FCS playoff cards; violet warning tag for suspended, postponed, cancelled or delayed college games",
+      "area": "interface",
+      "decision": "accepted",
+      "state": "implemented",
+      "summary": "On 2026-12-18 the owner asked whether the college playoffs were in the system. The answer was yes for the first round only (all four College Football Playoff first-round games and two FCS games were in the saved NCAA list, shown as ordinary games), and later rounds enter the list when their Thursday-to-Wednesday football week begins. The owner then asked: 'Can you please add a playoff label for the current games, and all future games. Also can you check that the new color coding was added to all leagues listed?' Done on 2026-12-19 (tracker pull request #27 and Mega Board pull request #113, both merged). Playoff tag: NCAA football cards for playoff games show a small tag naming the round, for example 'College Football Playoff · First Round', 'College Football Playoff · Quarterfinal · Vrbo Fiesta Bowl', 'College Football Playoff · Semifinal · Allstate Sugar Bowl', 'College Football Playoff · National Championship', 'FCS Playoff · Semifinals', 'FCS Playoff · Championship'. Searching 'playoff', 'playoffs', a round name, or 'CFP' (College Football Playoff only) finds them. Ordinary bowl games have no tag. Color check: the DEC-014 colors were present on every league section that has games (NFL, NBA, NHL, NCAA men's and women's basketball, NCAA football, NCAA men's hockey); WNBA, MLB and NCAA women's hockey had no games to check because they are off-season or paused. One gap was found and fixed: college games that were suspended, postponed, cancelled or delayed were not given the violet warning tag the league cards use (a suspended women's basketball game showed in the plain 'final' color). They now do. 'Status unknown' on 15 NFL week-15 cards is still the plain tag, as decided in DEC-014.",
+      "evidence": [
+        {
+          "repo": "NikkiVeracruz/ncaa-stats-link-dashboard",
+          "path": "tracker.py"
+        },
+        {
+          "repo": "NikkiVeracruz/ncaa-stats-link-dashboard",
+          "path": "tests/test_playoff_label.py"
+        },
+        {
+          "repo": "NikkiVeracruz/ncaa-stats-link-dashboard",
+          "path": "TRACKER.md"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/ncaa-board.js"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "command-center/index.html"
+        },
+        {
+          "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
+          "path": "tests/test_ncaa_board.cjs"
+        }
+      ],
+      "notes": "How it works: ESPN names the round in each game's notes. A read-only run in GitHub Actions on 2026-12-19 (throwaway branch trial/cfp-label-check-20261219 in the tracker repository, never merged) listed ESPN's wording for every playoff date: first round Dec 18-19, quarterfinals Dec 30 and Jan 1 (Fiesta, Cotton, Peach and Rose Bowls), semifinals Jan 14-15 (Orange and Sugar Bowls), national championship Jan 25, and the FCS games (quarterfinals Dec 12, semifinals Dec 19, final Jan 11). ESPN already lists the later rounds, some with 'TBD' teams. tracker.py (playoff_label) accepts only those exact shapes and saves a short 'playoff' text on FBS and FCS games; any other wording gets no label, so the worst case is no tag. The Mega Board accepts the saved text only if it has exactly that shape and the game is FBS or FCS football, and draws it as a small tag in the same style as the league cards' 'Playoffs' tag. The tracker follows ESPN for unfinished games, so a game already tracked gets its label on the next update; finished games keep it in the archive. Nothing else in the saved list, the football windows, the links or the schedule changed. The warning color uses the same words the league cards look for (cancelled, postponed, suspended, delayed); 'rescheduled' is not a warning. Card words are unchanged. Tests: tracker tests/test_playoff_label.py (12 tests) with the 186 existing tracker tests passing; Mega Board 5 new tests in tests/test_ncaa_board.cjs (126 Node tests pass); NCAA wording check, register tests and logo builder tests pass; a real-browser run on the live saved list with the six playoff games labelled showed six tags, the suspended game in violet with its triangle, search working and no page errors. After merge: the tracker's required check and the Mega Board's required check passed; the search safety check and pages build succeeded for the merge commit; the live site's index.html and ncaa-board.js are byte-for-byte the merged files (checked by a read-only run on throwaway branch trial/livecheck-playoff-20261219 in the NFL repository, never merged). The tracker's next scheduled run on the merged code (2026-12-19 04:33 UTC, update and publish succeeded) saved the label on all six playoff games in the list (the four College Football Playoff first-round games, including the finished Indiana at BYU game, and the two FCS semifinals) and on no other game; the other fields changed only the way they normally do as games are played. Limits: the owner has not been shown the live page by the assistant in a browser; the FCS final's ESPN wording was seen only as 'FCS Championship' (a later rename would give no tag until the rule is updated); future rounds show 'TBD' teams until ESPN fills them in; other bowl games are intentionally not tagged. Branches the assistant could not delete (the owner can): feat/playoff-label-20261219 and trial/cfp-label-check-20261219 in the tracker repository (never merge the trial one); feat/ncaa-playoff-label-20261219 in the NFL repository. Related: DEC-014 (colors), DEC-013 (logos), DEC-010 (NCAA football section)."
+    },
+    {
       "id": "IDEA-001",
       "title": "Dedicated player-level statistics search",
       "area": "suggestion",
