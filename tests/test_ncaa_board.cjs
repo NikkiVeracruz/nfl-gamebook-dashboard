@@ -746,3 +746,96 @@ test("college cards: live, scheduled and final tags get the same colour classes 
   assert.deepEqual(Object.values(byText).sort(), ["pill game-final", "pill game-live", "pill game-scheduled"]);
   assert.ok(!Object.values(byText).some(cls => classes({ className: cls }).includes("active")), "the green monitoring colour is no longer used on game tags");
 });
+
+// ---- playoff tag (DEC-015) and warning colour for college games (DEC-014 follow-up) ----
+const CFP = "College Football Playoff \u00b7 First Round";
+const renderQuery = (model, query = "") => {
+  const { sections, combined } = fresh();
+  MegaNcaa.render(sections, combined, ctxOf({ query }), model, doc);
+  return sections;
+};
+const cardsOf = sections => byClass(sections, "game");
+const cardText = card => card.textContent;
+const tagsOf = card => byClass(card, "playoff-tag").map(n => n.textContent);
+const pillOf = card => byClass(byClass(card, "game-status")[0], "pill")[0];
+
+test("playoff games show a tag naming the round; other games show none", () => {
+  const cfp = game({ sports: ["FBS"], key: "football:401874295", espn_game_id: "401874295", home_team: "BYU Cougars", away_team: "Indiana Hoosiers", playoff: CFP });
+  const fcs = game({ sports: ["FCS"], key: "football:401935634", espn_game_id: "401935634", home_team: "South Dakota State Jackrabbits", away_team: "South Dakota Coyotes", playoff: "FCS Playoff \u00b7 Semifinals" });
+  const bowl = game({ sports: ["FBS"], key: "football:401874406", espn_game_id: "401874406", home_team: "Alabama Crimson Tide", away_team: "Cincinnati Bearcats" });
+  const sections = renderQuery(modelOf(cfp, fcs, bowl));
+  const found = cardsOf(sections).map(card => [cardText(card).includes("Indiana") ? "cfp" : cardText(card).includes("South Dakota") ? "fcs" : "bowl", tagsOf(card)]);
+  const by = Object.fromEntries(found);
+  assert.deepEqual(by.cfp, [CFP]);
+  assert.deepEqual(by.fcs, ["FCS Playoff \u00b7 Semifinals"]);
+  assert.deepEqual(by.bowl, []);
+  // the tag uses the same small-tag style as the league cards' "Playoffs" tag
+  const tag = byClass(cardsOf(sections)[0], "playoff-tag")[0] || byClass(sections, "playoff-tag")[0];
+  assert.ok(classes(tag).includes("pill") && classes(tag).includes("competition-type"));
+});
+
+test("every round's label is accepted; unsafe or odd labels are ignored", () => {
+  const good = [CFP, "College Football Playoff \u00b7 Quarterfinal \u00b7 Vrbo Fiesta Bowl", "College Football Playoff \u00b7 Quarterfinal \u00b7 Chick-fil-A Peach Bowl",
+    "College Football Playoff \u00b7 Semifinal \u00b7 Capital One Orange Bowl", "College Football Playoff \u00b7 National Championship",
+    "FCS Playoff \u00b7 Quarterfinals", "FCS Playoff \u00b7 Championship"];
+  good.forEach((label, i) => {
+    const sport = label.startsWith("FCS") ? "FCS" : "FBS";
+    const read = MegaNcaa.readGames(feedOf(game({ sports: [sport], key: "football:" + (700 + i), espn_game_id: String(700 + i), playoff: label })));
+    assert.equal(read.games[0].playoff, label, label);
+  });
+  const bad = ["<b>x</b>", "College Football Playoff", "College Football Playoff \u00b7 <img src=x>", "Playoffs \u00b7 First Round", "NCAA Tournament \u00b7 First Round",
+    "College Football Playoff \u00b7 " + "x".repeat(200), "College Football Playoff - First Round", "", null, 5, {}, ["College Football Playoff \u00b7 First Round"]];
+  bad.forEach((label, i) => {
+    const read = MegaNcaa.readGames(feedOf(game({ sports: ["FBS"], key: "football:" + (800 + i), espn_game_id: String(800 + i), playoff: label })));
+    assert.equal(read.games[0].playoff, "", JSON.stringify(label));
+    assert.equal(read.skipped, 0, "a bad label never drops the game");
+  });
+  // basketball and hockey never show a football playoff tag, even if one were sent
+  for (const sport of ["MBB", "WBB", "MIH", "WIH"]) {
+    const read = MegaNcaa.readGames(feedOf(game({ sports: [sport], key: "x:" + sport, espn_game_id: "9" + sport.length, playoff: CFP })));
+    assert.equal(read.games[0].playoff, "", sport);
+  }
+});
+
+test("searching playoff, playoffs, CFP or the round finds playoff games only", () => {
+  const cfp = game({ sports: ["FBS"], key: "football:1", espn_game_id: "401874295", home_team: "BYU Cougars", away_team: "Indiana Hoosiers", playoff: CFP });
+  const fcs = game({ sports: ["FCS"], key: "football:2", espn_game_id: "401935634", home_team: "Montana State Bobcats", away_team: "Stephen F. Austin Lumberjacks", playoff: "FCS Playoff \u00b7 Semifinals" });
+  const bowl = game({ sports: ["FBS"], key: "football:3", espn_game_id: "401874406", home_team: "Alabama Crimson Tide", away_team: "Cincinnati Bearcats" });
+  const model = modelOf(cfp, fcs, bowl);
+  const names = query => cardsOf(renderQuery(model, query)).map(card => /Indiana/.test(cardText(card)) ? "cfp" : /Montana/.test(cardText(card)) ? "fcs" : "bowl").sort();
+  assert.deepEqual(names("playoff"), ["cfp", "fcs"]);
+  assert.deepEqual(names("playoffs"), ["cfp", "fcs"]);
+  assert.deepEqual(names("cfp"), ["cfp"], "CFP means the College Football Playoff, not the FCS bracket");
+  assert.deepEqual(names("first round"), ["cfp"]);
+  assert.deepEqual(names("semifinals"), ["fcs"]);
+  assert.deepEqual(names("indiana"), ["cfp"], "team search still works");
+  assert.deepEqual(names("alabama"), ["bowl"]);
+});
+
+test("college games that are postponed, cancelled, suspended or delayed get the violet warning tag", () => {
+  const cases = [
+    ["suspended after the start", finalGame({ key: "e1", espn_game_id: "401900051", status: "STATUS_SUSPENDED", status_text: "Suspended" }), "Suspended", "pill game-exception"],
+    ["postponed", game({ key: "e2", espn_game_id: "401900052", status: "STATUS_POSTPONED", status_text: "Postponed" }), "Postponed", "pill game-exception"],
+    ["canceled", game({ key: "e3", espn_game_id: "401900053", status: "STATUS_CANCELED", status_text: "Canceled" }), "Canceled", "pill game-exception"],
+    ["delayed while live", liveGame({ key: "e4", espn_game_id: "401900054", status: "STATUS_DELAYED", status_text: "Delayed - 1st" }), "Live \u00b7 Delayed - 1st", "pill game-exception"],
+    ["ordinary scheduled", game({ key: "n1", espn_game_id: "401900055" }), "Scheduled", "pill game-scheduled"],
+    ["ordinary live", liveGame({ key: "n2", espn_game_id: "401900056" }), "Live \u00b7 9:24 - 1st", "pill game-live"],
+    ["ordinary final", finalGame({ key: "n3", espn_game_id: "401900057" }), "Final", "pill game-final"],
+    ["final in overtime", finalGame({ key: "n4", espn_game_id: "401900058", status_text: "Final/OT" }), "Final/OT", "pill game-final"],
+  ];
+  const model = modelOf(...cases.map(c => c[1]));
+  const sections = renderQuery(model);
+  const seen = new Map(cardsOf(sections).map(card => [pillOf(card).textContent, pillOf(card).className]));
+  for (const [name, , text, cls] of cases) assert.equal(seen.get(text), cls, name + ": " + [...seen].join(" | "));
+  // the words on the card are exactly what ESPN said; only the colour class differs
+  assert.equal(MegaNcaa.readGames(feedOf(cases[0][1])).games[0].statusText, "Suspended");
+});
+
+test("a rescheduled game is not shown as a warning, and bad status values never break a card", () => {
+  const odd = [null, undefined, 5, {}, ["STATUS_POSTPONED"], "STATUS_RESCHEDULED"];
+  odd.forEach((status, i) => {
+    const read = MegaNcaa.readGames(feedOf(game({ key: "r" + i, espn_game_id: String(401900100 + i), status, status_text: status === "STATUS_RESCHEDULED" ? "Rescheduled" : "12/10 - 6:30 PM EST" })));
+    assert.equal(read.games.length, 1, String(status));
+    assert.equal(read.games[0].exceptional, false, String(status));
+  });
+});
