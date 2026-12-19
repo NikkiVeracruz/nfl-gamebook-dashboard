@@ -153,6 +153,26 @@ const MegaNcaa = (() => {
     return plain || !text ? "Scheduled" : text;
   }
 
+  /* DEC-015: the tracker saves a short "playoff" text for College Football Playoff and FCS playoff games, taken from
+     ESPN's own game note (for example "College Football Playoff \u00b7 First Round"). It is shown only when it has exactly
+     that shape and the game is FBS or FCS football; anything else is ignored and the card simply has no playoff tag. */
+  const PLAYOFF_PART = "[A-Za-z0-9][A-Za-z0-9 '&.\\-]{0,59}";
+  const PLAYOFF_LABEL = new RegExp("^(?:College Football Playoff|FCS Playoff) \u00b7 " + PLAYOFF_PART + "(?: \u00b7 " + PLAYOFF_PART + ")?$");
+  function playoffLabel(value, sport) {
+    return (sport === "FBS" || sport === "FCS") && typeof value === "string" && value.length <= 140 && PLAYOFF_LABEL.test(value) ? value : "";
+  }
+
+  /* DEC-014 follow-up: a postponed, cancelled, suspended or delayed game gets the same violet warning tag the league cards
+     use. The words are the ones the league cards look for in ESPN's status; "rescheduled" is not a warning there either. */
+  function isExceptional(raw) {
+    return [raw.status, raw.status_text].some(value => {
+      if (typeof value !== "string") return false;
+      const s = value.toLowerCase().replace(/_/g, " ");
+      return /\b(?:cancelled|canceled|cancel)\b/.test(s) || /\bpostpon(?:ed|ement)\b/.test(s) ||
+        /\bsuspend(?:ed|sion)\b/.test(s) || /\bdelay(?:ed)?\b/.test(s);
+    });
+  }
+
   /* Turn the tracker's list into plain game records. Anything outside the four
      approved categories is ignored. A malformed or duplicate record is skipped and
      counted so the page can say so. */
@@ -179,6 +199,7 @@ const MegaNcaa = (() => {
       const ids = raw.team_ids && typeof raw.team_ids === "object" ? raw.team_ids : {};
       const teamNumber = value => (typeof value === "string" || typeof value === "number") && /^\d{1,7}$/.test(String(value)) ? String(value) : "";
       const schoolNames = ["home", "away"].map(side => textOrEmpty(schools[side] && schools[side].name));
+      const playoff = playoffLabel(raw.playoff, sport);
       games.push({
         key, sport, sectionId: info.section, groupLabel: info.showGroup ? info.label : "",
         state: gameState, date: day, start,
@@ -188,7 +209,9 @@ const MegaNcaa = (() => {
         statusText: statusLabel(raw, gameState),
         neutral: raw.neutral_site === true,
         links: gameLinks(raw, info, gameState, day), siteBox: info.siteBox,
-        searchText: norm([away, home, ...schoolNames].join(" ")),
+        playoff, exceptional: isExceptional(raw),
+        // "playoff", "playoffs" and (for the College Football Playoff) "cfp" find these games in the search box.
+        searchText: norm([away, home, ...schoolNames, playoff, playoff ? "playoffs" : "", playoff.startsWith("College") ? "cfp" : ""].join(" ")),
       });
     }
     return { games, skipped };
@@ -330,7 +353,8 @@ const MegaNcaa = (() => {
 
   // Colour class for a game's status tag (DEC-014); same colours as the league cards. Display only.
   const GAME_PILL_CLASSES = Object.freeze({ in: "game-live", pre: "game-scheduled", post: "game-final" });
-  function gamePillClass(state) {
+  function gamePillClass(state, exceptional) {
+    if (exceptional === true) return "game-exception";
     return Object.prototype.hasOwnProperty.call(GAME_PILL_CLASSES, state) ? GAME_PILL_CLASSES[state] : "";
   }
 
@@ -346,6 +370,7 @@ const MegaNcaa = (() => {
     const links = make(doc, "div", "game-reports");
     match.append(make(doc, "span", "pill", game.sectionId));
     if (game.groupLabel) match.append(make(doc, "span", "pill competition-type", game.groupLabel));
+    if (game.playoff) match.append(make(doc, "span", "pill competition-type playoff-tag", game.playoff));
     // Small team logos, when the page provides them. A missing logo or any problem here changes nothing else.
     try {
       const logoRow = ctx.logos && typeof ctx.logos.collegeRow === "function"
@@ -357,7 +382,7 @@ const MegaNcaa = (() => {
     const time = startTime(game, ctx.timeZone);
     if (time) match.append(make(doc, "p", "muted", time));
     if (game.neutral) match.append(make(doc, "p", "muted", "Neutral site"));
-    status.append(make(doc, "span", ("pill " + gamePillClass(game.state)).trim(), game.statusText));
+    status.append(make(doc, "span", ("pill " + gamePillClass(game.state, game.exceptional)).trim(), game.statusText));
     if (game.awayScore != null && game.homeScore != null) {
       status.append(make(doc, "p", "status", game.away + " " + game.awayScore + " \u2014 " + game.home + " " + game.homeScore));
     }
