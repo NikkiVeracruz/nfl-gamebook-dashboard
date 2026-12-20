@@ -126,14 +126,6 @@
       "start_time": "2026-12-20T18:00Z"
     },
     {
-      "slug": "saints-at-buccaneers-2026-reg-15",
-      "date": "2026-12-20",
-      "label": "Saints 32, Buccaneers 20, Q4, FOX",
-      "game_url": "https://www.nfl.com/games/saints-at-buccaneers-2026-reg-15",
-      "scoreboard_id": "401873134",
-      "start_time": "2026-12-20T18:00Z"
-    },
-    {
       "slug": "bengals-at-panthers-2026-reg-15",
       "date": "2026-12-20",
       "label": "Watch Replay, Bengals 20, Panthers 45, Sunday, December 20",
@@ -298,7 +290,35 @@
       "away_score": 16,
       "home_score": 10,
       "away_name": "Jacksonville Jaguars",
-      "home_name": "Houston Texans"
+      "home_name": "Houston Texans",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797801771/gamecenter/ac604e37-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "saints-at-buccaneers-2026-reg-15",
+      "date": "2026-12-20",
+      "label": "Watch Replay, Saints 32, Buccaneers 20, Sunday, December 20",
+      "game_url": "https://www.nfl.com/games/saints-at-buccaneers-2026-reg-15",
+      "scoreboard_id": "401873134",
+      "start_time": "2026-12-20T18:00Z",
+      "period_scores": {
+        "away": [
+          3,
+          0,
+          22,
+          7
+        ],
+        "home": [
+          0,
+          10,
+          7,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 32,
+      "home_score": 20,
+      "away_name": "New Orleans Saints",
+      "home_name": "Tampa Bay Buccaneers"
     },
     {
       "slug": "patriots-at-chiefs-2026-reg-15",
@@ -309,5 +329,5 @@
       "start_time": "2026-12-22T01:15Z"
     }
   ],
-  "updated_at": "2026-12-20T21:21:25.547125+00:00"
+  "updated_at": "2026-12-20T21:29:28.286641+00:00"
 }
