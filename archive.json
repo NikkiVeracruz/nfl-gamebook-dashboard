@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T04:25:20.116512+00:00",
+  "updated_at": "2026-12-20T04:44:10.485697+00:00",
   "games": [
     {
       "slug": "seahawks-at-eagles-2026-reg-15",
@@ -28,6 +28,34 @@
       "away_name": "Seattle Seahawks",
       "home_name": "Philadelphia Eagles",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "bears-at-bills-2026-reg-15",
+      "date": "2026-12-19",
+      "label": "Watch Replay, Bears 28, Bills 34, Saturday, December 19",
+      "game_url": "https://www.nfl.com/games/bears-at-bills-2026-reg-15",
+      "scoreboard_id": "401873126",
+      "start_time": "2026-12-20T01:20Z",
+      "period_scores": {
+        "away": [
+          14,
+          0,
+          0,
+          14
+        ],
+        "home": [
+          6,
+          3,
+          8,
+          17
+        ]
+      },
+      "status": "Final",
+      "away_score": 28,
+      "home_score": 34,
+      "away_name": "Chicago Bears",
+      "home_name": "Buffalo Bills",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797741751/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "49ers-at-chargers-2026-reg-15",
