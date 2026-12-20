@@ -41,40 +41,8 @@
       "scoreboard_id": "401873139",
       "slug": "patriots-at-chiefs-2026-reg-15",
       "start_time": "2026-12-22T01:15Z"
-    },
-    "ravens-at-steelers-2026-reg-15": {
-      "away_name": "Baltimore Ravens",
-      "away_score": 13,
-      "date": "2026-12-20",
-      "final_period": 5,
-      "game_url": "https://www.nfl.com/games/ravens-at-steelers-2026-reg-15",
-      "home_name": "Pittsburgh Steelers",
-      "home_score": 13,
-      "label": "Watch Replay, Ravens 13, Steelers 13, Sunday, December 20",
-      "period_scores": {
-        "away": [
-          0,
-          7,
-          0,
-          6,
-          0
-        ],
-        "home": [
-          0,
-          10,
-          0,
-          3,
-          0
-        ]
-      },
-      "scoreboard_id": "401873128",
-      "slug": "ravens-at-steelers-2026-reg-15",
-      "start_time": "2026-12-20T18:00Z",
-      "status": "Final"
     }
   },
-  "pending_overdue_pdf": true,
-  "unresolved_final_games": [
-    "ravens-at-steelers-2026-reg-15"
-  ]
+  "pending_overdue_pdf": false,
+  "unresolved_final_games": []
 }

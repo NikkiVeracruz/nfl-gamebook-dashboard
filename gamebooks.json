@@ -313,7 +313,8 @@
       "away_score": 13,
       "home_score": 13,
       "away_name": "Baltimore Ravens",
-      "home_name": "Pittsburgh Steelers"
+      "home_name": "Pittsburgh Steelers",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797803031/gamecenter/ac60550d-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "saints-at-buccaneers-2026-reg-15",
@@ -352,5 +353,5 @@
       "start_time": "2026-12-22T01:15Z"
     }
   ],
-  "updated_at": "2026-12-20T21:45:37.795003+00:00"
+  "updated_at": "2026-12-20T21:51:09.452634+00:00"
 }
