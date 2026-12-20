@@ -62,7 +62,8 @@
       "away_score": 25,
       "home_score": 17,
       "away_name": "Seattle Seahawks",
-      "home_name": "Philadelphia Eagles"
+      "home_name": "Philadelphia Eagles",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "bengals-at-panthers-2026-reg-15",
@@ -169,5 +170,5 @@
       "start_time": "2026-12-22T01:15Z"
     }
   ],
-  "updated_at": "2026-12-20T01:02:56.732100+00:00"
+  "updated_at": "2026-12-20T01:03:27.734776+00:00"
 }

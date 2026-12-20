@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-20T01:02:50.898402+00:00",
+  "updated_at": "2026-12-20T01:03:27.812344+00:00",
   "games": [
+    {
+      "slug": "seahawks-at-eagles-2026-reg-15",
+      "date": "2026-12-19",
+      "label": "Watch Replay, Seahawks 25, Eagles 17, Saturday, December 19",
+      "game_url": "https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15",
+      "scoreboard_id": "401873125",
+      "start_time": "2026-12-19T22:00Z",
+      "period_scores": {
+        "away": [
+          3,
+          3,
+          9,
+          10
+        ],
+        "home": [
+          3,
+          7,
+          7,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 25,
+      "home_score": 17,
+      "away_name": "Seattle Seahawks",
+      "home_name": "Philadelphia Eagles",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "49ers-at-chargers-2026-reg-15",
       "date": "2026-12-17",
