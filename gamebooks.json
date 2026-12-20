@@ -318,7 +318,8 @@
       "away_score": 32,
       "home_score": 20,
       "away_name": "New Orleans Saints",
-      "home_name": "Tampa Bay Buccaneers"
+      "home_name": "Tampa Bay Buccaneers",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797802011/gamecenter/ac60584b-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "patriots-at-chiefs-2026-reg-15",
@@ -329,5 +330,5 @@
       "start_time": "2026-12-22T01:15Z"
     }
   ],
-  "updated_at": "2026-12-20T21:29:28.286641+00:00"
+  "updated_at": "2026-12-20T21:30:58.830741+00:00"
 }

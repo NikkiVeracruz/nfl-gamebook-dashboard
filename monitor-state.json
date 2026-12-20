@@ -49,37 +49,8 @@
       "scoreboard_id": "401873128",
       "slug": "ravens-at-steelers-2026-reg-15",
       "start_time": "2026-12-20T18:00Z"
-    },
-    "saints-at-buccaneers-2026-reg-15": {
-      "away_name": "New Orleans Saints",
-      "away_score": 32,
-      "date": "2026-12-20",
-      "game_url": "https://www.nfl.com/games/saints-at-buccaneers-2026-reg-15",
-      "home_name": "Tampa Bay Buccaneers",
-      "home_score": 20,
-      "label": "Watch Replay, Saints 32, Buccaneers 20, Sunday, December 20",
-      "period_scores": {
-        "away": [
-          3,
-          0,
-          22,
-          7
-        ],
-        "home": [
-          0,
-          10,
-          7,
-          3
-        ]
-      },
-      "scoreboard_id": "401873134",
-      "slug": "saints-at-buccaneers-2026-reg-15",
-      "start_time": "2026-12-20T18:00Z",
-      "status": "Final"
     }
   },
-  "pending_overdue_pdf": true,
-  "unresolved_final_games": [
-    "saints-at-buccaneers-2026-reg-15"
-  ]
+  "pending_overdue_pdf": false,
+  "unresolved_final_games": []
 }
