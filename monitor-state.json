@@ -1,11 +1,11 @@
 {
-  "last_checked_at": "2026-12-20T00:48:19.939527+00:00",
+  "last_checked_at": "2026-12-20T01:38:49.126861+00:00",
   "notified": {},
   "pending_games": {
     "bears-at-bills-2026-reg-15": {
       "date": "2026-12-19",
       "game_url": "https://www.nfl.com/games/bears-at-bills-2026-reg-15",
-      "label": "Bears at Bills, Saturday, December 19th, 8:20 PM, CBS",
+      "label": "Bears 7, Bills 0, Q1, CBS",
       "scoreboard_id": "401873126",
       "slug": "bears-at-bills-2026-reg-15",
       "start_time": "2026-12-20T01:20Z"
@@ -115,8 +115,6 @@
       "start_time": "2026-12-20T18:00Z"
     }
   },
-  "pending_overdue_pdf": true,
-  "unresolved_final_games": [
-    "seahawks-at-eagles-2026-reg-15"
-  ]
+  "pending_overdue_pdf": false,
+  "unresolved_final_games": []
 }
