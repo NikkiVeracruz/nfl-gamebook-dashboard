@@ -2,33 +2,6 @@
   "last_checked_at": "2026-12-20T21:00:00.806700+00:00",
   "notified": {},
   "pending_games": {
-    "bengals-at-panthers-2026-reg-15": {
-      "away_name": "Cincinnati Bengals",
-      "away_score": 20,
-      "date": "2026-12-20",
-      "game_url": "https://www.nfl.com/games/bengals-at-panthers-2026-reg-15",
-      "home_name": "Carolina Panthers",
-      "home_score": 45,
-      "label": "Watch Replay, Bengals 20, Panthers 45, Sunday, December 20",
-      "period_scores": {
-        "away": [
-          7,
-          6,
-          0,
-          7
-        ],
-        "home": [
-          14,
-          17,
-          7,
-          7
-        ]
-      },
-      "scoreboard_id": "401873129",
-      "slug": "bengals-at-panthers-2026-reg-15",
-      "start_time": "2026-12-20T18:00Z",
-      "status": "Final"
-    },
     "broncos-at-raiders-2026-reg-15": {
       "date": "2026-12-20",
       "game_url": "https://www.nfl.com/games/broncos-at-raiders-2026-reg-15",
@@ -36,33 +9,6 @@
       "scoreboard_id": "401873137",
       "slug": "broncos-at-raiders-2026-reg-15",
       "start_time": "2026-12-20T21:25Z"
-    },
-    "colts-at-titans-2026-reg-15": {
-      "away_name": "Indianapolis Colts",
-      "away_score": 14,
-      "date": "2026-12-20",
-      "game_url": "https://www.nfl.com/games/colts-at-titans-2026-reg-15",
-      "home_name": "Tennessee Titans",
-      "home_score": 20,
-      "label": "Watch Replay, Colts 14, Titans 20, Sunday, December 20",
-      "period_scores": {
-        "away": [
-          0,
-          7,
-          7,
-          0
-        ],
-        "home": [
-          14,
-          6,
-          0,
-          0
-        ]
-      },
-      "scoreboard_id": "401873131",
-      "slug": "colts-at-titans-2026-reg-15",
-      "start_time": "2026-12-20T18:00Z",
-      "status": "Final"
     },
     "cowboys-at-rams-2026-reg-15": {
       "date": "2026-12-20",
@@ -73,12 +19,31 @@
       "start_time": "2026-12-20T21:25Z"
     },
     "jaguars-at-texans-2026-reg-15": {
+      "away_name": "Jacksonville Jaguars",
+      "away_score": 16,
       "date": "2026-12-20",
       "game_url": "https://www.nfl.com/games/jaguars-at-texans-2026-reg-15",
-      "label": "Jaguars 16, Texans 10, Q4, CBS",
+      "home_name": "Houston Texans",
+      "home_score": 10,
+      "label": "Watch Replay, Jaguars 16, Texans 10, Sunday, December 20",
+      "period_scores": {
+        "away": [
+          3,
+          10,
+          3,
+          0
+        ],
+        "home": [
+          0,
+          3,
+          7,
+          0
+        ]
+      },
       "scoreboard_id": "401873132",
       "slug": "jaguars-at-texans-2026-reg-15",
-      "start_time": "2026-12-20T18:00Z"
+      "start_time": "2026-12-20T18:00Z",
+      "status": "Final"
     },
     "jets-at-cardinals-2026-reg-15": {
       "date": "2026-12-20",
@@ -123,7 +88,6 @@
   },
   "pending_overdue_pdf": true,
   "unresolved_final_games": [
-    "bengals-at-panthers-2026-reg-15",
-    "colts-at-titans-2026-reg-15"
+    "jaguars-at-texans-2026-reg-15"
   ]
 }
