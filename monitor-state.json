@@ -115,14 +115,35 @@
       "start_time": "2026-12-20T18:00Z"
     },
     "seahawks-at-eagles-2026-reg-15": {
+      "away_name": "Seattle Seahawks",
+      "away_score": 25,
       "date": "2026-12-19",
       "game_url": "https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15",
-      "label": "Seahawks 22, Eagles 17, Q4, FOX",
+      "home_name": "Philadelphia Eagles",
+      "home_score": 17,
+      "label": "Watch Replay, Seahawks 25, Eagles 17, Saturday, December 19",
+      "period_scores": {
+        "away": [
+          3,
+          3,
+          9,
+          10
+        ],
+        "home": [
+          3,
+          7,
+          7,
+          0
+        ]
+      },
       "scoreboard_id": "401873125",
       "slug": "seahawks-at-eagles-2026-reg-15",
-      "start_time": "2026-12-19T22:00Z"
+      "start_time": "2026-12-19T22:00Z",
+      "status": "Final"
     }
   },
-  "pending_overdue_pdf": false,
-  "unresolved_final_games": []
+  "pending_overdue_pdf": true,
+  "unresolved_final_games": [
+    "seahawks-at-eagles-2026-reg-15"
+  ]
 }

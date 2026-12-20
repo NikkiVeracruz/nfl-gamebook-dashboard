@@ -40,10 +40,29 @@
     {
       "slug": "seahawks-at-eagles-2026-reg-15",
       "date": "2026-12-19",
-      "label": "Seahawks 22, Eagles 17, Q4, FOX",
+      "label": "Watch Replay, Seahawks 25, Eagles 17, Saturday, December 19",
       "game_url": "https://www.nfl.com/games/seahawks-at-eagles-2026-reg-15",
       "scoreboard_id": "401873125",
-      "start_time": "2026-12-19T22:00Z"
+      "start_time": "2026-12-19T22:00Z",
+      "period_scores": {
+        "away": [
+          3,
+          3,
+          9,
+          10
+        ],
+        "home": [
+          3,
+          7,
+          7,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 25,
+      "home_score": 17,
+      "away_name": "Seattle Seahawks",
+      "home_name": "Philadelphia Eagles"
     },
     {
       "slug": "bengals-at-panthers-2026-reg-15",
@@ -150,5 +169,5 @@
       "start_time": "2026-12-22T01:15Z"
     }
   ],
-  "updated_at": "2026-12-20T00:27:38.331052+00:00"
+  "updated_at": "2026-12-20T01:02:56.732100+00:00"
 }
