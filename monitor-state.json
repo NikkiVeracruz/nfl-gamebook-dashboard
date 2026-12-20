@@ -1,5 +1,5 @@
 {
-  "last_checked_at": "2026-12-20T21:00:00.806700+00:00",
+  "last_checked_at": "2026-12-20T21:45:37.794515+00:00",
   "notified": {},
   "pending_games": {
     "broncos-at-raiders-2026-reg-15": {
@@ -43,14 +43,38 @@
       "start_time": "2026-12-22T01:15Z"
     },
     "ravens-at-steelers-2026-reg-15": {
+      "away_name": "Baltimore Ravens",
+      "away_score": 13,
       "date": "2026-12-20",
+      "final_period": 5,
       "game_url": "https://www.nfl.com/games/ravens-at-steelers-2026-reg-15",
-      "label": "Ravens 13, Steelers 13, OT, CBS",
+      "home_name": "Pittsburgh Steelers",
+      "home_score": 13,
+      "label": "Watch Replay, Ravens 13, Steelers 13, Sunday, December 20",
+      "period_scores": {
+        "away": [
+          0,
+          7,
+          0,
+          6,
+          0
+        ],
+        "home": [
+          0,
+          10,
+          0,
+          3,
+          0
+        ]
+      },
       "scoreboard_id": "401873128",
       "slug": "ravens-at-steelers-2026-reg-15",
-      "start_time": "2026-12-20T18:00Z"
+      "start_time": "2026-12-20T18:00Z",
+      "status": "Final"
     }
   },
-  "pending_overdue_pdf": false,
-  "unresolved_final_games": []
+  "pending_overdue_pdf": true,
+  "unresolved_final_games": [
+    "ravens-at-steelers-2026-reg-15"
+  ]
 }

@@ -118,14 +118,6 @@
       "start_time": "2026-12-21T01:20Z"
     },
     {
-      "slug": "ravens-at-steelers-2026-reg-15",
-      "date": "2026-12-20",
-      "label": "Ravens 13, Steelers 13, OT, CBS",
-      "game_url": "https://www.nfl.com/games/ravens-at-steelers-2026-reg-15",
-      "scoreboard_id": "401873128",
-      "start_time": "2026-12-20T18:00Z"
-    },
-    {
       "slug": "bengals-at-panthers-2026-reg-15",
       "date": "2026-12-20",
       "label": "Watch Replay, Bengals 20, Panthers 45, Sunday, December 20",
@@ -294,6 +286,36 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797801771/gamecenter/ac604e37-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
+      "slug": "ravens-at-steelers-2026-reg-15",
+      "date": "2026-12-20",
+      "label": "Watch Replay, Ravens 13, Steelers 13, Sunday, December 20",
+      "game_url": "https://www.nfl.com/games/ravens-at-steelers-2026-reg-15",
+      "scoreboard_id": "401873128",
+      "start_time": "2026-12-20T18:00Z",
+      "final_period": 5,
+      "period_scores": {
+        "away": [
+          0,
+          7,
+          0,
+          6,
+          0
+        ],
+        "home": [
+          0,
+          10,
+          0,
+          3,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 13,
+      "home_score": 13,
+      "away_name": "Baltimore Ravens",
+      "home_name": "Pittsburgh Steelers"
+    },
+    {
       "slug": "saints-at-buccaneers-2026-reg-15",
       "date": "2026-12-20",
       "label": "Watch Replay, Saints 32, Buccaneers 20, Sunday, December 20",
@@ -330,5 +352,5 @@
       "start_time": "2026-12-22T01:15Z"
     }
   ],
-  "updated_at": "2026-12-20T21:30:58.830741+00:00"
+  "updated_at": "2026-12-20T21:45:37.795003+00:00"
 }
