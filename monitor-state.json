@@ -3,12 +3,31 @@
   "notified": {},
   "pending_games": {
     "bengals-at-panthers-2026-reg-15": {
+      "away_name": "Cincinnati Bengals",
+      "away_score": 20,
       "date": "2026-12-20",
       "game_url": "https://www.nfl.com/games/bengals-at-panthers-2026-reg-15",
-      "label": "Bengals 20, Panthers 45, Q4, FOX",
+      "home_name": "Carolina Panthers",
+      "home_score": 45,
+      "label": "Watch Replay, Bengals 20, Panthers 45, Sunday, December 20",
+      "period_scores": {
+        "away": [
+          7,
+          6,
+          0,
+          7
+        ],
+        "home": [
+          14,
+          17,
+          7,
+          7
+        ]
+      },
       "scoreboard_id": "401873129",
       "slug": "bengals-at-panthers-2026-reg-15",
-      "start_time": "2026-12-20T18:00Z"
+      "start_time": "2026-12-20T18:00Z",
+      "status": "Final"
     },
     "broncos-at-raiders-2026-reg-15": {
       "date": "2026-12-20",
@@ -18,40 +37,32 @@
       "slug": "broncos-at-raiders-2026-reg-15",
       "start_time": "2026-12-20T21:25Z"
     },
-    "browns-at-giants-2026-reg-15": {
-      "away_name": "Cleveland Browns",
-      "away_score": 13,
-      "date": "2026-12-20",
-      "game_url": "https://www.nfl.com/games/browns-at-giants-2026-reg-15",
-      "home_name": "New York Giants",
-      "home_score": 21,
-      "label": "Watch Replay, Browns 13, Giants 21, Sunday, December 20",
-      "period_scores": {
-        "away": [
-          3,
-          7,
-          0,
-          3
-        ],
-        "home": [
-          0,
-          0,
-          7,
-          14
-        ]
-      },
-      "scoreboard_id": "401873130",
-      "slug": "browns-at-giants-2026-reg-15",
-      "start_time": "2026-12-20T18:00Z",
-      "status": "Final"
-    },
     "colts-at-titans-2026-reg-15": {
+      "away_name": "Indianapolis Colts",
+      "away_score": 14,
       "date": "2026-12-20",
       "game_url": "https://www.nfl.com/games/colts-at-titans-2026-reg-15",
-      "label": "Colts 14, Titans 20, Q4, CBS",
+      "home_name": "Tennessee Titans",
+      "home_score": 20,
+      "label": "Watch Replay, Colts 14, Titans 20, Sunday, December 20",
+      "period_scores": {
+        "away": [
+          0,
+          7,
+          7,
+          0
+        ],
+        "home": [
+          14,
+          6,
+          0,
+          0
+        ]
+      },
       "scoreboard_id": "401873131",
       "slug": "colts-at-titans-2026-reg-15",
-      "start_time": "2026-12-20T18:00Z"
+      "start_time": "2026-12-20T18:00Z",
+      "status": "Final"
     },
     "cowboys-at-rams-2026-reg-15": {
       "date": "2026-12-20",
@@ -60,33 +71,6 @@
       "scoreboard_id": "401873136",
       "slug": "cowboys-at-rams-2026-reg-15",
       "start_time": "2026-12-20T21:25Z"
-    },
-    "falcons-at-commanders-2026-reg-15": {
-      "away_name": "Atlanta Falcons",
-      "away_score": 22,
-      "date": "2026-12-20",
-      "game_url": "https://www.nfl.com/games/falcons-at-commanders-2026-reg-15",
-      "home_name": "Washington Commanders",
-      "home_score": 21,
-      "label": "Watch Replay, Falcons 22, Commanders 21, Sunday, December 20",
-      "period_scores": {
-        "away": [
-          0,
-          0,
-          14,
-          8
-        ],
-        "home": [
-          0,
-          7,
-          7,
-          7
-        ]
-      },
-      "scoreboard_id": "401873127",
-      "slug": "falcons-at-commanders-2026-reg-15",
-      "start_time": "2026-12-20T18:00Z",
-      "status": "Final"
     },
     "jaguars-at-texans-2026-reg-15": {
       "date": "2026-12-20",
@@ -99,7 +83,7 @@
     "jets-at-cardinals-2026-reg-15": {
       "date": "2026-12-20",
       "game_url": "https://www.nfl.com/games/jets-at-cardinals-2026-reg-15",
-      "label": "Jets at Cardinals, Sunday, December 20th, 4:05 PM, FOX",
+      "label": "Jets 0, Cardinals 0, Q1, FOX",
       "scoreboard_id": "401873135",
       "slug": "jets-at-cardinals-2026-reg-15",
       "start_time": "2026-12-20T21:05Z"
@@ -123,7 +107,7 @@
     "ravens-at-steelers-2026-reg-15": {
       "date": "2026-12-20",
       "game_url": "https://www.nfl.com/games/ravens-at-steelers-2026-reg-15",
-      "label": "Ravens 10, Steelers 13, Q4, CBS",
+      "label": "Ravens 13, Steelers 13, OT, CBS",
       "scoreboard_id": "401873128",
       "slug": "ravens-at-steelers-2026-reg-15",
       "start_time": "2026-12-20T18:00Z"
@@ -131,7 +115,7 @@
     "saints-at-buccaneers-2026-reg-15": {
       "date": "2026-12-20",
       "game_url": "https://www.nfl.com/games/saints-at-buccaneers-2026-reg-15",
-      "label": "Saints 25, Buccaneers 20, Q4, FOX",
+      "label": "Saints 32, Buccaneers 20, Q4, FOX",
       "scoreboard_id": "401873134",
       "slug": "saints-at-buccaneers-2026-reg-15",
       "start_time": "2026-12-20T18:00Z"
@@ -139,7 +123,7 @@
   },
   "pending_overdue_pdf": true,
   "unresolved_final_games": [
-    "browns-at-giants-2026-reg-15",
-    "falcons-at-commanders-2026-reg-15"
+    "bengals-at-panthers-2026-reg-15",
+    "colts-at-titans-2026-reg-15"
   ]
 }

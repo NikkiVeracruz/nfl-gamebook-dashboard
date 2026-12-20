@@ -86,28 +86,12 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
-      "slug": "bengals-at-panthers-2026-reg-15",
-      "date": "2026-12-20",
-      "label": "Bengals 20, Panthers 45, Q4, FOX",
-      "game_url": "https://www.nfl.com/games/bengals-at-panthers-2026-reg-15",
-      "scoreboard_id": "401873129",
-      "start_time": "2026-12-20T18:00Z"
-    },
-    {
       "slug": "broncos-at-raiders-2026-reg-15",
       "date": "2026-12-20",
       "label": "Broncos at Raiders, Sunday, December 20th, 4:25 PM, CBS",
       "game_url": "https://www.nfl.com/games/broncos-at-raiders-2026-reg-15",
       "scoreboard_id": "401873137",
       "start_time": "2026-12-20T21:25Z"
-    },
-    {
-      "slug": "colts-at-titans-2026-reg-15",
-      "date": "2026-12-20",
-      "label": "Colts 14, Titans 20, Q4, CBS",
-      "game_url": "https://www.nfl.com/games/colts-at-titans-2026-reg-15",
-      "scoreboard_id": "401873131",
-      "start_time": "2026-12-20T18:00Z"
     },
     {
       "slug": "cowboys-at-rams-2026-reg-15",
@@ -128,7 +112,7 @@
     {
       "slug": "jets-at-cardinals-2026-reg-15",
       "date": "2026-12-20",
-      "label": "Jets at Cardinals, Sunday, December 20th, 4:05 PM, FOX",
+      "label": "Jets 0, Cardinals 0, Q1, FOX",
       "game_url": "https://www.nfl.com/games/jets-at-cardinals-2026-reg-15",
       "scoreboard_id": "401873135",
       "start_time": "2026-12-20T21:05Z"
@@ -144,7 +128,7 @@
     {
       "slug": "ravens-at-steelers-2026-reg-15",
       "date": "2026-12-20",
-      "label": "Ravens 10, Steelers 13, Q4, CBS",
+      "label": "Ravens 13, Steelers 13, OT, CBS",
       "game_url": "https://www.nfl.com/games/ravens-at-steelers-2026-reg-15",
       "scoreboard_id": "401873128",
       "start_time": "2026-12-20T18:00Z"
@@ -152,10 +136,37 @@
     {
       "slug": "saints-at-buccaneers-2026-reg-15",
       "date": "2026-12-20",
-      "label": "Saints 25, Buccaneers 20, Q4, FOX",
+      "label": "Saints 32, Buccaneers 20, Q4, FOX",
       "game_url": "https://www.nfl.com/games/saints-at-buccaneers-2026-reg-15",
       "scoreboard_id": "401873134",
       "start_time": "2026-12-20T18:00Z"
+    },
+    {
+      "slug": "bengals-at-panthers-2026-reg-15",
+      "date": "2026-12-20",
+      "label": "Watch Replay, Bengals 20, Panthers 45, Sunday, December 20",
+      "game_url": "https://www.nfl.com/games/bengals-at-panthers-2026-reg-15",
+      "scoreboard_id": "401873129",
+      "start_time": "2026-12-20T18:00Z",
+      "period_scores": {
+        "away": [
+          7,
+          6,
+          0,
+          7
+        ],
+        "home": [
+          14,
+          17,
+          7,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 20,
+      "home_score": 45,
+      "away_name": "Cincinnati Bengals",
+      "home_name": "Carolina Panthers"
     },
     {
       "slug": "browns-at-giants-2026-reg-15",
@@ -182,7 +193,35 @@
       "away_score": 13,
       "home_score": 21,
       "away_name": "Cleveland Browns",
-      "home_name": "New York Giants"
+      "home_name": "New York Giants",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797800871/gamecenter/ac6051b9-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "colts-at-titans-2026-reg-15",
+      "date": "2026-12-20",
+      "label": "Watch Replay, Colts 14, Titans 20, Sunday, December 20",
+      "game_url": "https://www.nfl.com/games/colts-at-titans-2026-reg-15",
+      "scoreboard_id": "401873131",
+      "start_time": "2026-12-20T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          7,
+          7,
+          0
+        ],
+        "home": [
+          14,
+          6,
+          0,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 14,
+      "home_score": 20,
+      "away_name": "Indianapolis Colts",
+      "home_name": "Tennessee Titans"
     },
     {
       "slug": "dolphins-at-packers-2026-reg-15",
@@ -237,7 +276,8 @@
       "away_score": 22,
       "home_score": 21,
       "away_name": "Atlanta Falcons",
-      "home_name": "Washington Commanders"
+      "home_name": "Washington Commanders",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797800811/gamecenter/ac605e66-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "patriots-at-chiefs-2026-reg-15",
@@ -248,5 +288,5 @@
       "start_time": "2026-12-22T01:15Z"
     }
   ],
-  "updated_at": "2026-12-20T21:01:52.412439+00:00"
+  "updated_at": "2026-12-20T21:11:40.757621+00:00"
 }
