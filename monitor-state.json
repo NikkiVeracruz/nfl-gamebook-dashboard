@@ -1,34 +1,7 @@
 {
-  "last_checked_at": "2026-12-20T23:54:12.401676+00:00",
+  "last_checked_at": "2026-12-21T00:38:43.624232+00:00",
   "notified": {},
   "pending_games": {
-    "broncos-at-raiders-2026-reg-15": {
-      "away_name": "Denver Broncos",
-      "away_score": 31,
-      "date": "2026-12-20",
-      "game_url": "https://www.nfl.com/games/broncos-at-raiders-2026-reg-15",
-      "home_name": "Las Vegas Raiders",
-      "home_score": 30,
-      "label": "Watch Replay, Broncos 31, Raiders 30, Sunday, December 20",
-      "period_scores": {
-        "away": [
-          3,
-          14,
-          7,
-          7
-        ],
-        "home": [
-          3,
-          17,
-          7,
-          3
-        ]
-      },
-      "scoreboard_id": "401873137",
-      "slug": "broncos-at-raiders-2026-reg-15",
-      "start_time": "2026-12-20T21:25Z",
-      "status": "Final"
-    },
     "lions-at-vikings-2026-reg-15": {
       "date": "2026-12-20",
       "game_url": "https://www.nfl.com/games/lions-at-vikings-2026-reg-15",
@@ -46,8 +19,6 @@
       "start_time": "2026-12-22T01:15Z"
     }
   },
-  "pending_overdue_pdf": true,
-  "unresolved_final_games": [
-    "broncos-at-raiders-2026-reg-15"
-  ]
+  "pending_overdue_pdf": false,
+  "unresolved_final_games": []
 }
