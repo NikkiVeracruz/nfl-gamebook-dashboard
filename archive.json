@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T00:22:26.096954+00:00",
+  "updated_at": "2026-12-21T00:30:04.777671+00:00",
   "games": [
     {
       "slug": "saints-at-buccaneers-2026-reg-15",
@@ -171,6 +171,34 @@
       "away_name": "Miami Dolphins",
       "home_name": "Green Bay Packers",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797800031/gamecenter/ac604a6e-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "cowboys-at-rams-2026-reg-15",
+      "date": "2026-12-20",
+      "label": "Watch Replay, Cowboys 23, Rams 30, Sunday, December 20",
+      "game_url": "https://www.nfl.com/games/cowboys-at-rams-2026-reg-15",
+      "scoreboard_id": "401873136",
+      "start_time": "2026-12-20T21:25Z",
+      "period_scores": {
+        "away": [
+          0,
+          13,
+          0,
+          10
+        ],
+        "home": [
+          0,
+          7,
+          16,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 23,
+      "home_score": 30,
+      "away_name": "Dallas Cowboys",
+      "home_name": "Los Angeles Rams",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797812814/gamecenter/ac7f5336-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "colts-at-titans-2026-reg-15",

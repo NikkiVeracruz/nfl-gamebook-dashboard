@@ -86,14 +86,6 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
-      "slug": "broncos-at-raiders-2026-reg-15",
-      "date": "2026-12-20",
-      "label": "Broncos 24, Raiders 30, Q4, CBS",
-      "game_url": "https://www.nfl.com/games/broncos-at-raiders-2026-reg-15",
-      "scoreboard_id": "401873137",
-      "start_time": "2026-12-20T21:25Z"
-    },
-    {
       "slug": "lions-at-vikings-2026-reg-15",
       "date": "2026-12-20",
       "label": "Lions at Vikings, Sunday, December 20th, 8:20 PM, NBC",
@@ -128,6 +120,33 @@
       "away_name": "Cincinnati Bengals",
       "home_name": "Carolina Panthers",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797801411/gamecenter/ac6046a8-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "broncos-at-raiders-2026-reg-15",
+      "date": "2026-12-20",
+      "label": "Watch Replay, Broncos 31, Raiders 30, Sunday, December 20",
+      "game_url": "https://www.nfl.com/games/broncos-at-raiders-2026-reg-15",
+      "scoreboard_id": "401873137",
+      "start_time": "2026-12-20T21:25Z",
+      "period_scores": {
+        "away": [
+          3,
+          14,
+          7,
+          7
+        ],
+        "home": [
+          3,
+          17,
+          7,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 31,
+      "home_score": 30,
+      "away_name": "Denver Broncos",
+      "home_name": "Las Vegas Raiders"
     },
     {
       "slug": "browns-at-giants-2026-reg-15",
@@ -210,7 +229,8 @@
       "away_score": 23,
       "home_score": 30,
       "away_name": "Dallas Cowboys",
-      "home_name": "Los Angeles Rams"
+      "home_name": "Los Angeles Rams",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797812814/gamecenter/ac7f5336-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "dolphins-at-packers-2026-reg-15",
@@ -392,5 +412,5 @@
       "start_time": "2026-12-22T01:15Z"
     }
   ],
-  "updated_at": "2026-12-21T00:22:26.000032+00:00"
+  "updated_at": "2026-12-21T00:30:04.707395+00:00"
 }

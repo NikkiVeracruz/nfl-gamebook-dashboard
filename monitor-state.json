@@ -3,37 +3,29 @@
   "notified": {},
   "pending_games": {
     "broncos-at-raiders-2026-reg-15": {
+      "away_name": "Denver Broncos",
+      "away_score": 31,
       "date": "2026-12-20",
       "game_url": "https://www.nfl.com/games/broncos-at-raiders-2026-reg-15",
-      "label": "Broncos 24, Raiders 30, Q4, CBS",
-      "scoreboard_id": "401873137",
-      "slug": "broncos-at-raiders-2026-reg-15",
-      "start_time": "2026-12-20T21:25Z"
-    },
-    "cowboys-at-rams-2026-reg-15": {
-      "away_name": "Dallas Cowboys",
-      "away_score": 23,
-      "date": "2026-12-20",
-      "game_url": "https://www.nfl.com/games/cowboys-at-rams-2026-reg-15",
-      "home_name": "Los Angeles Rams",
+      "home_name": "Las Vegas Raiders",
       "home_score": 30,
-      "label": "Watch Replay, Cowboys 23, Rams 30, Sunday, December 20",
+      "label": "Watch Replay, Broncos 31, Raiders 30, Sunday, December 20",
       "period_scores": {
         "away": [
-          0,
-          13,
-          0,
-          10
+          3,
+          14,
+          7,
+          7
         ],
         "home": [
-          0,
+          3,
+          17,
           7,
-          16,
-          7
+          3
         ]
       },
-      "scoreboard_id": "401873136",
-      "slug": "cowboys-at-rams-2026-reg-15",
+      "scoreboard_id": "401873137",
+      "slug": "broncos-at-raiders-2026-reg-15",
       "start_time": "2026-12-20T21:25Z",
       "status": "Final"
     },
@@ -56,6 +48,6 @@
   },
   "pending_overdue_pdf": true,
   "unresolved_final_games": [
-    "cowboys-at-rams-2026-reg-15"
+    "broncos-at-raiders-2026-reg-15"
   ]
 }
