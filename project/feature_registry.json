@@ -355,7 +355,7 @@
           "path": "command-center/index.html"
         }
       ],
-      "notes": "The current sidebar still uses some older 'historical archive' wording; it should match forward-only retention. Tracked as RISK-003."
+      "notes": "The previous historical-archive wording was corrected in PR #59 and the replacement Pages deployment succeeded. The current command-center source no longer contains that wording. RISK-003 remains open only for independent browser-rendering verification."
     },
     {
       "id": "PRJ-014",
@@ -1454,7 +1454,7 @@
       "area": "known_risk",
       "decision": "acknowledged",
       "state": "open",
-      "summary": "Mega Board help sidebar includes pre-cleanup historical-search wording. Should be updated to accurately describe forward-only retention without changing approved features.",
+      "summary": "The source wording was corrected in PR #59 and the replacement Pages deployment succeeded; independent browser-rendering verification remains outstanding.",
       "evidence": [
         {
           "repo": "NikkiVeracruz/nfl-gamebook-dashboard",
@@ -1465,7 +1465,7 @@
           "path": "FORWARD_ONLY_MODE.md"
         }
       ],
-      "notes": "Help wording corrected in PR59; premerge safety passed and replacement Pages deployment 46183978045 succeeded. Browser rendering not independently tested."
+      "notes": "Source verification on 2026-12-21: command-center/index.html no longer contains the pre-cleanup historical-archive wording. PR #59 pre-merge safety passed and replacement Pages deployment 46183978045 succeeded. Keep open until the deployed page is checked in a browser; no feature or approval decision changed."
     },
     {
       "id": "GOV-001",
