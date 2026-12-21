@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T04:14:09.850219+00:00",
+  "updated_at": "2026-12-21T04:24:52.907940+00:00",
   "games": [
     {
       "slug": "saints-at-buccaneers-2026-reg-15",
@@ -59,6 +59,34 @@
       "away_name": "Baltimore Ravens",
       "home_name": "Pittsburgh Steelers",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797803031/gamecenter/ac60550d-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "lions-at-vikings-2026-reg-15",
+      "date": "2026-12-20",
+      "label": "Watch Replay, Lions 27, Vikings 24, Sunday, December 20",
+      "game_url": "https://www.nfl.com/games/lions-at-vikings-2026-reg-15",
+      "scoreboard_id": "401873138",
+      "start_time": "2026-12-21T01:20Z",
+      "period_scores": {
+        "away": [
+          3,
+          7,
+          7,
+          10
+        ],
+        "home": [
+          7,
+          3,
+          7,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 27,
+      "home_score": 24,
+      "away_name": "Detroit Lions",
+      "home_name": "Minnesota Vikings",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797826919/gamecenter/ac7f6703-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "jets-at-cardinals-2026-reg-15",

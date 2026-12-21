@@ -86,14 +86,6 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
-      "slug": "lions-at-vikings-2026-reg-15",
-      "date": "2026-12-20",
-      "label": "Lions at Vikings, Sunday, December 20th, 8:20 PM, NBC",
-      "game_url": "https://www.nfl.com/games/lions-at-vikings-2026-reg-15",
-      "scoreboard_id": "401873138",
-      "start_time": "2026-12-21T01:20Z"
-    },
-    {
       "slug": "bengals-at-panthers-2026-reg-15",
       "date": "2026-12-20",
       "label": "Watch Replay, Bengals 20, Panthers 45, Sunday, December 20",
@@ -346,6 +338,34 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1797812274/gamecenter/ac60617b-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
+      "slug": "lions-at-vikings-2026-reg-15",
+      "date": "2026-12-20",
+      "label": "Watch Replay, Lions 27, Vikings 24, Sunday, December 20",
+      "game_url": "https://www.nfl.com/games/lions-at-vikings-2026-reg-15",
+      "scoreboard_id": "401873138",
+      "start_time": "2026-12-21T01:20Z",
+      "period_scores": {
+        "away": [
+          3,
+          7,
+          7,
+          10
+        ],
+        "home": [
+          7,
+          3,
+          7,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 27,
+      "home_score": 24,
+      "away_name": "Detroit Lions",
+      "home_name": "Minnesota Vikings",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797826919/gamecenter/ac7f6703-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
       "slug": "ravens-at-steelers-2026-reg-15",
       "date": "2026-12-20",
       "label": "Watch Replay, Ravens 13, Steelers 13, Sunday, December 20",
@@ -413,5 +433,5 @@
       "start_time": "2026-12-22T01:15Z"
     }
   ],
-  "updated_at": "2026-12-21T03:53:32.723164+00:00"
+  "updated_at": "2026-12-21T04:24:52.775369+00:00"
 }
