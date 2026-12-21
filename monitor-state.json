@@ -5,44 +5,36 @@
     "broncos-at-raiders-2026-reg-15": {
       "date": "2026-12-20",
       "game_url": "https://www.nfl.com/games/broncos-at-raiders-2026-reg-15",
-      "label": "Broncos at Raiders, Sunday, December 20th, 4:25 PM, CBS",
+      "label": "Broncos 24, Raiders 30, Q4, CBS",
       "scoreboard_id": "401873137",
       "slug": "broncos-at-raiders-2026-reg-15",
       "start_time": "2026-12-20T21:25Z"
     },
     "cowboys-at-rams-2026-reg-15": {
+      "away_name": "Dallas Cowboys",
+      "away_score": 23,
       "date": "2026-12-20",
       "game_url": "https://www.nfl.com/games/cowboys-at-rams-2026-reg-15",
-      "label": "Cowboys at Rams, Sunday, December 20th, 4:25 PM, CBS",
-      "scoreboard_id": "401873136",
-      "slug": "cowboys-at-rams-2026-reg-15",
-      "start_time": "2026-12-20T21:25Z"
-    },
-    "jets-at-cardinals-2026-reg-15": {
-      "away_name": "New York Jets",
-      "away_score": 35,
-      "date": "2026-12-20",
-      "game_url": "https://www.nfl.com/games/jets-at-cardinals-2026-reg-15",
-      "home_name": "Arizona Cardinals",
-      "home_score": 14,
-      "label": "Watch Replay, Jets 35, Cardinals 14, Sunday, December 20",
+      "home_name": "Los Angeles Rams",
+      "home_score": 30,
+      "label": "Watch Replay, Cowboys 23, Rams 30, Sunday, December 20",
       "period_scores": {
         "away": [
-          7,
-          10,
-          10,
-          8
+          0,
+          13,
+          0,
+          10
         ],
         "home": [
           0,
-          0,
           7,
+          16,
           7
         ]
       },
-      "scoreboard_id": "401873135",
-      "slug": "jets-at-cardinals-2026-reg-15",
-      "start_time": "2026-12-20T21:05Z",
+      "scoreboard_id": "401873136",
+      "slug": "cowboys-at-rams-2026-reg-15",
+      "start_time": "2026-12-20T21:25Z",
       "status": "Final"
     },
     "lions-at-vikings-2026-reg-15": {
@@ -64,6 +56,6 @@
   },
   "pending_overdue_pdf": true,
   "unresolved_final_games": [
-    "jets-at-cardinals-2026-reg-15"
+    "cowboys-at-rams-2026-reg-15"
   ]
 }
