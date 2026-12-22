@@ -1,16 +1,7 @@
 {
-  "last_checked_at": "2026-12-21T23:51:27.235801+00:00",
+  "last_checked_at": "2026-12-22T04:39:37.271006+00:00",
   "notified": {},
-  "pending_games": {
-    "patriots-at-chiefs-2026-reg-15": {
-      "date": "2026-12-21",
-      "game_url": "https://www.nfl.com/games/patriots-at-chiefs-2026-reg-15",
-      "label": "Patriots at Chiefs, Monday, December 21st, 8:15 PM, ESPN",
-      "scoreboard_id": "401873139",
-      "slug": "patriots-at-chiefs-2026-reg-15",
-      "start_time": "2026-12-22T01:15Z"
-    }
-  },
+  "pending_games": {},
   "pending_overdue_pdf": false,
   "unresolved_final_games": []
 }

@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-21T23:51:26.571112+00:00",
+  "updated_at": "2026-12-22T04:39:37.402890+00:00",
   "games": [
+    {
+      "slug": "patriots-at-chiefs-2026-reg-15",
+      "date": "2026-12-21",
+      "label": "Watch Replay, Patriots 23, Chiefs 20, Monday, December 21",
+      "game_url": "https://www.nfl.com/games/patriots-at-chiefs-2026-reg-15",
+      "scoreboard_id": "401873139",
+      "start_time": "2026-12-22T01:15Z",
+      "period_scores": {
+        "away": [
+          7,
+          6,
+          0,
+          10
+        ],
+        "home": [
+          7,
+          7,
+          6,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 23,
+      "home_score": 20,
+      "away_name": "New England Patriots",
+      "home_name": "Kansas City Chiefs",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1797914128/gamecenter/ac7f6aff-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "saints-at-buccaneers-2026-reg-15",
       "date": "2026-12-20",
