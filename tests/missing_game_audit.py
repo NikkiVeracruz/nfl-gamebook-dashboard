@@ -6,10 +6,12 @@ Never modifies published data. Findings are potential discrepancies that require
 Any discrepancy or unavailable source fails the audit instead of showing a green check.
 """
 import json
+import re
 import sys
 import urllib.request
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from archive_2026_schedule_audit import AuditError
 
 FEEDS = {
@@ -111,7 +113,57 @@ def independent_score_discrepancies(league, day, games):
         if expected!=other:issues.append(f"{day}: conflicting final score for {game.get('id')}: official {expected}, ESPN {other}")
     return issues
 
-def audit(league, data):
+EASTERN = ZoneInfo("America/New_York")
+ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
+NO_DATED_GAMES = "active feed has no dated games; cannot establish completeness"
+
+def window_days(data):
+    """The dates a feed says it covers, or None unless every one is a real, distinct YYYY-MM-DD date."""
+    days = data.get("window_dates")
+    if not isinstance(days, list) or not days or len(days) > MAX_DAYS:
+        return None
+    seen = set()
+    for day in days:
+        if not isinstance(day, str) or not ISO_DAY.fullmatch(day):
+            return None
+        try:
+            date.fromisoformat(day)
+        except ValueError:
+            return None
+        seen.add(day)
+    return sorted(seen) if len(seen) == len(days) else None
+
+def audit_empty_window(league, data, now=None):
+    """A feed with no games passes only when the independent schedule agrees there are none.
+
+    This is the planned-break case (for example the NHL Christmas break). It is deliberately narrow:
+    the feed must name its own window dates, that window must cover today, and every one of those
+    dates must be answered by the independent schedule as having no games. If the schedule cannot be
+    reached, shows any game, or the feed is stale or names no window, the audit still fails.
+    """
+    days = window_days(data)
+    if days is None:
+        return [NO_DATED_GAMES]
+    now = now or datetime.now(timezone.utc)
+    eastern = now.astimezone(EASTERN)
+    # The boards roll their window at 3 AM Eastern, so either date counts as "today".
+    today = {eastern.date().isoformat(), (eastern - timedelta(hours=3)).date().isoformat()}
+    if not today & set(days):
+        return [f"feed has no games and its window {days[0]} to {days[-1]} does not cover today; cannot establish completeness"]
+    issues = []
+    for day in days:
+        try:
+            expected = independent_games(league, day)
+        except (OSError, ValueError, KeyError, TypeError, AuditError) as exc:
+            issues.append(f"{day}: independent schedule unavailable ({exc}); inconclusive")
+            continue
+        if expected:
+            issues.append(f"{day}: POSSIBLE MISSING GAMES: feed has none but the independent schedule lists {len(expected)}")
+        else:
+            print(f"PASS {league} {day}: no games published and none on the independent schedule (planned break)")
+    return issues
+
+def audit(league, data, now=None):
     if not isinstance(data, dict) or not isinstance(data.get("games"), list):
         return ["invalid published games list"]
     if data.get("offseason"):
@@ -121,7 +173,8 @@ def audit(league, data):
     dates = sorted({g.get("date") for g in games
                     if isinstance(g, dict) and isinstance(g.get("date"), str)})
     if not dates:
-        return ["active feed has no dated games; cannot establish completeness"]
+        # Games that exist but carry no date are never treated as an empty window.
+        return [NO_DATED_GAMES] if games else audit_empty_window(league, data, now)
     if len(dates) > MAX_DAYS:
         return [f"{len(dates)} dates in feed; audit limited to {MAX_DAYS} most recent dates"]
     issues = []
