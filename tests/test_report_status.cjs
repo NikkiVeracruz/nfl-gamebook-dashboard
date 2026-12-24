@@ -359,3 +359,36 @@ test("the board shows the timing note and explains it in the guide",()=>{
   assert.ok(html.includes("MegaReports.expectedNote(l,report.category,info.st)"));
   assert.ok(html.includes("usually posts its gamebook about 3 to 4 hours after kickoff"));
 });
+
+// ---- DEC-016: "Next game: <date>" for the five league sections, from each league's own list of upcoming game days ----
+{
+  const gameRef = require("../command-center/game-reference.js");
+  const dec16 = new Date("2026-12-24T17:42:00Z");   // Thursday, 12:42 PM Eastern
+  test("next game (leagues): the first game day that is today or later, and nothing for anything else", () => {
+    assert.equal(gameRef.nextGameDay(["2026-12-27", "2026-12-26", "2026-12-28"], dec16), "2026-12-26", "list order does not matter");
+    assert.equal(gameRef.nextGameDay(["2026-12-23", "2026-12-25"], dec16), "2026-12-25", "yesterday is skipped");
+    assert.equal(gameRef.nextGameDay(["2026-12-24", "2026-12-26"], dec16), "2026-12-24", "today counts");
+    for (const bad of [undefined, null, "2026-12-26", 5, {}, [], ["bad", 5, null, "2026-02-30", "20261226", "2026-12-26 "]])
+      assert.equal(gameRef.nextGameDay(bad, dec16), null, JSON.stringify(bad));
+    assert.equal(gameRef.nextGameDay(["bad", "2026-12-26"], dec16), "2026-12-26", "one bad entry does not hide a good one");
+  });
+  test("next game (leagues): uses the Eastern date, so just after midnight Eastern is already the new day", () => {
+    const lateNight = new Date("2026-12-26T03:30:00Z");   // 10:30 PM Dec 25 Eastern
+    assert.equal(gameRef.nextGameDay(["2026-12-25", "2026-12-26"], lateNight), "2026-12-25");
+    const afterMidnight = new Date("2026-12-26T05:30:00Z"); // 12:30 AM Dec 26 Eastern
+    assert.equal(gameRef.nextGameDay(["2026-12-25", "2026-12-26"], afterMidnight), "2026-12-26");
+  });
+  test("next game (leagues): wording matches the college sections", () => {
+    assert.equal(gameRef.nextGameText("2026-12-26", dec16), "Next game: Sat, Dec 26");
+    assert.equal(gameRef.nextGameText("2027-01-02", dec16), "Next game: Sat, Jan 2, 2027");
+    for (const bad of [null, undefined, "", "soon", "2026-12-26T00:00:00Z", "2026-02-30", 20261226]) assert.equal(gameRef.nextGameText(bad, dec16), "");
+  });
+  test("next game (leagues): the board reads it from the calendar it already loads and draws it after the status tag", () => {
+    const html = fs.readFileSync(path.join(__dirname, "..", "command-center", "index.html"), "utf8");
+    assert.ok(html.includes("next_game_day: nextGameDay(days, now)"), "taken from calendar.game_days in fetchPollInfo");
+    const summary = html.match(/summary\.append\(node\("span","league-title",cfg\.id\)[\s\S]*?details\.append\(summary\);/)[0];
+    const order = ['node("span","pill "+monitor.style,monitor.label)', 'node("span","muted next-game",nextGame)', 'node("span","muted",all.length+" games")'].map(piece => summary.indexOf(piece));
+    assert.ok(order.every(i => i >= 0) && order[0] < order[1] && order[1] < order[2], "tag, then next game, then the game count");
+    assert.ok(summary.includes("!monitor.active&&!d?.error"), "only when not actively monitoring and the feed is fine");
+  });
+}

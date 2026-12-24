@@ -839,3 +839,68 @@ test("a rescheduled game is not shown as a warning, and bad status values never 
     assert.equal(read.games[0].exceptional, false, String(status));
   });
 });
+
+// ---- DEC-016: "Next game: <date>" beside a paused or offseason tag ----
+const withNext = (model, next) => ({ ...model, feed: { ...model.feed, next_games: next } });
+const nextOf = (model, now, id = "NCAA Men's Hockey") => tag(model, now, id).next;
+const entry = (date, checked = "2026-12-24") => ({ date, checked_on: checked, looked_through: "2027-01-08" });
+
+test("next game: a paused section shows the date the tracker found, in Eastern time, worded like the league sections", () => {
+  const now = "2026-12-24T17:40:00Z";
+  const model = withNext(at("2026-12-24T17:30:00Z"), { MIH: entry("2026-12-28"), WIH: entry("2027-01-02") });
+  assert.equal(tag(model, now, "NCAA Men's Hockey").label, "PAUSED · NO GAMES");
+  assert.equal(nextOf(model, now, "NCAA Men's Hockey"), "Next game: Mon, Dec 28");
+  assert.equal(nextOf(model, now, "NCAA Women's Hockey"), "Next game: Sat, Jan 2, 2027", "a different year says the year");
+});
+
+test("next game: a section with two sports shows the earlier date, and ignores the sport with none", () => {
+  const now = "2026-12-24T17:40:00Z";
+  const model = withNext(at("2026-12-24T17:30:00Z"), { FBS: entry("2027-01-09"), FCS: entry("2026-12-31") });
+  assert.equal(nextOf(model, now, "NCAA Football"), "Next game: Thu, Dec 31");
+  assert.equal(nextOf(withNext(at("2026-12-24T17:30:00Z"), { FBS: entry(null), FCS: entry("2027-01-09") }), now, "NCAA Football"), "Next game: Sat, Jan 9, 2027");
+});
+
+test("next game: offseason shows a date only when the tracker found one", () => {
+  const now = "2026-07-15T12:10:00Z";
+  assert.equal(tag(withNext(at("2026-07-15T12:00:00Z"), { MBB: entry("2026-11-03") }), now).label, "OFFSEASON");
+  assert.equal(nextOf(withNext(at("2026-07-15T12:00:00Z"), { MBB: entry("2026-11-03") }), now, "NCAA Men's Basketball"), "Next game: Tue, Nov 3");
+  assert.equal(nextOf(at("2026-07-15T12:00:00Z"), now, "NCAA Men's Basketball"), "");
+});
+
+test("next game: nothing is shown for anything that is not a real, current date", () => {
+  const now = "2026-12-24T17:40:00Z";
+  const bad = [undefined, null, "text", 5, [], { MIH: null }, { MIH: "2026-12-28" }, { MIH: entry("2026-12-23") }, { MIH: entry("2026-02-30") },
+    { MIH: entry("20261228") }, { MIH: entry("2026-12-28 ") }, { MIH: entry(20261228) }, { MIH: entry(["2026-12-28"]) }, { MIH: { checked_on: "2026-12-24" } },
+    { MIH: entry("2026-13-01") }, { WBB: entry("2026-12-28") }];
+  for (const next of bad) assert.equal(nextOf(withNext(at("2026-12-24T17:30:00Z"), next), now), "", JSON.stringify(next));
+  assert.equal(nextOf(withNext(at("2026-12-24T17:30:00Z"), { MIH: entry("2026-12-24") }), now), "Next game: Thu, Dec 24", "today counts");
+});
+
+test("next game: not shown while monitoring, when the feed is down, or when the list is out of date", () => {
+  const now = "2026-12-24T17:40:00Z";
+  const next = { MIH: entry("2026-12-28"), MBB: entry("2026-12-28") };
+  assert.equal(tag(withNext(at("2026-12-24T17:30:00Z", game({ sports: ["MIH"], key: "mih1", espn_game_id: "401900301" })), next), now, "NCAA Men's Hockey").label, "MONITORING");
+  assert.equal(nextOf(withNext(at("2026-12-24T17:30:00Z", game({ sports: ["MIH"], key: "mih1", espn_game_id: "401900301" })), next), now, "NCAA Men's Hockey"), undefined);
+  assert.equal(nextOf(withNext(at("2026-12-20T17:30:00Z"), next), now), undefined, "stale list: status unknown");
+  assert.equal(nextOf({ ...withNext(at("2026-12-24T17:30:00Z"), next), error: true }, now), undefined);
+});
+
+test("next game: drawn right after the status tag, before the game count, only when there is one", () => {
+  const draw = model => {
+    const { sections, combined } = fresh();
+    MegaNcaa.render(sections, combined, ctxOf({ now: Date.parse("2026-12-24T17:40:00Z") }), model, doc);
+    return byClass(sections, "league");
+  };
+  const model = withNext(at("2026-12-24T17:30:00Z"), { MIH: entry("2026-12-28") });
+  const hockey = draw(model).find(l => byClass(l, "league-title")[0].textContent === "NCAA Men's Hockey");
+  const parts = byTag(hockey, "summary")[0].children.map(c => [c.className.trim(), c.textContent]);
+  assert.deepEqual(parts, [["league-title", "NCAA Men's Hockey"], ["pill offseason", "PAUSED · NO GAMES"], ["muted next-game", "Next game: Mon, Dec 28"], ["muted", "0 games"]]);
+  const other = draw(model).find(l => byClass(l, "league-title")[0].textContent === "NCAA Women's Hockey");
+  assert.deepEqual(byTag(other, "summary")[0].children.map(c => c.className.trim()), ["league-title", "pill offseason", "muted"]);
+});
+
+test("next game: the feed check still accepts a feed that has no next_games, and one that has them", () => {
+  assert.doesNotThrow(() => MegaNcaa.validateFeed(feedOf(game())));
+  assert.doesNotThrow(() => MegaNcaa.validateFeed({ ...feedOf(game()), next_games: { MIH: entry("2026-12-28") } }));
+  assert.doesNotThrow(() => MegaNcaa.validateFeed({ ...feedOf(game()), next_games: "garbage" }));
+});
