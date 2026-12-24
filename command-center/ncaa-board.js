@@ -261,6 +261,7 @@ const MegaNcaa = (() => {
        MONITORING                 games in this section are live or scheduled
        OFFSEASON                  nothing live or scheduled, and not in this sport's months
        PAUSED \u00b7 NO GAMES        nothing live or scheduled, during the season
+                                  (PAUSED and OFFSEASON also carry "Next game: <date>" when the tracker found one)
      These sections do not check official reports, so the report-based tags
      (WAITING FOR REPORTS, DAILY RECOVERY) never apply. */
   function monthET(nowMs) {
@@ -273,6 +274,35 @@ const MegaNcaa = (() => {
     const given = ctx && ctx.now;
     const ms = given instanceof Date ? given.getTime() : given;
     return Number.isFinite(ms) ? ms : Date.now();
+  }
+  /* DEC-016: the date of the next game, shown beside a paused or offseason tag.
+     The tracker looks for it once a day and saves it per sport (feed.next_games). Only a real date that is
+     today or later is used, and a sport the tracker could not look up simply has none. */
+  function etDay(nowMs) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" })
+        .formatToParts(new Date(nowMs));
+      const get = kind => parts.find(part => part.type === kind).value;
+      return get("year") + "-" + get("month") + "-" + get("day");
+    } catch { return new Date(nowMs).toISOString().slice(0, 10); }
+  }
+  function realDay(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+    const [y, m, d] = value.split("-").map(Number), check = new Date(Date.UTC(y, m - 1, d, 12));
+    return check.getUTCFullYear() === y && check.getUTCMonth() === m - 1 && check.getUTCDate() === d ? value : null;
+  }
+  function nextGameText(section, feed, nowMs) {
+    const saved = feed && feed.next_games && typeof feed.next_games === "object" ? feed.next_games : {};
+    const today = etDay(nowMs);
+    const days = section.groups.map(group => {
+      const entry = saved[group.sport];
+      return entry && typeof entry === "object" ? realDay(entry.date) : null;
+    }).filter(day => day && day >= today).sort();
+    if (!days.length) return "";
+    const [y, m, d] = days[0].split("-").map(Number);
+    const options = { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" };
+    if (y !== Number(today.slice(0, 4))) options.year = "numeric";
+    return "Next game: " + new Intl.DateTimeFormat("en-US", options).format(new Date(Date.UTC(y, m - 1, d, 12)));
   }
   function sectionStatus(section, games, model, nowMs) {
     if (model.error) return { label: "FEED UNAVAILABLE", style: "error", note: "" };
@@ -292,10 +322,10 @@ const MegaNcaa = (() => {
       return { label: "MONITORING", style: "active", note: "" };
     }
     if (!section.months.includes(monthET(nowMs))) {
-      return { label: "OFFSEASON", style: "offseason",
+      return { label: "OFFSEASON", style: "offseason", next: nextGameText(section, model.feed, nowMs),
         note: "This section is in its offseason. Games are listed again when they are scheduled." };
     }
-    return { label: "PAUSED \u00b7 NO GAMES", style: "offseason",
+    return { label: "PAUSED \u00b7 NO GAMES", style: "offseason", next: nextGameText(section, model.feed, nowMs),
       note: "No games in this section are live or scheduled right now. The list updates when games are added." };
   }
 
@@ -414,8 +444,9 @@ const MegaNcaa = (() => {
       });
     }
     const summary = make(doc, "summary");
-    summary.append(make(doc, "span", "league-title", view.id), make(doc, "span", "pill " + view.status.style, view.status.label),
-      make(doc, "span", "muted", view.total + " games"));
+    summary.append(make(doc, "span", "league-title", view.id), make(doc, "span", "pill " + view.status.style, view.status.label));
+    if (view.status.next) summary.append(make(doc, "span", "muted next-game", view.status.next));
+    summary.append(make(doc, "span", "muted", view.total + " games"));
     details.append(summary);
     const content = make(doc, "div", "league-content");
     content.append(make(doc, "p", "muted", (view.siteBox ?

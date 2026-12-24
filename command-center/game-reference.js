@@ -53,4 +53,25 @@ function periodRows(g,l,event){
 function appendPeriodTable(card,g,l,event){const rows=periodRows(g,l,event);if(!rows)return;const details=node("details","score-breakdown"),wrap=node("div"),table=node("table"),head=node("tr");for(const v of ["Team",...rows.names,"Final"])head.append(node("th","",v));table.append(head);for(const side of ["away","home"]){const tr=node("tr");tr.append(node("th","",side==="away"?"Away":"Home"));for(const v of [...rows[side],rows[side].reduce((a,b)=>a+b,0)])tr.append(node("td","",String(v)));table.append(tr)}wrap.append(table);details.append(node("summary","","Period-by-period scoring"),wrap);card.append(details)}
 function highlightLabel(n,g,l,query){const raw=String(g.label||"Game"),q=String(query||"").trim();if(!q)return;let start=raw.toLowerCase().indexOf(q.toLowerCase()),len=q.length;if(start<0)for(const t of MegaSearch.readGameTeams(l,g)){if(!MegaSearch.matchesQuery(l,{label:t+" @ "+t},q))continue;const i=raw.toLowerCase().indexOf(t.toLowerCase());if(i>=0){start=i;len=t.length;break}}if(start>=0&&len)n.replaceChildren(document.createTextNode(raw.slice(0,start)),node("mark","",raw.slice(start,start+len)),document.createTextNode(raw.slice(start+len)))}
 function gameFeedback(target,g,l){const button=node("button","secondary game-feedback","Report issue");button.type="button";button.addEventListener("click",()=>{const field=$("suggestion"),prefix="Game: "+l+" · "+String(g.date||"")+" · "+String(g.label||"Game")+" · ID: "+String(g.id||g.slug||"unavailable")+"\nIssue: ";if(!field.value.startsWith(prefix))field.value=(prefix+field.value).slice(0,3000);field.focus();field.scrollIntoView({block:"center"})});target.append(button)}
-if(typeof module==="object"&&module.exports)module.exports={exactContextEvent,dateOffsetET,matchesDate,matchesRole,verifiedScore,periodRows};
+/* DEC-016: the date of the next game, shown beside a paused league's status tag.
+   It comes only from the league's own list of upcoming game days (the same list that decides when monitoring wakes up).
+   Anything that is not a real YYYY-MM-DD date is ignored, and a day before today is never shown. */
+function isoDayOrNull(value){
+ if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
+ const [y,m,d]=value.split("-").map(Number),check=new Date(Date.UTC(y,m-1,d,12));
+ return check.getUTCFullYear()===y&&check.getUTCMonth()===m-1&&check.getUTCDate()===d?value:null;
+}
+function nextGameDay(days,now=new Date()){
+ if(!Array.isArray(days))return null;
+ const today=dateOffsetET(0,now);
+ return days.map(isoDayOrNull).filter(day=>day&&day>=today).sort()[0]||null;
+}
+function nextGameText(day,now=new Date()){
+ const iso=isoDayOrNull(day);
+ if(!iso)return "";
+ const [y,m,d]=iso.split("-").map(Number),thisYear=Number(dateOffsetET(0,now).slice(0,4));
+ const opts={timeZone:"UTC",weekday:"short",month:"short",day:"numeric"};
+ if(y!==thisYear)opts.year="numeric";
+ return "Next game: "+new Intl.DateTimeFormat("en-US",opts).format(new Date(Date.UTC(y,m-1,d,12)));
+}
+if(typeof module==="object"&&module.exports)module.exports={exactContextEvent,dateOffsetET,matchesDate,matchesRole,verifiedScore,periodRows,isoDayOrNull,nextGameDay,nextGameText};
