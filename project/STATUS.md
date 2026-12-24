@@ -1,6 +1,6 @@
 # Mega Board — Project Governance Monitor
 
-**Latest observation:** 2026-12-23T17:55:15.013486+00:00
+**Latest observation:** 2026-12-24T17:47:07.380198+00:00
 
 **Outcome:** PASS
 
@@ -12,7 +12,7 @@ This monitor never changes game data, archive contents, feature approvals, or us
 | Readable register matches JSON | pass | Generated Markdown matches |
 | Exactly five supported leagues | pass | NFL NBA WNBA NHL MLB |
 | NFL forward-only archive, current feed and backup | pass | 74 complete retained games; live feed valid; backfill gated; backup present |
-| NBA forward-only archive, current feed and backup | pass | 197 complete retained games; live feed valid; backfill gated; backup present |
+| NBA forward-only archive, current feed and backup | pass | 212 complete retained games; live feed valid; backfill gated; backup present |
 | WNBA forward-only archive, current feed and backup | pass | 0 complete retained games; live feed valid; backfill gated; backup present |
 | NHL forward-only archive, current feed and backup | pass | 228 complete retained games; live feed valid; backfill gated; backup present |
 | MLB forward-only archive, current feed and backup | pass | 0 complete retained games; live feed valid; backfill gated; backup present |
