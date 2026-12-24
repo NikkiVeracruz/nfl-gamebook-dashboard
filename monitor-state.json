@@ -1,7 +1,136 @@
 {
-  "last_checked_at": "2026-12-22T04:39:37.271006+00:00",
+  "last_checked_at": "2026-12-24T18:43:50.994772+00:00",
   "notified": {},
-  "pending_games": {},
+  "pending_games": {
+    "49ers-at-chiefs-2026-reg-16": {
+      "date": "2026-12-27",
+      "game_url": "https://www.nfl.com/games/49ers-at-chiefs-2026-reg-16",
+      "label": "49ers at Chiefs, Sunday, December 27th, 4:25 PM, CBS",
+      "scoreboard_id": "401873153",
+      "slug": "49ers-at-chiefs-2026-reg-16",
+      "start_time": "2026-12-27T21:25Z"
+    },
+    "bengals-at-colts-2026-reg-16": {
+      "date": "2026-12-26",
+      "game_url": "https://www.nfl.com/games/bengals-at-colts-2026-reg-16",
+      "label": "Bengals at Colts, Saturday, December 26th, 4:30 PM, NFLN",
+      "scoreboard_id": "401873145",
+      "slug": "bengals-at-colts-2026-reg-16",
+      "start_time": "2026-12-26T21:30Z"
+    },
+    "bills-at-broncos-2026-reg-16": {
+      "date": "2026-12-25",
+      "game_url": "https://www.nfl.com/games/bills-at-broncos-2026-reg-16",
+      "label": "Bills at Broncos, Friday, December 25th, 4:30 PM, NETFLIX",
+      "scoreboard_id": "401873142",
+      "slug": "bills-at-broncos-2026-reg-16",
+      "start_time": "2026-12-25T21:30Z"
+    },
+    "browns-at-ravens-2026-reg-16": {
+      "date": "2026-12-27",
+      "game_url": "https://www.nfl.com/games/browns-at-ravens-2026-reg-16",
+      "label": "Browns at Ravens, Sunday, December 27th, 1:00 PM, CBS",
+      "scoreboard_id": "401873149",
+      "slug": "browns-at-ravens-2026-reg-16",
+      "start_time": "2026-12-27T18:00Z"
+    },
+    "buccaneers-at-falcons-2026-reg-16": {
+      "date": "2026-12-27",
+      "game_url": "https://www.nfl.com/games/buccaneers-at-falcons-2026-reg-16",
+      "label": "Buccaneers at Falcons, Sunday, December 27th, 1:00 PM, CBS",
+      "scoreboard_id": "401873146",
+      "slug": "buccaneers-at-falcons-2026-reg-16",
+      "start_time": "2026-12-27T18:00Z"
+    },
+    "cardinals-at-saints-2026-reg-16": {
+      "date": "2026-12-27",
+      "game_url": "https://www.nfl.com/games/cardinals-at-saints-2026-reg-16",
+      "label": "Cardinals at Saints, Sunday, December 27th, 1:00 PM, FOX",
+      "scoreboard_id": "401873148",
+      "slug": "cardinals-at-saints-2026-reg-16",
+      "start_time": "2026-12-27T18:00Z"
+    },
+    "chargers-at-dolphins-2026-reg-16": {
+      "date": "2026-12-27",
+      "game_url": "https://www.nfl.com/games/chargers-at-dolphins-2026-reg-16",
+      "label": "Chargers at Dolphins, Sunday, December 27th, 1:00 PM, FOX",
+      "scoreboard_id": "401873150",
+      "slug": "chargers-at-dolphins-2026-reg-16",
+      "start_time": "2026-12-27T18:00Z"
+    },
+    "commanders-at-vikings-2026-reg-16": {
+      "date": "2026-12-26",
+      "game_url": "https://www.nfl.com/games/commanders-at-vikings-2026-reg-16",
+      "label": "Commanders at Vikings, Saturday, December 26th, 8:00 PM, NFLN",
+      "scoreboard_id": "401873147",
+      "slug": "commanders-at-vikings-2026-reg-16",
+      "start_time": "2026-12-27T01:00Z"
+    },
+    "giants-at-lions-2026-reg-16": {
+      "date": "2026-12-28",
+      "game_url": "https://www.nfl.com/games/giants-at-lions-2026-reg-16",
+      "label": "Giants at Lions, Monday, December 28th, 8:15 PM, ESPN",
+      "scoreboard_id": "401873155",
+      "slug": "giants-at-lions-2026-reg-16",
+      "start_time": "2026-12-29T01:15Z"
+    },
+    "jaguars-at-cowboys-2026-reg-16": {
+      "date": "2026-12-27",
+      "game_url": "https://www.nfl.com/games/jaguars-at-cowboys-2026-reg-16",
+      "label": "Jaguars at Cowboys, Sunday, December 27th, 8:20 PM, NBC",
+      "scoreboard_id": "401873154",
+      "slug": "jaguars-at-cowboys-2026-reg-16",
+      "start_time": "2026-12-28T01:20Z"
+    },
+    "packers-at-bears-2026-reg-16": {
+      "date": "2026-12-25",
+      "game_url": "https://www.nfl.com/games/packers-at-bears-2026-reg-16",
+      "label": "Packers at Bears, Friday, December 25th, 1:00 PM, NETFLIX",
+      "scoreboard_id": "401873141",
+      "slug": "packers-at-bears-2026-reg-16",
+      "start_time": "2026-12-25T18:00Z"
+    },
+    "panthers-at-steelers-2026-reg-16": {
+      "date": "2026-12-27",
+      "game_url": "https://www.nfl.com/games/panthers-at-steelers-2026-reg-16",
+      "label": "Panthers at Steelers, Sunday, December 27th, 1:00 PM, FOX",
+      "scoreboard_id": "401873144",
+      "slug": "panthers-at-steelers-2026-reg-16",
+      "start_time": "2026-12-27T18:00Z"
+    },
+    "patriots-at-jets-2026-reg-16": {
+      "date": "2026-12-27",
+      "game_url": "https://www.nfl.com/games/patriots-at-jets-2026-reg-16",
+      "label": "Patriots at Jets, Sunday, December 27th, 1:00 PM, CBS",
+      "scoreboard_id": "401873151",
+      "slug": "patriots-at-jets-2026-reg-16",
+      "start_time": "2026-12-27T18:00Z"
+    },
+    "rams-at-seahawks-2026-reg-16": {
+      "date": "2026-12-25",
+      "game_url": "https://www.nfl.com/games/rams-at-seahawks-2026-reg-16",
+      "label": "Rams at Seahawks, Friday, December 25th, 8:15 PM, FOX",
+      "scoreboard_id": "401873143",
+      "slug": "rams-at-seahawks-2026-reg-16",
+      "start_time": "2026-12-26T01:15Z"
+    },
+    "texans-at-eagles-2026-reg-16": {
+      "date": "2026-12-24",
+      "game_url": "https://www.nfl.com/games/texans-at-eagles-2026-reg-16",
+      "label": "Texans at Eagles, Thursday, December 24th, 8:15 PM, PRIME",
+      "scoreboard_id": "401873140",
+      "slug": "texans-at-eagles-2026-reg-16",
+      "start_time": "2026-12-25T01:15Z"
+    },
+    "titans-at-raiders-2026-reg-16": {
+      "date": "2026-12-27",
+      "game_url": "https://www.nfl.com/games/titans-at-raiders-2026-reg-16",
+      "label": "Titans at Raiders, Sunday, December 27th, 4:05 PM, FOX",
+      "scoreboard_id": "401873152",
+      "slug": "titans-at-raiders-2026-reg-16",
+      "start_time": "2026-12-27T21:05Z"
+    }
+  },
   "pending_overdue_pdf": false,
   "unresolved_final_games": []
 }
