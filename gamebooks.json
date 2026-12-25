@@ -32,7 +32,7 @@
     {
       "slug": "bills-at-broncos-2026-reg-16",
       "date": "2026-12-25",
-      "label": "Bills 0, Broncos 0, Q1, NETFLIX",
+      "label": "Bills 3, Broncos 3, Q1, NETFLIX",
       "game_url": "https://www.nfl.com/games/bills-at-broncos-2026-reg-16",
       "scoreboard_id": "401873142",
       "start_time": "2026-12-25T21:30Z"
@@ -170,5 +170,5 @@
       "start_time": "2026-12-29T01:15Z"
     }
   ],
-  "updated_at": "2026-12-25T21:44:55.421854+00:00"
+  "updated_at": "2026-12-25T22:05:38.649934+00:00"
 }
