@@ -1,5 +1,5 @@
 {
-  "last_checked_at": "2026-12-25T17:26:11.542067+00:00",
+  "last_checked_at": "2026-12-25T21:44:55.421543+00:00",
   "notified": {},
   "pending_games": {
     "49ers-at-chiefs-2026-reg-16": {
@@ -21,7 +21,7 @@
     "bills-at-broncos-2026-reg-16": {
       "date": "2026-12-25",
       "game_url": "https://www.nfl.com/games/bills-at-broncos-2026-reg-16",
-      "label": "Bills at Broncos, Friday, December 25th, 4:30 PM, NETFLIX",
+      "label": "Bills 0, Broncos 0, Q1, NETFLIX",
       "scoreboard_id": "401873142",
       "slug": "bills-at-broncos-2026-reg-16",
       "start_time": "2026-12-25T21:30Z"
@@ -81,14 +81,6 @@
       "scoreboard_id": "401873154",
       "slug": "jaguars-at-cowboys-2026-reg-16",
       "start_time": "2026-12-28T01:20Z"
-    },
-    "packers-at-bears-2026-reg-16": {
-      "date": "2026-12-25",
-      "game_url": "https://www.nfl.com/games/packers-at-bears-2026-reg-16",
-      "label": "Packers at Bears, Friday, December 25th, 1:00 PM, NETFLIX",
-      "scoreboard_id": "401873141",
-      "slug": "packers-at-bears-2026-reg-16",
-      "start_time": "2026-12-25T18:00Z"
     },
     "panthers-at-steelers-2026-reg-16": {
       "date": "2026-12-27",

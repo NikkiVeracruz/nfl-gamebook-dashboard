@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-25T17:26:05.136276+00:00",
+  "updated_at": "2026-12-25T21:44:55.485027+00:00",
   "games": [
+    {
+      "slug": "packers-at-bears-2026-reg-16",
+      "date": "2026-12-25",
+      "label": "Watch Replay, Packers 19, Bears 21, Friday, December 25",
+      "game_url": "https://www.nfl.com/games/packers-at-bears-2026-reg-16",
+      "scoreboard_id": "401873141",
+      "start_time": "2026-12-25T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          10,
+          0,
+          9
+        ],
+        "home": [
+          7,
+          0,
+          7,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 19,
+      "home_score": 21,
+      "away_name": "Green Bay Packers",
+      "home_name": "Chicago Bears",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798233432/gamecenter/ac7f71a4-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "texans-at-eagles-2026-reg-16",
       "date": "2026-12-24",
