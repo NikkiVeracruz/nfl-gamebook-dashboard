@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T22:05:33.513216+00:00",
+  "updated_at": "2026-12-26T02:17:55.964321+00:00",
   "games": [
     {
       "slug": "packers-at-bears-2026-reg-16",
@@ -28,6 +28,34 @@
       "away_name": "Green Bay Packers",
       "home_name": "Chicago Bears",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798233432/gamecenter/ac7f71a4-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "bills-at-broncos-2026-reg-16",
+      "date": "2026-12-25",
+      "label": "Watch Replay, Bills 24, Broncos 20, Friday, December 25",
+      "game_url": "https://www.nfl.com/games/bills-at-broncos-2026-reg-16",
+      "scoreboard_id": "401873142",
+      "start_time": "2026-12-25T21:30Z",
+      "period_scores": {
+        "away": [
+          3,
+          7,
+          0,
+          14
+        ],
+        "home": [
+          3,
+          3,
+          3,
+          11
+        ]
+      },
+      "status": "Final",
+      "away_score": 24,
+      "home_score": 20,
+      "away_name": "Buffalo Bills",
+      "home_name": "Denver Broncos",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798246518/gamecenter/ac7f74ca-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "texans-at-eagles-2026-reg-16",
