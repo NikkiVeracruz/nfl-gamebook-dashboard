@@ -1,5 +1,5 @@
 {
-  "last_checked_at": "2026-12-26T02:17:55.821559+00:00",
+  "last_checked_at": "2026-12-26T08:49:34.292971+00:00",
   "notified": {},
   "pending_games": {
     "49ers-at-chiefs-2026-reg-16": {
@@ -89,14 +89,6 @@
       "scoreboard_id": "401873151",
       "slug": "patriots-at-jets-2026-reg-16",
       "start_time": "2026-12-27T18:00Z"
-    },
-    "rams-at-seahawks-2026-reg-16": {
-      "date": "2026-12-25",
-      "game_url": "https://www.nfl.com/games/rams-at-seahawks-2026-reg-16",
-      "label": "Rams 7, Seahawks 3, Q2, FOX",
-      "scoreboard_id": "401873143",
-      "slug": "rams-at-seahawks-2026-reg-16",
-      "start_time": "2026-12-26T01:15Z"
     },
     "titans-at-raiders-2026-reg-16": {
       "date": "2026-12-27",

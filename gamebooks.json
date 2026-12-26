@@ -30,14 +30,6 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798172634/gamecenter/ac7f6e6e-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
-      "slug": "rams-at-seahawks-2026-reg-16",
-      "date": "2026-12-25",
-      "label": "Rams 7, Seahawks 3, Q2, FOX",
-      "game_url": "https://www.nfl.com/games/rams-at-seahawks-2026-reg-16",
-      "scoreboard_id": "401873143",
-      "start_time": "2026-12-26T01:15Z"
-    },
-    {
       "slug": "bills-at-broncos-2026-reg-16",
       "date": "2026-12-25",
       "label": "Watch Replay, Bills 24, Broncos 20, Friday, December 25",
@@ -92,6 +84,34 @@
       "away_name": "Green Bay Packers",
       "home_name": "Chicago Bears",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798233432/gamecenter/ac7f71a4-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "rams-at-seahawks-2026-reg-16",
+      "date": "2026-12-25",
+      "label": "Watch Replay, Rams 13, Seahawks 20, Friday, December 25",
+      "game_url": "https://www.nfl.com/games/rams-at-seahawks-2026-reg-16",
+      "scoreboard_id": "401873143",
+      "start_time": "2026-12-26T01:15Z",
+      "period_scores": {
+        "away": [
+          7,
+          3,
+          0,
+          3
+        ],
+        "home": [
+          3,
+          7,
+          0,
+          10
+        ]
+      },
+      "status": "Final",
+      "away_score": 13,
+      "home_score": 20,
+      "away_name": "Los Angeles Rams",
+      "home_name": "Seattle Seahawks",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798273524/gamecenter/ac7f77ed-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "bengals-at-colts-2026-reg-16",
@@ -190,5 +210,5 @@
       "start_time": "2026-12-29T01:15Z"
     }
   ],
-  "updated_at": "2026-12-26T02:17:55.821909+00:00"
+  "updated_at": "2026-12-26T08:49:34.293347+00:00"
 }
