@@ -1,7 +1,7 @@
 {
   "scope": "live implementation drift; no user decisions modified",
-  "checked_at": "2026-12-25T17:48:52.053631+00:00",
-  "status": "pass",
+  "checked_at": "2026-12-26T16:52:21.336198+00:00",
+  "status": "drift_or_inconclusive",
   "checks": [
     {
       "check": "Canonical user decisions",
@@ -20,23 +20,23 @@
     },
     {
       "check": "NFL forward-only archive, current feed and backup",
-      "status": "pass",
-      "detail": "75 complete retained games; live feed valid; backfill gated; backup present"
+      "status": "drift_or_inconclusive",
+      "detail": "nfl-gamebook-dashboard/forward_only.py: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached"
     },
     {
       "check": "NBA forward-only archive, current feed and backup",
       "status": "pass",
-      "detail": "212 complete retained games; live feed valid; backfill gated; backup present"
+      "detail": "217 complete retained games; live feed valid; backfill gated; backup present"
     },
     {
       "check": "WNBA forward-only archive, current feed and backup",
-      "status": "pass",
-      "detail": "0 complete retained games; live feed valid; backfill gated; backup present"
+      "status": "drift_or_inconclusive",
+      "detail": "nba-gamebook-dashboard/forward_only.py: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached"
     },
     {
       "check": "NHL forward-only archive, current feed and backup",
-      "status": "pass",
-      "detail": "228 complete retained games; live feed valid; backfill gated; backup present"
+      "status": "drift_or_inconclusive",
+      "detail": "nhl-gamebook-dashboard/archive.json: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached"
     },
     {
       "check": "MLB forward-only archive, current feed and backup",
@@ -50,15 +50,21 @@
     },
     {
       "check": "Approvals and auditing workflow modes",
-      "status": "pass",
-      "detail": "Historical restoration disabled, current-game completeness and document checks present"
+      "status": "drift_or_inconclusive",
+      "detail": "nfl-gamebook-dashboard/.github/workflows/restore-nfl-2026-season.yml: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached"
     },
     {
       "check": "Implementation evidence files still present",
-      "status": "pass",
-      "detail": "165 cited files checked"
+      "status": "drift_or_inconclusive",
+      "detail": "nfl-gamebook-dashboard/tests/test_build_team_logos.py: nfl-gamebook-dashboard/tests/test_build_team_logos.py: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached | ncaa-stats-link-dashboard/tests/test_hockey_site_links.py: ncaa-stats-link-dashboard/tests/test_hockey_site_links.py: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached | ncaa-stats-link-dashboard/reviewed_game_links.json: ncaa-stats-link-dashboard/reviewed_game_links.json: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached | nba-gamebook-dashboard/monitor.py: nba-gamebook-dashboard/monitor.py: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached | ncaa-stats-link-dashboard/tests/test_university_expansion.py: ncaa-stats-link-dashboard/tests/test_university_expansion.py: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached | ncaa-stats-link-dashboard/tests/espn_links_site_test.js: ncaa-stats-link-dashboard/tests/espn_links_site_test.js: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached | mlb-gamebook-dashboard/adaptive_monitor.py: mlb-gamebook-dashboard/adaptive_monitor.py: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached | ncaa-stats-link-dashboard/.github/workflows/ncaa-tracker.yml: ncaa-stats-link-dashboard/.github/workflows/ncaa-tracker.yml: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached"
     }
   ],
-  "failure_count": 0,
-  "failures": []
+  "failure_count": 5,
+  "failures": [
+    "NFL forward-only archive, current feed and backup: nfl-gamebook-dashboard/forward_only.py: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached",
+    "WNBA forward-only archive, current feed and backup: nba-gamebook-dashboard/forward_only.py: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached",
+    "NHL forward-only archive, current feed and backup: nhl-gamebook-dashboard/archive.json: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached",
+    "Approvals and auditing workflow modes: nfl-gamebook-dashboard/.github/workflows/restore-nfl-2026-season.yml: source inaccessible or malformed: HTTP Error 503: Backend.max_conn reached",
+    "23 cited implementation files unavailable"
+  ]
 }
