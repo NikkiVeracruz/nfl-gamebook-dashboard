@@ -180,7 +180,7 @@
     {
       "slug": "browns-at-ravens-2026-reg-16",
       "date": "2026-12-27",
-      "label": "Browns 20, Ravens 20, Q4, CBS",
+      "label": "Browns 20, Ravens 20, OT, CBS",
       "game_url": "https://www.nfl.com/games/browns-at-ravens-2026-reg-16",
       "scoreboard_id": "401873149",
       "start_time": "2026-12-27T18:00Z"
@@ -194,17 +194,9 @@
       "start_time": "2026-12-28T01:20Z"
     },
     {
-      "slug": "panthers-at-steelers-2026-reg-16",
-      "date": "2026-12-27",
-      "label": "Panthers 16, Steelers 6, Q4, FOX",
-      "game_url": "https://www.nfl.com/games/panthers-at-steelers-2026-reg-16",
-      "scoreboard_id": "401873144",
-      "start_time": "2026-12-27T18:00Z"
-    },
-    {
       "slug": "titans-at-raiders-2026-reg-16",
       "date": "2026-12-27",
-      "label": "Titans at Raiders, Sunday, December 27th, 4:05 PM, FOX",
+      "label": "Titans 0, Raiders 0, Q1, FOX",
       "game_url": "https://www.nfl.com/games/titans-at-raiders-2026-reg-16",
       "scoreboard_id": "401873152",
       "start_time": "2026-12-27T21:05Z"
@@ -234,7 +226,8 @@
       "away_score": 26,
       "home_score": 9,
       "away_name": "Tampa Bay Buccaneers",
-      "home_name": "Atlanta Falcons"
+      "home_name": "Atlanta Falcons",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798405991/gamecenter/ac7f7b15-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "cardinals-at-saints-2026-reg-16",
@@ -291,6 +284,33 @@
       "home_name": "Miami Dolphins"
     },
     {
+      "slug": "panthers-at-steelers-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Panthers 16, Steelers 6, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/panthers-at-steelers-2026-reg-16",
+      "scoreboard_id": "401873144",
+      "start_time": "2026-12-27T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          7,
+          3,
+          6
+        ],
+        "home": [
+          0,
+          0,
+          0,
+          6
+        ]
+      },
+      "status": "Final",
+      "away_score": 16,
+      "home_score": 6,
+      "away_name": "Carolina Panthers",
+      "home_name": "Pittsburgh Steelers"
+    },
+    {
       "slug": "patriots-at-jets-2026-reg-16",
       "date": "2026-12-27",
       "label": "Watch Replay, Patriots 0, Jets 34, Sunday, December 27",
@@ -327,5 +347,5 @@
       "start_time": "2026-12-29T01:15Z"
     }
   ],
-  "updated_at": "2026-12-27T21:09:51.944712+00:00"
+  "updated_at": "2026-12-27T21:17:38.883006+00:00"
 }

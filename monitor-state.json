@@ -13,37 +13,10 @@
     "browns-at-ravens-2026-reg-16": {
       "date": "2026-12-27",
       "game_url": "https://www.nfl.com/games/browns-at-ravens-2026-reg-16",
-      "label": "Browns 20, Ravens 20, Q4, CBS",
+      "label": "Browns 20, Ravens 20, OT, CBS",
       "scoreboard_id": "401873149",
       "slug": "browns-at-ravens-2026-reg-16",
       "start_time": "2026-12-27T18:00Z"
-    },
-    "buccaneers-at-falcons-2026-reg-16": {
-      "away_name": "Tampa Bay Buccaneers",
-      "away_score": 26,
-      "date": "2026-12-27",
-      "game_url": "https://www.nfl.com/games/buccaneers-at-falcons-2026-reg-16",
-      "home_name": "Atlanta Falcons",
-      "home_score": 9,
-      "label": "Watch Replay, Buccaneers 26, Falcons 9, Sunday, December 27",
-      "period_scores": {
-        "away": [
-          7,
-          13,
-          3,
-          3
-        ],
-        "home": [
-          3,
-          3,
-          3,
-          0
-        ]
-      },
-      "scoreboard_id": "401873146",
-      "slug": "buccaneers-at-falcons-2026-reg-16",
-      "start_time": "2026-12-27T18:00Z",
-      "status": "Final"
     },
     "cardinals-at-saints-2026-reg-16": {
       "away_name": "Arizona Cardinals",
@@ -116,17 +89,36 @@
       "start_time": "2026-12-28T01:20Z"
     },
     "panthers-at-steelers-2026-reg-16": {
+      "away_name": "Carolina Panthers",
+      "away_score": 16,
       "date": "2026-12-27",
       "game_url": "https://www.nfl.com/games/panthers-at-steelers-2026-reg-16",
-      "label": "Panthers 16, Steelers 6, Q4, FOX",
+      "home_name": "Pittsburgh Steelers",
+      "home_score": 6,
+      "label": "Watch Replay, Panthers 16, Steelers 6, Sunday, December 27",
+      "period_scores": {
+        "away": [
+          0,
+          7,
+          3,
+          6
+        ],
+        "home": [
+          0,
+          0,
+          0,
+          6
+        ]
+      },
       "scoreboard_id": "401873144",
       "slug": "panthers-at-steelers-2026-reg-16",
-      "start_time": "2026-12-27T18:00Z"
+      "start_time": "2026-12-27T18:00Z",
+      "status": "Final"
     },
     "titans-at-raiders-2026-reg-16": {
       "date": "2026-12-27",
       "game_url": "https://www.nfl.com/games/titans-at-raiders-2026-reg-16",
-      "label": "Titans at Raiders, Sunday, December 27th, 4:05 PM, FOX",
+      "label": "Titans 0, Raiders 0, Q1, FOX",
       "scoreboard_id": "401873152",
       "slug": "titans-at-raiders-2026-reg-16",
       "start_time": "2026-12-27T21:05Z"
@@ -134,8 +126,8 @@
   },
   "pending_overdue_pdf": true,
   "unresolved_final_games": [
-    "buccaneers-at-falcons-2026-reg-16",
     "cardinals-at-saints-2026-reg-16",
-    "chargers-at-dolphins-2026-reg-16"
+    "chargers-at-dolphins-2026-reg-16",
+    "panthers-at-steelers-2026-reg-16"
   ]
 }

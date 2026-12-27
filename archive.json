@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T21:09:52.029275+00:00",
+  "updated_at": "2026-12-27T21:17:38.996523+00:00",
   "games": [
     {
       "slug": "patriots-at-jets-2026-reg-16",
@@ -28,6 +28,34 @@
       "away_name": "New England Patriots",
       "home_name": "New York Jets",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798405451/gamecenter/ac9e4134-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "buccaneers-at-falcons-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Buccaneers 26, Falcons 9, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/buccaneers-at-falcons-2026-reg-16",
+      "scoreboard_id": "401873146",
+      "start_time": "2026-12-27T18:00Z",
+      "period_scores": {
+        "away": [
+          7,
+          13,
+          3,
+          3
+        ],
+        "home": [
+          3,
+          3,
+          3,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 26,
+      "home_score": 9,
+      "away_name": "Tampa Bay Buccaneers",
+      "home_name": "Atlanta Falcons",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798405991/gamecenter/ac7f7b15-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "commanders-at-vikings-2026-reg-16",
