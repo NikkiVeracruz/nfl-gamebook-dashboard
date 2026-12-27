@@ -114,14 +114,6 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798273524/gamecenter/ac7f77ed-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
-      "slug": "commanders-at-vikings-2026-reg-16",
-      "date": "2026-12-26",
-      "label": "Commanders 3, Vikings 10, Q2, NFLN",
-      "game_url": "https://www.nfl.com/games/commanders-at-vikings-2026-reg-16",
-      "scoreboard_id": "401873147",
-      "start_time": "2026-12-27T01:00Z"
-    },
-    {
       "slug": "bengals-at-colts-2026-reg-16",
       "date": "2026-12-26",
       "label": "Watch Replay, Bengals 41, Colts 23, Saturday, December 26",
@@ -148,6 +140,34 @@
       "away_name": "Cincinnati Bengals",
       "home_name": "Indianapolis Colts",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798332166/gamecenter/ac7f7ddf-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "commanders-at-vikings-2026-reg-16",
+      "date": "2026-12-26",
+      "label": "Watch Replay, Commanders 17, Vikings 10, Saturday, December 26",
+      "game_url": "https://www.nfl.com/games/commanders-at-vikings-2026-reg-16",
+      "scoreboard_id": "401873147",
+      "start_time": "2026-12-27T01:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          3,
+          7,
+          7
+        ],
+        "home": [
+          7,
+          3,
+          0,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 17,
+      "home_score": 10,
+      "away_name": "Washington Commanders",
+      "home_name": "Minnesota Vikings",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798359923/gamecenter/ac9e2a00-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "49ers-at-chiefs-2026-reg-16",
@@ -230,5 +250,5 @@
       "start_time": "2026-12-29T01:15Z"
     }
   ],
-  "updated_at": "2026-12-27T02:27:27.531816+00:00"
+  "updated_at": "2026-12-27T09:19:13.873809+00:00"
 }

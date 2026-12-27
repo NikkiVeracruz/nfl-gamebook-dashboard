@@ -1,5 +1,5 @@
 {
-  "last_checked_at": "2026-12-27T02:27:27.531448+00:00",
+  "last_checked_at": "2026-12-27T09:19:13.873364+00:00",
   "notified": {},
   "pending_games": {
     "49ers-at-chiefs-2026-reg-16": {
@@ -41,14 +41,6 @@
       "scoreboard_id": "401873150",
       "slug": "chargers-at-dolphins-2026-reg-16",
       "start_time": "2026-12-27T18:00Z"
-    },
-    "commanders-at-vikings-2026-reg-16": {
-      "date": "2026-12-26",
-      "game_url": "https://www.nfl.com/games/commanders-at-vikings-2026-reg-16",
-      "label": "Commanders 3, Vikings 10, Q2, NFLN",
-      "scoreboard_id": "401873147",
-      "slug": "commanders-at-vikings-2026-reg-16",
-      "start_time": "2026-12-27T01:00Z"
     },
     "giants-at-lions-2026-reg-16": {
       "date": "2026-12-28",
