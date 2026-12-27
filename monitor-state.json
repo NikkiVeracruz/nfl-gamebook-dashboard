@@ -1,5 +1,5 @@
 {
-  "last_checked_at": "2026-12-26T23:00:38.010017+00:00",
+  "last_checked_at": "2026-12-27T02:27:27.531448+00:00",
   "notified": {},
   "pending_games": {
     "49ers-at-chiefs-2026-reg-16": {
@@ -9,14 +9,6 @@
       "scoreboard_id": "401873153",
       "slug": "49ers-at-chiefs-2026-reg-16",
       "start_time": "2026-12-27T21:25Z"
-    },
-    "bengals-at-colts-2026-reg-16": {
-      "date": "2026-12-26",
-      "game_url": "https://www.nfl.com/games/bengals-at-colts-2026-reg-16",
-      "label": "Bengals 20, Colts 16, HALFTIME, NFLN",
-      "scoreboard_id": "401873145",
-      "slug": "bengals-at-colts-2026-reg-16",
-      "start_time": "2026-12-26T21:30Z"
     },
     "browns-at-ravens-2026-reg-16": {
       "date": "2026-12-27",
@@ -53,7 +45,7 @@
     "commanders-at-vikings-2026-reg-16": {
       "date": "2026-12-26",
       "game_url": "https://www.nfl.com/games/commanders-at-vikings-2026-reg-16",
-      "label": "Commanders at Vikings, Saturday, December 26th, 8:00 PM, NFLN",
+      "label": "Commanders 3, Vikings 10, Q2, NFLN",
       "scoreboard_id": "401873147",
       "slug": "commanders-at-vikings-2026-reg-16",
       "start_time": "2026-12-27T01:00Z"

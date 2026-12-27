@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-26T23:00:31.757457+00:00",
+  "updated_at": "2026-12-27T02:27:27.632313+00:00",
   "games": [
+    {
+      "slug": "bengals-at-colts-2026-reg-16",
+      "date": "2026-12-26",
+      "label": "Watch Replay, Bengals 41, Colts 23, Saturday, December 26",
+      "game_url": "https://www.nfl.com/games/bengals-at-colts-2026-reg-16",
+      "scoreboard_id": "401873145",
+      "start_time": "2026-12-26T21:30Z",
+      "period_scores": {
+        "away": [
+          7,
+          13,
+          14,
+          7
+        ],
+        "home": [
+          6,
+          10,
+          0,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 41,
+      "home_score": 23,
+      "away_name": "Cincinnati Bengals",
+      "home_name": "Indianapolis Colts",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798332166/gamecenter/ac7f7ddf-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "rams-at-seahawks-2026-reg-16",
       "date": "2026-12-25",
