@@ -1,7 +1,7 @@
 {
   "score_verification": {
     "NFL": {
-      "matched": 74
+      "matched": 75
     },
     "NBA": {
       "matched": 212
@@ -16,27 +16,27 @@
       "NHL": "2026-11-22",
       "MLB": "2026-11-22"
     },
-    "game_dates_through": "2026-12-23"
+    "game_dates_through": "2026-12-24"
   },
-  "updated_at": "2026-12-26T16:33:59.608596+00:00",
+  "updated_at": "2026-12-27T17:03:04.781415+00:00",
   "meaning": "A successful workflow does not mean every document has passed.",
   "summary": {
-    "linked": 742,
-    "inspected": 742,
+    "linked": 743,
+    "inspected": 743,
     "no_link": 0,
     "statuses": {
-      "verified_match": 286,
+      "verified_match": 287,
       "verified_report": 456
     }
   },
   "leagues": {
     "NFL": {
-      "linked": 74,
-      "inspected": 74,
+      "linked": 75,
+      "inspected": 75,
       "uninspected": 0,
       "no_link": 0,
       "statuses": {
-        "verified_match": 74
+        "verified_match": 75
       }
     },
     "NBA": {
@@ -6142,6 +6142,27 @@
       "status": "verified_match",
       "detail": "21 pages; team names and date matched text",
       "checked_at": "2026-12-16T11:16:54.341888+00:00"
+    },
+    "NFL:texans-at-eagles-2026-reg-16:PDF": {
+      "score_status": "matched",
+      "scoreboard_scores": [
+        17,
+        13
+      ],
+      "official_scores": [
+        17,
+        13
+      ],
+      "scoreboard_source": "retained_feed",
+      "content_sha256": "1454b4ecc12889513655bf78c6c380077697928cdf9c7f5029792e077ba1581f",
+      "url": "https://static.www.nfl.com/image/upload/v1798172634/gamecenter/ac7f6e6e-4feb-11f1-abca-2c54536568a9.pdf",
+      "league": "NFL",
+      "id": "texans-at-eagles-2026-reg-16",
+      "kind": "PDF",
+      "date": "2026-12-24",
+      "status": "verified_match",
+      "detail": "16 pages; team names and date matched text",
+      "checked_at": "2026-12-27T17:03:06.110459+00:00"
     },
     "NFL:texans-at-steelers-2026-reg-13:PDF": {
       "score_status": "matched",
