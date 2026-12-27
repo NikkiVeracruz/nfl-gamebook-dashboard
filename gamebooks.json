@@ -180,33 +180,9 @@
     {
       "slug": "browns-at-ravens-2026-reg-16",
       "date": "2026-12-27",
-      "label": "Browns at Ravens, Sunday, December 27th, 1:00 PM, CBS",
+      "label": "Browns 20, Ravens 20, Q4, CBS",
       "game_url": "https://www.nfl.com/games/browns-at-ravens-2026-reg-16",
       "scoreboard_id": "401873149",
-      "start_time": "2026-12-27T18:00Z"
-    },
-    {
-      "slug": "buccaneers-at-falcons-2026-reg-16",
-      "date": "2026-12-27",
-      "label": "Buccaneers at Falcons, Sunday, December 27th, 1:00 PM, CBS",
-      "game_url": "https://www.nfl.com/games/buccaneers-at-falcons-2026-reg-16",
-      "scoreboard_id": "401873146",
-      "start_time": "2026-12-27T18:00Z"
-    },
-    {
-      "slug": "cardinals-at-saints-2026-reg-16",
-      "date": "2026-12-27",
-      "label": "Cardinals at Saints, Sunday, December 27th, 1:00 PM, FOX",
-      "game_url": "https://www.nfl.com/games/cardinals-at-saints-2026-reg-16",
-      "scoreboard_id": "401873148",
-      "start_time": "2026-12-27T18:00Z"
-    },
-    {
-      "slug": "chargers-at-dolphins-2026-reg-16",
-      "date": "2026-12-27",
-      "label": "Chargers at Dolphins, Sunday, December 27th, 1:00 PM, FOX",
-      "game_url": "https://www.nfl.com/games/chargers-at-dolphins-2026-reg-16",
-      "scoreboard_id": "401873150",
       "start_time": "2026-12-27T18:00Z"
     },
     {
@@ -220,17 +196,9 @@
     {
       "slug": "panthers-at-steelers-2026-reg-16",
       "date": "2026-12-27",
-      "label": "Panthers at Steelers, Sunday, December 27th, 1:00 PM, FOX",
+      "label": "Panthers 16, Steelers 6, Q4, FOX",
       "game_url": "https://www.nfl.com/games/panthers-at-steelers-2026-reg-16",
       "scoreboard_id": "401873144",
-      "start_time": "2026-12-27T18:00Z"
-    },
-    {
-      "slug": "patriots-at-jets-2026-reg-16",
-      "date": "2026-12-27",
-      "label": "Patriots at Jets, Sunday, December 27th, 1:00 PM, CBS",
-      "game_url": "https://www.nfl.com/games/patriots-at-jets-2026-reg-16",
-      "scoreboard_id": "401873151",
       "start_time": "2026-12-27T18:00Z"
     },
     {
@@ -242,6 +210,115 @@
       "start_time": "2026-12-27T21:05Z"
     },
     {
+      "slug": "buccaneers-at-falcons-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Buccaneers 26, Falcons 9, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/buccaneers-at-falcons-2026-reg-16",
+      "scoreboard_id": "401873146",
+      "start_time": "2026-12-27T18:00Z",
+      "period_scores": {
+        "away": [
+          7,
+          13,
+          3,
+          3
+        ],
+        "home": [
+          3,
+          3,
+          3,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 26,
+      "home_score": 9,
+      "away_name": "Tampa Bay Buccaneers",
+      "home_name": "Atlanta Falcons"
+    },
+    {
+      "slug": "cardinals-at-saints-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Cardinals 16, Saints 41, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/cardinals-at-saints-2026-reg-16",
+      "scoreboard_id": "401873148",
+      "start_time": "2026-12-27T18:00Z",
+      "period_scores": {
+        "away": [
+          3,
+          13,
+          0,
+          0
+        ],
+        "home": [
+          7,
+          14,
+          10,
+          10
+        ]
+      },
+      "status": "Final",
+      "away_score": 16,
+      "home_score": 41,
+      "away_name": "Arizona Cardinals",
+      "home_name": "New Orleans Saints"
+    },
+    {
+      "slug": "chargers-at-dolphins-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Chargers 22, Dolphins 20, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/chargers-at-dolphins-2026-reg-16",
+      "scoreboard_id": "401873150",
+      "start_time": "2026-12-27T18:00Z",
+      "period_scores": {
+        "away": [
+          3,
+          9,
+          7,
+          3
+        ],
+        "home": [
+          0,
+          7,
+          3,
+          10
+        ]
+      },
+      "status": "Final",
+      "away_score": 22,
+      "home_score": 20,
+      "away_name": "Los Angeles Chargers",
+      "home_name": "Miami Dolphins"
+    },
+    {
+      "slug": "patriots-at-jets-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Patriots 0, Jets 34, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/patriots-at-jets-2026-reg-16",
+      "scoreboard_id": "401873151",
+      "start_time": "2026-12-27T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "home": [
+          7,
+          10,
+          14,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 0,
+      "home_score": 34,
+      "away_name": "New England Patriots",
+      "home_name": "New York Jets",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798405451/gamecenter/ac9e4134-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
       "slug": "giants-at-lions-2026-reg-16",
       "date": "2026-12-28",
       "label": "Giants at Lions, Monday, December 28th, 8:15 PM, ESPN",
@@ -250,5 +327,5 @@
       "start_time": "2026-12-29T01:15Z"
     }
   ],
-  "updated_at": "2026-12-27T09:19:13.873809+00:00"
+  "updated_at": "2026-12-27T21:09:51.944712+00:00"
 }
