@@ -45,33 +45,6 @@
       "start_time": "2026-12-27T18:00Z",
       "status": "Final"
     },
-    "chargers-at-dolphins-2026-reg-16": {
-      "away_name": "Los Angeles Chargers",
-      "away_score": 22,
-      "date": "2026-12-27",
-      "game_url": "https://www.nfl.com/games/chargers-at-dolphins-2026-reg-16",
-      "home_name": "Miami Dolphins",
-      "home_score": 20,
-      "label": "Watch Replay, Chargers 22, Dolphins 20, Sunday, December 27",
-      "period_scores": {
-        "away": [
-          3,
-          9,
-          7,
-          3
-        ],
-        "home": [
-          0,
-          7,
-          3,
-          10
-        ]
-      },
-      "scoreboard_id": "401873150",
-      "slug": "chargers-at-dolphins-2026-reg-16",
-      "start_time": "2026-12-27T18:00Z",
-      "status": "Final"
-    },
     "giants-at-lions-2026-reg-16": {
       "date": "2026-12-28",
       "game_url": "https://www.nfl.com/games/giants-at-lions-2026-reg-16",
@@ -88,33 +61,6 @@
       "slug": "jaguars-at-cowboys-2026-reg-16",
       "start_time": "2026-12-28T01:20Z"
     },
-    "panthers-at-steelers-2026-reg-16": {
-      "away_name": "Carolina Panthers",
-      "away_score": 16,
-      "date": "2026-12-27",
-      "game_url": "https://www.nfl.com/games/panthers-at-steelers-2026-reg-16",
-      "home_name": "Pittsburgh Steelers",
-      "home_score": 6,
-      "label": "Watch Replay, Panthers 16, Steelers 6, Sunday, December 27",
-      "period_scores": {
-        "away": [
-          0,
-          7,
-          3,
-          6
-        ],
-        "home": [
-          0,
-          0,
-          0,
-          6
-        ]
-      },
-      "scoreboard_id": "401873144",
-      "slug": "panthers-at-steelers-2026-reg-16",
-      "start_time": "2026-12-27T18:00Z",
-      "status": "Final"
-    },
     "titans-at-raiders-2026-reg-16": {
       "date": "2026-12-27",
       "game_url": "https://www.nfl.com/games/titans-at-raiders-2026-reg-16",
@@ -126,8 +72,6 @@
   },
   "pending_overdue_pdf": true,
   "unresolved_final_games": [
-    "cardinals-at-saints-2026-reg-16",
-    "chargers-at-dolphins-2026-reg-16",
-    "panthers-at-steelers-2026-reg-16"
+    "cardinals-at-saints-2026-reg-16"
   ]
 }

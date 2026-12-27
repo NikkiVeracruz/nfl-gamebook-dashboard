@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T21:17:38.996523+00:00",
+  "updated_at": "2026-12-27T21:21:03.298045+00:00",
   "games": [
     {
       "slug": "patriots-at-jets-2026-reg-16",
@@ -28,6 +28,62 @@
       "away_name": "New England Patriots",
       "home_name": "New York Jets",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798405451/gamecenter/ac9e4134-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "panthers-at-steelers-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Panthers 16, Steelers 6, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/panthers-at-steelers-2026-reg-16",
+      "scoreboard_id": "401873144",
+      "start_time": "2026-12-27T18:00Z",
+      "period_scores": {
+        "away": [
+          0,
+          7,
+          3,
+          6
+        ],
+        "home": [
+          0,
+          0,
+          0,
+          6
+        ]
+      },
+      "status": "Final",
+      "away_score": 16,
+      "home_score": 6,
+      "away_name": "Carolina Panthers",
+      "home_name": "Pittsburgh Steelers",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798406351/gamecenter/ac9e330f-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "chargers-at-dolphins-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Chargers 22, Dolphins 20, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/chargers-at-dolphins-2026-reg-16",
+      "scoreboard_id": "401873150",
+      "start_time": "2026-12-27T18:00Z",
+      "period_scores": {
+        "away": [
+          3,
+          9,
+          7,
+          3
+        ],
+        "home": [
+          0,
+          7,
+          3,
+          10
+        ]
+      },
+      "status": "Final",
+      "away_score": 22,
+      "home_score": 20,
+      "away_name": "Los Angeles Chargers",
+      "home_name": "Miami Dolphins",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798406231/gamecenter/ac9e3acb-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "buccaneers-at-falcons-2026-reg-16",
