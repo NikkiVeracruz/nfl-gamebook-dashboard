@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T21:21:03.298045+00:00",
+  "updated_at": "2026-12-27T21:22:28.221192+00:00",
   "games": [
     {
       "slug": "patriots-at-jets-2026-reg-16",
@@ -84,6 +84,34 @@
       "away_name": "Los Angeles Chargers",
       "home_name": "Miami Dolphins",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798406231/gamecenter/ac9e3acb-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "cardinals-at-saints-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Cardinals 16, Saints 41, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/cardinals-at-saints-2026-reg-16",
+      "scoreboard_id": "401873148",
+      "start_time": "2026-12-27T18:00Z",
+      "period_scores": {
+        "away": [
+          3,
+          13,
+          0,
+          0
+        ],
+        "home": [
+          7,
+          14,
+          10,
+          10
+        ]
+      },
+      "status": "Final",
+      "away_score": 16,
+      "home_score": 41,
+      "away_name": "Arizona Cardinals",
+      "home_name": "New Orleans Saints",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798406351/gamecenter/ac9e3e14-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "buccaneers-at-falcons-2026-reg-16",
