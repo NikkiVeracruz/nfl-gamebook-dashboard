@@ -178,14 +178,6 @@
       "start_time": "2026-12-27T21:25Z"
     },
     {
-      "slug": "browns-at-ravens-2026-reg-16",
-      "date": "2026-12-27",
-      "label": "Browns 20, Ravens 20, OT, CBS",
-      "game_url": "https://www.nfl.com/games/browns-at-ravens-2026-reg-16",
-      "scoreboard_id": "401873149",
-      "start_time": "2026-12-27T18:00Z"
-    },
-    {
       "slug": "jaguars-at-cowboys-2026-reg-16",
       "date": "2026-12-27",
       "label": "Jaguars at Cowboys, Sunday, December 27th, 8:20 PM, NBC",
@@ -200,6 +192,37 @@
       "game_url": "https://www.nfl.com/games/titans-at-raiders-2026-reg-16",
       "scoreboard_id": "401873152",
       "start_time": "2026-12-27T21:05Z"
+    },
+    {
+      "slug": "browns-at-ravens-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Browns 20, Ravens 23, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/browns-at-ravens-2026-reg-16",
+      "scoreboard_id": "401873149",
+      "start_time": "2026-12-27T18:00Z",
+      "final_period": 5,
+      "period_scores": {
+        "away": [
+          3,
+          3,
+          0,
+          14,
+          0
+        ],
+        "home": [
+          7,
+          6,
+          7,
+          0,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 20,
+      "home_score": 23,
+      "away_name": "Cleveland Browns",
+      "home_name": "Baltimore Ravens",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798407552/gamecenter/ac9e36ff-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "buccaneers-at-falcons-2026-reg-16",
@@ -350,5 +373,5 @@
       "start_time": "2026-12-29T01:15Z"
     }
   ],
-  "updated_at": "2026-12-27T21:22:28.143954+00:00"
+  "updated_at": "2026-12-27T21:43:07.417338+00:00"
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T21:22:28.221192+00:00",
+  "updated_at": "2026-12-27T21:43:07.479525+00:00",
   "games": [
     {
       "slug": "patriots-at-jets-2026-reg-16",
@@ -140,6 +140,37 @@
       "away_name": "Tampa Bay Buccaneers",
       "home_name": "Atlanta Falcons",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798405991/gamecenter/ac7f7b15-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "browns-at-ravens-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Browns 20, Ravens 23, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/browns-at-ravens-2026-reg-16",
+      "scoreboard_id": "401873149",
+      "start_time": "2026-12-27T18:00Z",
+      "final_period": 5,
+      "period_scores": {
+        "away": [
+          3,
+          3,
+          0,
+          14,
+          0
+        ],
+        "home": [
+          7,
+          6,
+          7,
+          0,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 20,
+      "home_score": 23,
+      "away_name": "Cleveland Browns",
+      "home_name": "Baltimore Ravens",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798407552/gamecenter/ac9e36ff-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "commanders-at-vikings-2026-reg-16",
