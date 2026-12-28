@@ -170,14 +170,6 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798359923/gamecenter/ac9e2a00-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
-      "slug": "49ers-at-chiefs-2026-reg-16",
-      "date": "2026-12-27",
-      "label": "49ers at Chiefs, Sunday, December 27th, 4:25 PM, CBS",
-      "game_url": "https://www.nfl.com/games/49ers-at-chiefs-2026-reg-16",
-      "scoreboard_id": "401873153",
-      "start_time": "2026-12-27T21:25Z"
-    },
-    {
       "slug": "jaguars-at-cowboys-2026-reg-16",
       "date": "2026-12-27",
       "label": "Jaguars at Cowboys, Sunday, December 27th, 8:20 PM, NBC",
@@ -186,12 +178,32 @@
       "start_time": "2026-12-28T01:20Z"
     },
     {
-      "slug": "titans-at-raiders-2026-reg-16",
+      "slug": "49ers-at-chiefs-2026-reg-16",
       "date": "2026-12-27",
-      "label": "Titans 0, Raiders 0, Q1, FOX",
-      "game_url": "https://www.nfl.com/games/titans-at-raiders-2026-reg-16",
-      "scoreboard_id": "401873152",
-      "start_time": "2026-12-27T21:05Z"
+      "label": "Watch Replay, 49ers 9, Chiefs 20, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/49ers-at-chiefs-2026-reg-16",
+      "scoreboard_id": "401873153",
+      "start_time": "2026-12-27T21:25Z",
+      "period_scores": {
+        "away": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "home": [
+          0,
+          6,
+          7,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 9,
+      "home_score": 20,
+      "away_name": "San Francisco 49ers",
+      "home_name": "Kansas City Chiefs",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798417454/gamecenter/ac9e473f-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "browns-at-ravens-2026-reg-16",
@@ -365,6 +377,34 @@
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798405451/gamecenter/ac9e4134-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
+      "slug": "titans-at-raiders-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Titans 10, Raiders 16, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/titans-at-raiders-2026-reg-16",
+      "scoreboard_id": "401873152",
+      "start_time": "2026-12-27T21:05Z",
+      "period_scores": {
+        "away": [
+          0,
+          0,
+          3,
+          7
+        ],
+        "home": [
+          3,
+          10,
+          3,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 10,
+      "home_score": 16,
+      "away_name": "Tennessee Titans",
+      "home_name": "Las Vegas Raiders",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798416435/gamecenter/ac9e442c-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
       "slug": "giants-at-lions-2026-reg-16",
       "date": "2026-12-28",
       "label": "Giants at Lions, Monday, December 28th, 8:15 PM, ESPN",
@@ -373,5 +413,5 @@
       "start_time": "2026-12-29T01:15Z"
     }
   ],
-  "updated_at": "2026-12-27T21:43:07.417338+00:00"
+  "updated_at": "2026-12-28T00:30:49.398160+00:00"
 }

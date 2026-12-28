@@ -1,15 +1,7 @@
 {
-  "last_checked_at": "2026-12-27T21:09:51.944118+00:00",
+  "last_checked_at": "2026-12-28T00:30:49.397765+00:00",
   "notified": {},
   "pending_games": {
-    "49ers-at-chiefs-2026-reg-16": {
-      "date": "2026-12-27",
-      "game_url": "https://www.nfl.com/games/49ers-at-chiefs-2026-reg-16",
-      "label": "49ers at Chiefs, Sunday, December 27th, 4:25 PM, CBS",
-      "scoreboard_id": "401873153",
-      "slug": "49ers-at-chiefs-2026-reg-16",
-      "start_time": "2026-12-27T21:25Z"
-    },
     "giants-at-lions-2026-reg-16": {
       "date": "2026-12-28",
       "game_url": "https://www.nfl.com/games/giants-at-lions-2026-reg-16",
@@ -25,14 +17,6 @@
       "scoreboard_id": "401873154",
       "slug": "jaguars-at-cowboys-2026-reg-16",
       "start_time": "2026-12-28T01:20Z"
-    },
-    "titans-at-raiders-2026-reg-16": {
-      "date": "2026-12-27",
-      "game_url": "https://www.nfl.com/games/titans-at-raiders-2026-reg-16",
-      "label": "Titans 0, Raiders 0, Q1, FOX",
-      "scoreboard_id": "401873152",
-      "slug": "titans-at-raiders-2026-reg-16",
-      "start_time": "2026-12-27T21:05Z"
     }
   },
   "pending_overdue_pdf": false,

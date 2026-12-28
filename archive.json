@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-27T21:43:07.479525+00:00",
+  "updated_at": "2026-12-28T00:30:49.474014+00:00",
   "games": [
+    {
+      "slug": "titans-at-raiders-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, Titans 10, Raiders 16, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/titans-at-raiders-2026-reg-16",
+      "scoreboard_id": "401873152",
+      "start_time": "2026-12-27T21:05Z",
+      "period_scores": {
+        "away": [
+          0,
+          0,
+          3,
+          7
+        ],
+        "home": [
+          3,
+          10,
+          3,
+          0
+        ]
+      },
+      "status": "Final",
+      "away_score": 10,
+      "home_score": 16,
+      "away_name": "Tennessee Titans",
+      "home_name": "Las Vegas Raiders",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798416435/gamecenter/ac9e442c-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "patriots-at-jets-2026-reg-16",
       "date": "2026-12-27",
@@ -171,6 +199,34 @@
       "away_name": "Cleveland Browns",
       "home_name": "Baltimore Ravens",
       "pdf_url": "https://static.www.nfl.com/image/upload/v1798407552/gamecenter/ac9e36ff-4feb-11f1-abca-2c54536568a9.pdf"
+    },
+    {
+      "slug": "49ers-at-chiefs-2026-reg-16",
+      "date": "2026-12-27",
+      "label": "Watch Replay, 49ers 9, Chiefs 20, Sunday, December 27",
+      "game_url": "https://www.nfl.com/games/49ers-at-chiefs-2026-reg-16",
+      "scoreboard_id": "401873153",
+      "start_time": "2026-12-27T21:25Z",
+      "period_scores": {
+        "away": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "home": [
+          0,
+          6,
+          7,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 9,
+      "home_score": 20,
+      "away_name": "San Francisco 49ers",
+      "home_name": "Kansas City Chiefs",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798417454/gamecenter/ac9e473f-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "commanders-at-vikings-2026-reg-16",
