@@ -1,5 +1,5 @@
 {
-  "last_checked_at": "2026-12-28T00:31:26.504893+00:00",
+  "last_checked_at": "2026-12-28T04:53:29.518354+00:00",
   "notified": {},
   "pending_games": {
     "giants-at-lions-2026-reg-16": {
@@ -9,14 +9,6 @@
       "scoreboard_id": "401873155",
       "slug": "giants-at-lions-2026-reg-16",
       "start_time": "2026-12-29T01:15Z"
-    },
-    "jaguars-at-cowboys-2026-reg-16": {
-      "date": "2026-12-27",
-      "game_url": "https://www.nfl.com/games/jaguars-at-cowboys-2026-reg-16",
-      "label": "Jaguars at Cowboys, Sunday, December 27th, 8:20 PM, NBC",
-      "scoreboard_id": "401873154",
-      "slug": "jaguars-at-cowboys-2026-reg-16",
-      "start_time": "2026-12-28T01:20Z"
     }
   },
   "pending_overdue_pdf": false,
