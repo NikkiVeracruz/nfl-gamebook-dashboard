@@ -1,6 +1,34 @@
 {
-  "updated_at": "2026-12-29T04:23:49.635389+00:00",
+  "updated_at": "2026-12-29T04:39:29.018095+00:00",
   "games": [
+    {
+      "slug": "giants-at-lions-2026-reg-16",
+      "date": "2026-12-28",
+      "label": "Watch Replay, Giants 10, Lions 17, Monday, December 28",
+      "game_url": "https://www.nfl.com/games/giants-at-lions-2026-reg-16",
+      "scoreboard_id": "401873155",
+      "start_time": "2026-12-29T01:15Z",
+      "period_scores": {
+        "away": [
+          0,
+          0,
+          0,
+          10
+        ],
+        "home": [
+          0,
+          14,
+          0,
+          3
+        ]
+      },
+      "status": "Final",
+      "away_score": 10,
+      "home_score": 17,
+      "away_name": "New York Giants",
+      "home_name": "Detroit Lions",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798518528/gamecenter/ac9e4d51-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "titans-at-raiders-2026-reg-16",
       "date": "2026-12-27",

@@ -1,37 +1,7 @@
 {
   "last_checked_at": "2026-12-29T04:15:51.231380+00:00",
   "notified": {},
-  "pending_games": {
-    "giants-at-lions-2026-reg-16": {
-      "away_name": "New York Giants",
-      "away_score": 10,
-      "date": "2026-12-28",
-      "game_url": "https://www.nfl.com/games/giants-at-lions-2026-reg-16",
-      "home_name": "Detroit Lions",
-      "home_score": 17,
-      "label": "Watch Replay, Giants 10, Lions 17, Monday, December 28",
-      "period_scores": {
-        "away": [
-          0,
-          0,
-          0,
-          10
-        ],
-        "home": [
-          0,
-          14,
-          0,
-          3
-        ]
-      },
-      "scoreboard_id": "401873155",
-      "slug": "giants-at-lions-2026-reg-16",
-      "start_time": "2026-12-29T01:15Z",
-      "status": "Final"
-    }
-  },
-  "pending_overdue_pdf": true,
-  "unresolved_final_games": [
-    "giants-at-lions-2026-reg-16"
-  ]
+  "pending_games": {},
+  "pending_overdue_pdf": false,
+  "unresolved_final_games": []
 }
