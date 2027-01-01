@@ -83,12 +83,34 @@
       "start_time": "2027-01-03T18:00Z"
     },
     "ravens-at-bengals-2026-reg-17": {
+      "away_name": "Baltimore Ravens",
+      "away_score": 30,
       "date": "2026-12-31",
+      "final_period": 5,
       "game_url": "https://www.nfl.com/games/ravens-at-bengals-2026-reg-17",
-      "label": "Ravens at Bengals, Thursday, December 31st, 8:15 PM, PRIME",
+      "home_name": "Cincinnati Bengals",
+      "home_score": 37,
+      "label": "Watch Replay, Ravens 30, Bengals 37, Thursday, December 31",
+      "period_scores": {
+        "away": [
+          0,
+          17,
+          7,
+          6,
+          0
+        ],
+        "home": [
+          7,
+          10,
+          6,
+          7,
+          7
+        ]
+      },
       "scoreboard_id": "401873156",
       "slug": "ravens-at-bengals-2026-reg-17",
-      "start_time": "2027-01-01T01:15Z"
+      "start_time": "2027-01-01T01:15Z",
+      "status": "Final"
     },
     "saints-at-falcons-2026-reg-17": {
       "date": "2027-01-03",
@@ -131,6 +153,8 @@
       "start_time": "2027-01-03T18:00Z"
     }
   },
-  "pending_overdue_pdf": false,
-  "unresolved_final_games": []
+  "pending_overdue_pdf": true,
+  "unresolved_final_games": [
+    "ravens-at-bengals-2026-reg-17"
+  ]
 }
