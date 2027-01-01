@@ -1,6 +1,6 @@
 # Mega Board — Project Governance Monitor
 
-**Latest observation:** 2026-12-31T18:49:13.869696+00:00
+**Latest observation:** 2027-01-01T18:53:07.111837+00:00
 
 **Outcome:** PASS
 
@@ -11,10 +11,10 @@ This monitor never changes game data, archive contents, feature approvals, or us
 | Canonical user decisions | pass | 100 tracked decisions/requirements |
 | Readable register matches JSON | pass | Generated Markdown matches |
 | Exactly five supported leagues | pass | NFL NBA WNBA NHL MLB |
-| NFL forward-only archive, current feed and backup | pass | 90 complete retained games; live feed valid; backfill gated; backup present |
-| NBA forward-only archive, current feed and backup | pass | 256 complete retained games; live feed valid; backfill gated; backup present |
+| NFL forward-only archive, current feed and backup | pass | 91 complete retained games; live feed valid; backfill gated; backup present |
+| NBA forward-only archive, current feed and backup | pass | 265 complete retained games; live feed valid; backfill gated; backup present |
 | WNBA forward-only archive, current feed and backup | pass | 0 complete retained games; live feed valid; backfill gated; backup present |
-| NHL forward-only archive, current feed and backup | pass | 269 complete retained games; live feed valid; backfill gated; backup present |
+| NHL forward-only archive, current feed and backup | pass | 277 complete retained games; live feed valid; backfill gated; backup present |
 | MLB forward-only archive, current feed and backup | pass | 0 complete retained games; live feed valid; backfill gated; backup present |
 | Central Mega Board basic functionality | pass | Five league filters, archive/current separation and help are present; NCAA limited to the approved basketball, football and hockey wording; the five sections cover men's and women's basketball, FBS/FCS football and men's and women's hockey only |
 | Approvals and auditing workflow modes | pass | Historical restoration disabled, current-game completeness and document checks present |
