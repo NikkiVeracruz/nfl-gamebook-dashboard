@@ -1,6 +1,37 @@
 {
-  "updated_at": "2027-01-01T04:44:50.072986+00:00",
+  "updated_at": "2027-01-01T04:49:06.767076+00:00",
   "games": [
+    {
+      "slug": "ravens-at-bengals-2026-reg-17",
+      "date": "2026-12-31",
+      "label": "Watch Replay, Ravens 30, Bengals 37, Thursday, December 31",
+      "game_url": "https://www.nfl.com/games/ravens-at-bengals-2026-reg-17",
+      "scoreboard_id": "401873156",
+      "start_time": "2027-01-01T01:15Z",
+      "final_period": 5,
+      "period_scores": {
+        "away": [
+          0,
+          17,
+          7,
+          6,
+          0
+        ],
+        "home": [
+          7,
+          10,
+          6,
+          7,
+          7
+        ]
+      },
+      "status": "Final",
+      "away_score": 30,
+      "home_score": 37,
+      "away_name": "Baltimore Ravens",
+      "home_name": "Cincinnati Bengals",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798778715/gamecenter/acc1d288-4feb-11f1-abca-2c54536568a9.pdf"
+    },
     {
       "slug": "giants-at-lions-2026-reg-16",
       "date": "2026-12-28",

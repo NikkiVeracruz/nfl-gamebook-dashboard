@@ -29,7 +29,8 @@
       "away_score": 30,
       "home_score": 37,
       "away_name": "Baltimore Ravens",
-      "home_name": "Cincinnati Bengals"
+      "home_name": "Cincinnati Bengals",
+      "pdf_url": "https://static.www.nfl.com/image/upload/v1798778715/gamecenter/acc1d288-4feb-11f1-abca-2c54536568a9.pdf"
     },
     {
       "slug": "chiefs-at-chargers-2026-reg-17",
@@ -152,5 +153,5 @@
       "start_time": "2027-01-05T01:15Z"
     }
   ],
-  "updated_at": "2027-01-01T04:44:52.171341+00:00"
+  "updated_at": "2027-01-01T04:49:06.686959+00:00"
 }
