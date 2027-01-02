@@ -1,6 +1,6 @@
 {
   "scope": "live implementation drift; no user decisions modified",
-  "checked_at": "2027-01-01T18:53:07.111837+00:00",
+  "checked_at": "2027-01-02T17:26:36.073408+00:00",
   "status": "pass",
   "checks": [
     {
@@ -26,7 +26,7 @@
     {
       "check": "NBA forward-only archive, current feed and backup",
       "status": "pass",
-      "detail": "265 complete retained games; live feed valid; backfill gated; backup present"
+      "detail": "271 complete retained games; live feed valid; backfill gated; backup present"
     },
     {
       "check": "WNBA forward-only archive, current feed and backup",
@@ -36,7 +36,7 @@
     {
       "check": "NHL forward-only archive, current feed and backup",
       "status": "pass",
-      "detail": "277 complete retained games; live feed valid; backfill gated; backup present"
+      "detail": "282 complete retained games; live feed valid; backfill gated; backup present"
     },
     {
       "check": "MLB forward-only archive, current feed and backup",
